@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurelith Creative Lab · Refining what's next</title>
+<meta name="description" content="Aurelith Creative Lab is a design, strategy and AI studio. Branding and rebranding, experience design, digital solutions and operations optimization.">
+<meta name="theme-color" content="#0D0D0F">
+<link rel="icon" href="img/aurelith-symbol.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* Aurelith site v3. Glass bento layout: gold, obsidian and ivory glass over the studio's generated scenes. */
+:root{
+  --citrine:#D9AE6B; --sapphire:#809EBA; --amethyst:#8875B4; --emerald:#7CA693;
+  --obsidian:#0D0D0F; --quartz:#EEE8E1; --silver:#B1B3B6;
+  --citrine-ink:#85601F; --sapphire-ink:#3E607F; --amethyst-ink:#5B4790; --emerald-ink:#3B6A55;
+  --page:#E7E0D7; --ink:#141416; --ink-2:#4A4642; --on-dark:#F1ECE6; --on-dark-2:#B9B3AC;
+  --gold:linear-gradient(100deg,#F4DDAE 0%,#D9AE6B 45%,#A97A36 100%);
+  --glass-ivory:linear-gradient(150deg,rgba(255,252,247,.62),rgba(244,238,230,.38));
+  --glass-dark:linear-gradient(150deg,rgba(28,28,33,.86),rgba(10,10,12,.8));
+  --glass-gold:linear-gradient(140deg,rgba(248,232,198,.75),rgba(217,174,107,.55) 60%,rgba(169,122,54,.55));
+  --edge-light:rgba(255,255,255,.7); --edge-dark:rgba(255,255,255,.14);
+  --head:"Montserrat",system-ui,sans-serif; --body:"Outfit",system-ui,sans-serif;
+  --r:28px; --gap:14px; --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth}
+body{font:300 16px/1.55 var(--body);color:var(--ink);background:var(--page);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--citrine);outline-offset:3px}
+
+.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(40% 35% at 85% 8%,rgba(217,174,107,.35),transparent 70%),
+  radial-gradient(35% 30% at 8% 40%,rgba(136,117,180,.22),transparent 70%),
+  radial-gradient(35% 30% at 92% 70%,rgba(124,166,147,.22),transparent 70%),
+  radial-gradient(30% 25% at 20% 95%,rgba(128,158,186,.22),transparent 70%),
+  linear-gradient(112deg,transparent 30%,rgba(255,255,255,.55) 36%,transparent 44%),
+  linear-gradient(120deg,transparent 58%,rgba(255,255,255,.4) 62%,transparent 68%),var(--page)}
+.bg svg{position:absolute;width:140vw;left:-20vw;top:8vh;color:rgba(20,20,22,.09)}
+
+.shell{width:min(1280px,100% - 32px);margin:0 auto;padding:16px 0 28px}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap)}
+section{margin-top:var(--gap)}
+
+/* glass surfaces */
+.card{position:relative;border-radius:var(--r);overflow:hidden;background:var(--glass-ivory);
+  -webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);
+  border:1px solid var(--edge-light);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.25),0 24px 48px -28px rgba(40,30,20,.35)}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.35),transparent 35%)}
+.dark{background:var(--glass-dark);color:var(--on-dark);border-color:var(--edge-dark);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 24px 48px -26px rgba(0,0,0,.6)}
+.dark::after{background:linear-gradient(135deg,rgba(255,255,255,.08),transparent 35%)}
+.scene{background-size:cover;background-position:center;background-color:var(--obsidian)}
+.pad{padding:clamp(22px,3vw,40px)}
+.span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-7{grid-column:span 7}.span-6{grid-column:span 6}.span-5{grid-column:span 5}.span-4{grid-column:span 4}.span-2{grid-column:span 2}
+
+.display{font-family:var(--head);font-weight:300;text-transform:uppercase;letter-spacing:.12em;line-height:1.08;text-wrap:balance}
+.g{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.g-ink{background:linear-gradient(100deg,#B8863F,#85601F);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kicker{font:500 .68rem/1.7 var(--head);letter-spacing:.32em;text-transform:uppercase}
+.muted{color:var(--ink-2)}.dark .muted{color:var(--on-dark-2)}
+
+/* gold glass buttons */
+.btn{white-space:nowrap;display:inline-flex;align-items:center;gap:.7rem;min-height:44px;padding:.55rem .6rem .55rem 1.3rem;border-radius:999px;font:500 .68rem/1 var(--head);letter-spacing:.22em;text-transform:uppercase;color:#1A1206;
+  background:var(--glass-gold);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,240,210,.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 24px -12px rgba(169,122,54,.8);cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s}
+.btn i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(13,13,15,.85);color:var(--citrine);font-style:normal}
+.btn:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 16px 28px -12px rgba(169,122,54,.9)}
+.round{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid currentColor;background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:transform .25s;flex:none}
+.card:hover .round{transform:rotate(-45deg)}
+.arrow{width:16px;height:16px}
+
+/* glass menu bar */
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:9px 9px 9px 22px;border-radius:999px;position:sticky;top:12px;z-index:20;color:var(--on-dark);
+  background:linear-gradient(120deg,rgba(22,22,26,.8),rgba(13,13,15,.72));-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);
+  border:1px solid rgba(244,221,174,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 18px 40px -22px rgba(0,0,0,.7)}
+.nav img{height:30px;width:auto}
+.nav ul{display:flex;gap:6px;list-style:none;padding:4px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.nav ul a{display:block;padding:.6rem 1.1rem;border-radius:999px;font:400 .68rem var(--head);letter-spacing:.22em;text-transform:uppercase;color:var(--on-dark-2);transition:background .2s,color .2s}
+.nav ul a:hover,.nav ul a.on{color:#1A1206;background:linear-gradient(140deg,rgba(248,232,198,.9),rgba(217,174,107,.85))}
+
+/* hero on Hitch's monolith scene */
+.hero{min-height:600px;display:flex;align-items:center;background-image:linear-gradient(90deg,rgba(8,8,10,.92) 0%,rgba(8,8,10,.6) 38%,rgba(8,8,10,0) 62%),url(img/bg-monolith.webp);background-position:center,70% center}
+.hero h1{font-size:clamp(1.9rem,3.6vw,3.2rem)}
+.hero .rule{width:46px;height:2px;background:var(--gold);margin:1.4rem 0 1rem}
+.hero p.lead{max-width:24rem;margin:1.2rem 0 1.8rem}
+.side{display:grid;gap:var(--gap);grid-template-rows:auto 1fr}
+.bars{display:grid;gap:8px}
+.bar{display:flex;align-items:center;gap:.9rem;min-height:58px;padding:0 9px 0 20px;border-radius:18px;font:400 .92rem var(--head);letter-spacing:.05em}
+.bar.head{min-height:48px;font:500 .66rem var(--head);letter-spacing:.3em;text-transform:uppercase;color:var(--on-dark);background:var(--glass-dark);border-color:var(--edge-dark)}
+.bar .d{width:10px;height:10px;transform:rotate(45deg);background:var(--c);box-shadow:0 0 12px var(--c);flex:none}
+.bar .round{margin-left:auto;width:38px;height:38px;color:var(--ink)}
+.bar:hover{background:linear-gradient(150deg,rgba(255,252,247,.8),color-mix(in srgb,var(--c) 22%,rgba(244,238,230,.5)))}
+.cta-card{background:var(--glass-gold);display:flex;flex-direction:column;justify-content:space-between;min-height:200px;border-color:rgba(255,240,210,.85)}
+.cta-card h3{font:300 1.5rem/1.15 var(--head);letter-spacing:.06em;text-transform:uppercase;position:relative;z-index:1}
+.cta-card .round{position:relative;z-index:1;color:var(--obsidian)}
+.cta-card img{position:absolute;right:-6%;bottom:-24%;width:40%;transform:rotate(18deg);filter:drop-shadow(0 20px 20px rgba(80,50,10,.35))}
+
+/* about */
+.about h2{font-size:clamp(1.5rem,2.6vw,2.2rem);margin:1rem 0}
+.about p{max-width:34rem}
+.principle{display:flex;flex-direction:column;justify-content:space-between;gap:2.4rem;min-height:220px;padding:24px}
+.principle .n{font:300 2.6rem/1 var(--head);color:rgba(20,20,22,.18)}
+.principle h3{font:400 .95rem var(--head);letter-spacing:.05em;margin-bottom:.4rem}
+.principle p{font-size:.92rem}
+.c-gold{background:var(--glass-gold);border-color:rgba(255,240,210,.85)}
+
+/* services: big gems, tilted, half hidden in a corner */
+.svc-head{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;padding:clamp(28px,4vw,48px) 6px 18px}
+.svc-head h2{font-size:clamp(1.8rem,3.6vw,3rem)}
+.svc{display:flex;flex-direction:column;min-height:320px;color:var(--ink);isolation:isolate}
+.svc>*:not(.gem):not(.glow):not(.round){position:relative;z-index:2}
+.svc.dark{color:var(--on-dark)}
+.svc .kicker{color:var(--ink-c)}
+.svc h3{font:300 clamp(1.25rem,2vw,1.7rem)/1.12 var(--head);letter-spacing:.1em;text-transform:uppercase;margin:.9rem 0 .7rem}
+.svc h3 b{font-weight:300;color:var(--c)}
+.svc p{max-width:22rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:1.4rem;max-width:24rem}
+.chips.right{align-self:flex-end;justify-content:flex-end}
+.chips span{font-size:.8rem;padding:.38rem .8rem;border-radius:999px;background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.8)}
+.dark .chips span{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16)}
+.svc .gem{position:absolute;z-index:1;pointer-events:none;filter:drop-shadow(0 30px 30px rgba(30,20,10,.35)) drop-shadow(0 0 30px color-mix(in srgb,var(--c) 55%,transparent));transition:transform .6s var(--ease)}
+.svc:hover .gem{transform:translateY(-10px)}
+.svc .glow{position:absolute;z-index:0;border-radius:50%;background:radial-gradient(closest-side,var(--c),transparent);opacity:.35;filter:blur(14px)}
+.svc .round{position:absolute;top:22px;right:22px;z-index:3}
+.c-citrine{--c:var(--citrine);--ink-c:var(--citrine-ink);background:linear-gradient(150deg,rgba(255,248,236,.7),rgba(234,214,184,.45))}
+.c-amethyst{--c:var(--amethyst);--ink-c:var(--amethyst-ink);background:linear-gradient(150deg,rgba(250,247,253,.7),rgba(222,212,238,.45))}
+.c-sapphire{--c:var(--sapphire);--ink-c:var(--sapphire-ink);background:linear-gradient(150deg,rgba(246,249,252,.7),rgba(206,219,232,.45))}
+.c-emerald{--c:var(--emerald);--ink-c:var(--emerald-ink);background:linear-gradient(150deg,rgba(246,250,247,.7),rgba(204,224,212,.45))}
+.big{min-height:520px}
+
+/* banner on the celestial scene, gems keep floating */
+.banner{display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:380px;background-image:linear-gradient(90deg,rgba(8,8,10,.85),rgba(8,8,10,.35) 55%,rgba(8,8,10,.1)),url(img/bg-celestial.webp)}
+.banner h2{font-size:clamp(1.7rem,3.4vw,2.8rem)}
+.cluster{position:relative;height:100%;min-height:280px}
+.cluster img{position:absolute;filter:drop-shadow(0 20px 24px rgba(0,0,0,.6));animation:bob 8s ease-in-out infinite}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -12px}}
+
+/* form: same fields as the live site, on the amber scene */
+.form-wrap{background-image:linear-gradient(90deg,rgba(8,8,10,.9),rgba(8,8,10,.7) 55%,rgba(8,8,10,.35)),url(img/bg-amber.webp);background-position:center,right center;display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(20px,4vw,56px);align-items:start}
+.form-wrap h2{font-size:clamp(1.6rem,3vw,2.5rem)}
+.form-wrap .rule{width:46px;height:2px;background:var(--gold);margin:1.4rem 0 1rem}
+form{padding:clamp(18px,2.6vw,30px);border-radius:22px;background:rgba(18,18,22,.55);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.12)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.field{display:flex;flex-direction:column;gap:.45rem;margin-bottom:1.1rem}
+.field>label,legend{font:500 .66rem var(--head);letter-spacing:.18em;text-transform:uppercase;color:var(--on-dark-2)}
+.opt{font-family:var(--body);letter-spacing:.02em;text-transform:none;font-weight:300}
+input,select,textarea{font:300 16px var(--body);color:var(--on-dark);background:rgba(8,8,10,.6);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:.8rem 1rem;min-height:48px;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--citrine);box-shadow:0 0 0 3px rgba(217,174,107,.18)}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23D9AE6B' stroke-width='1.5'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center}
+textarea{min-height:120px;resize:vertical}
+fieldset{border:0;margin-bottom:1.1rem}legend{margin-bottom:.7rem}
+.chipset{display:flex;flex-wrap:wrap;gap:6px}
+.chip{position:relative}.chip input{position:absolute;inset:0;opacity:0;cursor:pointer;min-height:0}
+.chip span{display:inline-flex;align-items:center;gap:.55rem;min-height:40px;padding:.45rem 1rem;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:var(--on-dark);font-size:.9rem}
+.chip span::before{content:"";width:8px;height:8px;transform:rotate(45deg);background:var(--c);opacity:.5}
+.chip input:checked+span{border-color:var(--c);background:color-mix(in srgb,var(--c) 18%,transparent)}
+.chip input:checked+span::before{opacity:1}
+.hint{font-size:.86rem;color:#8F8A84}
+.skip{position:fixed;left:16px;top:-60px;z-index:40;padding:.7rem 1rem;border-radius:999px;background:var(--obsidian);color:var(--quartz);font-size:.9rem}
+.skip:focus{top:16px}
+.err{display:none;font-size:.84rem;color:#F0A58E}
+.field.invalid input,.field.invalid textarea{border-color:#E0876C}
+.field.invalid .err{display:block}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.status:empty{display:none}
+.status.err-box{margin-top:1rem;padding:.8rem 1rem;border-radius:12px;border:1px solid rgba(224,135,108,.5);background:rgba(224,135,108,.12);color:#F3C1B1;font-size:.9rem}
+.btn .spinner{display:none;width:16px;height:16px;border-radius:50%;border:2px solid rgba(13,13,15,.25);border-top-color:var(--obsidian);animation:spin .8s linear infinite}
+.btn.sending i{display:none}.btn.sending .spinner{display:inline-block}
+.btn:disabled{opacity:.75;cursor:progress}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sent{display:flex;flex-direction:column;align-items:flex-start;gap:1rem;padding:1rem 0;outline:none}
+.sent h3{font:300 clamp(1.4rem,2.4vw,2rem) var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--on-dark)}
+.sent p{color:var(--on-dark-2)}
+
+/* one info bar under the form */
+.info{display:flex;align-items:center;justify-content:space-between;gap:1rem 2rem;flex-wrap:wrap;padding:12px 12px 12px 26px;border-radius:999px}
+.info>span{display:flex;align-items:center;gap:.9rem;position:relative;z-index:1}
+.info .kicker{color:var(--citrine-ink)}
+.info a.mail{font:400 1rem var(--head);letter-spacing:.04em;border-bottom:1px solid rgba(20,20,22,.25)}
+.info .btn{position:relative;z-index:1}
+
+footer{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:var(--gap);padding:18px 24px;border-radius:999px;background:var(--obsidian);color:var(--on-dark-2);font-size:.88rem}
+footer img{height:26px;width:auto}
+
+@media (prefers-reduced-motion:reduce){.cluster img{animation:none}.svc .gem{transition:none}}
+@media (max-width:980px){
+  .span-8,.span-7,.span-6,.span-5,.span-4{grid-column:span 12}
+  .span-2{grid-column:span 4}
+  .hero{min-height:520px;align-items:flex-end;background-image:linear-gradient(0deg,rgba(8,8,10,.95) 0%,rgba(8,8,10,.6) 45%,rgba(8,8,10,0) 75%),url(img/bg-monolith.webp);background-position:center,72% center}
+  .side{grid-template-rows:none}
+  .big{min-height:440px}
+  .banner,.form-wrap{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .nav ul{display:none}
+  .nav .btn{font-size:0;gap:0;padding:.5rem}
+  .span-2{grid-column:span 12}
+  .principle{min-height:0;gap:1rem}
+  .row{grid-template-columns:1fr}
+  .svc .kicker{padding-right:52px}
+  .svc .gem{width:200px!important}
+  .info{border-radius:22px}
+}
+
+/* phone polish (Hitch's mobile notes, 2026-12-10) */
+@media (max-width:640px){
+  :root{--r:24px;--gap:12px}
+  .shell{width:calc(100% - 24px);padding-top:12px}
+  .nav{padding:7px 7px 7px 14px}
+  .nav img{height:24px}
+
+  .cta-card{min-height:0;gap:1.1rem;padding:22px}
+  .cta-card h3{font-size:1.2rem}
+  .cta-card img{width:30%;right:-4%;bottom:-26%}
+
+  .about .pad{padding:24px 22px}
+  .about h2{font-size:1.35rem;margin:.8rem 0}
+  .about .pad>p.muted{font-size:.95rem}
+  .principle{display:grid;grid-template-columns:52px 1fr;align-items:start;gap:0 12px;min-height:0;padding:20px 22px}
+  .principle .n{font-size:1.9rem}
+  .principle h3{font-size:.9rem;margin-bottom:.3rem}
+  .principle p{font-size:.86rem;line-height:1.5}
+
+  .svc-head{padding:28px 4px 14px}
+  .svc-head h2{font-size:1.6rem}
+  .svc,.big{min-height:0}
+  .svc{padding:22px 22px 130px}
+  .svc .kicker{font-size:.6rem;letter-spacing:.24em;padding-right:52px}
+  .svc h3{font-size:1.15rem;margin:.7rem 0 .5rem}
+  .svc p{font-size:.95rem}
+  .svc .round{top:18px;right:18px;width:38px;height:38px}
+  #emerald .kicker,#emerald h3{text-align:left!important;padding-right:52px}
+  #emerald h3{padding-right:0}
+  .chips{padding-top:1.1rem;max-width:100%}
+  .chips span{font-size:.76rem;padding:.34rem .72rem}
+  .svc .gem{width:190px!important}
+  #citrine .gem{left:-34px!important;bottom:-180px!important}
+  #amethyst .gem{right:-44px!important;bottom:-150px!important}
+  #sapphire .gem{right:-44px!important;bottom:-140px!important}
+  #emerald .gem{left:-36px!important;bottom:-140px!important}
+  #citrine .chips,#emerald .chips{align-self:flex-end;justify-content:flex-end;max-width:92%}
+  #amethyst .chips,#sapphire .chips{max-width:92%}
+  .svc .glow{width:280px!important;height:280px!important;bottom:-140px!important}
+
+  .banner{min-height:0;padding:26px 22px 0}
+  .banner h2{font-size:1.6rem}
+  .banner p{font-size:.95rem}
+  .cluster{min-height:210px;height:210px;margin:0 -22px}
+  .cluster img:nth-child(1){left:36%!important;top:6%!important;width:24%!important}
+  .cluster img:nth-child(2){left:60%!important;top:34%!important;width:20%!important}
+  .cluster img:nth-child(3){left:14%!important;top:36%!important;width:17%!important}
+  .cluster img:nth-child(4){left:80%!important;top:4%!important;width:13%!important}
+
+  .form-wrap{padding:24px 18px}
+  .form-wrap h2{font-size:1.6rem}
+
+  .info{flex-direction:column;align-items:stretch;text-align:center;gap:14px;padding:22px 18px 16px;border-radius:24px}
+  .info>span:first-child{flex-direction:column;gap:.5rem}
+  .info a.mail{font-size:1.05rem}
+  .info .btn{justify-content:space-between;padding-left:1.4rem}
+
+  footer{flex-direction:column;justify-content:center;gap:.6rem;text-align:center;border-radius:24px;padding:22px 20px;font-size:.82rem}
+  footer img{height:24px}
+}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><svg viewBox="0 0 1400 900" fill="none" stroke="currentColor"><ellipse cx="700" cy="450" rx="680" ry="200" transform="rotate(-12 700 450)"/><ellipse cx="760" cy="420" rx="520" ry="140" transform="rotate(-12 760 420)" stroke-dasharray="3 8"/></svg></div>
+<a class="skip" href="#contact">Skip to the project form</a>
+
+<div class="shell">
+  <nav class="nav" aria-label="Main">
+    <img src="img/aurelith-wordmark-light.svg" alt="Aurelith Creative Lab" width="101" height="30">
+    <ul><li><a class="on" href="#top">Home</a></li><li><a href="#about">About us</a></li><li><a href="#services">Services</a></li><li><a href="#contact">Contact</a></li></ul>
+    <a class="btn" href="#contact">Start a project <i><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
+  </nav>
+
+  <!-- HERO -->
+  <section id="top" class="bento" aria-label="Introduction">
+    <div class="card dark scene span-8 pad hero">
+      <div style="position:relative;z-index:1">
+        <h1 class="display">Refining<br>what's <span class="g">next.</span></h1>
+        <div class="rule"></div>
+        <p class="kicker muted">Strategy. Design. Intelligence. Impact.</p>
+        <p class="lead muted">A creative lab for brand strategy, digital design and AI. We help businesses find the value they already have and build on it.</p>
+        <a class="btn" href="#contact">Start a project <i><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
+      </div>
+    </div>
+    <div class="span-4 side">
+      <div class="bars">
+        <div class="card bar head">Four gems · four disciplines</div>
+        <a class="card bar" href="#citrine" style="--c:var(--citrine)"><span class="d"></span>Branding &amp; rebranding<span class="round"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a>
+        <a class="card bar" href="#amethyst" style="--c:var(--amethyst)"><span class="d"></span>Experience design<span class="round"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a>
+        <a class="card bar" href="#sapphire" style="--c:var(--sapphire)"><span class="d"></span>Digital solutions<span class="round"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a>
+        <a class="card bar" href="#emerald" style="--c:var(--emerald)"><span class="d"></span>Operations optimization<span class="round"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a>
+      </div>
+      <a class="card pad cta-card" href="#contact">
+        <p class="kicker" style="color:#5E4214;position:relative;z-index:1">Let's talk</p>
+        <h3>Have a project<br>in mind?</h3>
+        <span class="round"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
+        <img src="img/gem-citrine.webp" alt="" width="362" height="600">
+      </a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="bento about" aria-labelledby="about-title">
+    <div class="card pad span-6">
+      <p class="kicker" style="color:var(--citrine-ink)">About us</p>
+      <h2 id="about-title" class="display">Value, refined<br>under pressure<span style="color:var(--citrine)">.</span></h2>
+      <p class="muted">Every business holds value it hasn't used yet. A gemstone takes its shape under time and pressure, and a brand can be refined the same way. We bring that value out through branding, digital experiences and intelligent systems.</p>
+    </div>
+    <div class="card span-2 principle"><span class="n">01</span><div><h3>Authenticity over trends</h3><p class="muted">We build on what is true about your business, not on this year's look.</p></div></div>
+    <div class="card span-2 principle dark"><span class="n" style="color:rgba(255,255,255,.2)">02</span><div><h3>Clarity over complexity</h3><p class="muted">Every screen, system and sentence gets easier to understand.</p></div></div>
+    <div class="card span-2 principle c-gold"><span class="n" style="color:rgba(94,66,20,.35)">03</span><div><h3>Partners for the long term</h3><p class="muted">We stay with clients after launch.</p></div></div>
+  </section>
+
+  <!-- SERVICES -->
+  <div id="services" class="svc-head">
+    <h2 class="display">What we <span class="g-ink">refine.</span></h2>
+    <p class="muted" style="max-width:24rem">Each discipline is a gem. Most projects combine two or more.</p>
+  </div>
+  <section class="bento" aria-label="Services">
+    <a id="citrine" class="card pad svc c-citrine span-7 big" href="#contact">
+      <span class="round"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
+      <span class="glow" style="width:520px;height:520px;left:-200px;bottom:-220px"></span>
+      <img class="gem" src="img/gem-citrine.webp" alt="" width="362" height="600" style="left:-80px;bottom:-250px;width:310px;rotate:28deg">
+      <p class="kicker">Citrine · Branding &amp; rebranding</p>
+      <h3>Discovers<br>opportunity<b>.</b></h3>
+      <p class="muted">We find the position your brand can own, then give it an identity and a story people remember.</p>
+      <div class="chips right"><span>Brand positioning</span><span>Visual identity systems</span><span>Brand guidelines</span><span>Rebranding</span></div>
+    </a>
+    <a id="amethyst" class="card pad svc c-amethyst span-5 big" href="#contact">
+      <span class="round"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
+      <span class="glow" style="width:460px;height:460px;right:-180px;bottom:-200px"></span>
+      <img class="gem" src="img/gem-amethyst.webp" alt="" width="424" height="600" style="right:-100px;bottom:-230px;width:310px;rotate:-26deg">
+      <p class="kicker">Amethyst · Experience design</p>
+      <h3>Shapes meaningful<br>experiences<b>.</b></h3>
+      <p class="muted">Websites and apps that people understand the first time they use them.</p>
+      <div class="chips"><span>User research</span><span>Wireframes &amp; prototypes</span><span>UI design</span><span>Design systems</span></div>
+    </a>
+    <a id="sapphire" class="card pad svc c-sapphire span-5" href="#contact">
+      <span class="round"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
+      <span class="glow" style="width:380px;height:380px;right:-150px;bottom:-170px"></span>
+      <img class="gem" src="img/gem-sapphire.webp" alt="" width="424" height="600" style="right:-80px;bottom:-170px;width:240px;rotate:-24deg">
+      <p class="kicker">Sapphire · Digital solutions</p>
+      <h3>Builds intelligent<br>systems<b>.</b></h3>
+      <div class="chips"><span>AI applications</span><span>Generative AI</span><span>Custom software</span></div>
+    </a>
+    <a id="emerald" class="card pad svc c-emerald span-7" href="#contact">
+      <span class="round"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
+      <span class="glow" style="width:420px;height:420px;left:-170px;bottom:-190px"></span>
+      <img class="gem" src="img/gem-emerald.webp" alt="" width="426" height="600" style="left:-60px;bottom:-150px;width:260px;rotate:26deg">
+      <p class="kicker" style="text-align:right;padding-right:60px">Emerald · Operations optimization</p>
+      <h3 style="text-align:right">Helps businesses<br>grow sustainably<b>.</b></h3>
+      <div class="chips right"><span>Process audits</span><span>Workflow automation</span><span>Systems integration</span></div>
+    </a>
+  </section>
+
+  <!-- BANNER -->
+  <section class="bento" aria-label="Call to action">
+    <div class="card dark scene pad span-12 banner">
+      <div style="position:relative;z-index:1">
+        <h2 class="display">Let's build<br>what's <span class="g">next.</span></h2>
+        <p class="muted" style="margin:1rem 0 1.6rem;max-width:26rem">Tell us what you're working on. The more we know, the more useful our first reply will be.</p>
+        <a class="btn" href="#contact">Start a project <i><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
+      </div>
+      <div class="cluster" aria-hidden="true">
+        <img src="img/gem-emerald.webp" alt="" style="left:30%;top:6%;width:20%;rotate:-14deg">
+        <img src="img/gem-amethyst.webp" alt="" style="left:50%;top:30%;width:17%;rotate:16deg;animation-delay:-3s">
+        <img src="img/gem-citrine.webp" alt="" style="left:14%;top:40%;width:14%;rotate:-22deg;animation-delay:-5s">
+        <img src="img/gem-sapphire.webp" alt="" style="left:66%;top:4%;width:12%;rotate:12deg;animation-delay:-2s">
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="bento" aria-labelledby="contact-title">
+    <div class="card dark scene pad span-12 form-wrap">
+      <div style="position:relative;z-index:1">
+        <p class="kicker muted">Start a project</p>
+        <h2 id="contact-title" class="display" style="margin-top:1rem">Tell us what<br>you're <span class="g">building.</span></h2>
+        <div class="rule"></div>
+        <p class="muted" style="max-width:22rem">A few sentences is enough. We read every enquiry ourselves.</p>
+      </div>
+      <form id="project-form" novalidate style="position:relative;z-index:1">
+        <div id="form-body">
+        <div class="row">
+          <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required aria-describedby="name-err"><span class="err" id="name-err">Please enter your name.</span></div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="email-err"><span class="err" id="email-err">Please enter an email address like name@company.com.</span></div>
+        </div>
+        <div class="field"><label for="company">Company or project <span class="opt">(optional)</span></label><input id="company" name="company" autocomplete="organization"></div>
+        <fieldset><legend>What do you need? <span class="opt">(pick any)</span></legend>
+          <div class="chipset">
+            <label class="chip" style="--c:var(--citrine)"><input type="checkbox" name="services" value="Branding & rebranding"><span>Branding &amp; rebranding</span></label>
+            <label class="chip" style="--c:var(--amethyst)"><input type="checkbox" name="services" value="Experience design"><span>Experience design</span></label>
+            <label class="chip" style="--c:var(--sapphire)"><input type="checkbox" name="services" value="Digital solutions"><span>Digital solutions</span></label>
+            <label class="chip" style="--c:var(--emerald)"><input type="checkbox" name="services" value="Operations optimization"><span>Operations optimization</span></label>
+            <label class="chip" style="--c:var(--silver)"><input type="checkbox" name="services" value="Not sure yet"><span>Not sure yet</span></label>
+          </div>
+        </fieldset>
+        <!-- GUESS: budget bands and timelines are placeholders until the studio confirms them -->
+        <div class="row">
+          <div class="field"><label for="budget">Budget <span class="opt">(optional)</span></label><select id="budget" name="budget"><option value="">Choose a range</option><option>Under $5k</option><option>$5k to $15k</option><option>$15k to $50k</option><option>Over $50k</option></select></div>
+          <div class="field"><label for="timeline">Timeline <span class="opt">(optional)</span></label><select id="timeline" name="timeline"><option value="">Choose a timeline</option><option>As soon as possible</option><option>Within 1 to 3 months</option><option>Within 3 to 6 months</option><option>Just exploring</option></select></div>
+        </div>
+        <div class="field"><label for="message">About the project</label><textarea id="message" name="message" required aria-describedby="message-hint message-err" placeholder="What are you building, and what should change?"></textarea><span class="hint" id="message-hint">Links are welcome.</span><span class="err" id="message-err">Please tell us a little about the project.</span></div>
+        <div class="hp" aria-hidden="true"><label for="gotcha">Leave this empty</label><input id="gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+        <button class="btn" type="submit"><span class="btn-text">Send project</span> <i><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i><span class="spinner" aria-hidden="true"></span></button>
+        <p class="status" role="alert"></p>
+        </div>
+      </form>
+    </div>
+    <div class="card info span-12">
+      <span><span class="kicker">Prefer email?</span><a class="mail mail-link" href="mailto:aurelithcreativel@gmail.com">aurelithcreativel@gmail.com</a></span>
+      <span class="muted">We reply within two working days.<!-- GUESS: response time --></span>
+      <a class="btn" href="#contact">Start a project <i><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
+    </div>
+  </section>
+
+  <footer><img src="img/aurelith-wordmark-light.svg" alt="Aurelith Creative Lab" width="88" height="26"><span>© 2026 Aurelith Creative Lab · Refining what's next.</span></footer>
+</div>
+<script>
+{
+/* ===== Settings ================================================
+   FORM_ENDPOINT: the studio's Formspree form. Enquiries are emailed
+   to the inbox that owns it.
+================================================================= */
+const FORM_ENDPOINT = "https://formspree.io/f/mbgydqle";
+const CONTACT_EMAIL = "aurelithcreativel@gmail.com";
+
+document.querySelectorAll('.mail-link').forEach(a => { a.href = 'mailto:' + CONTACT_EMAIL; a.textContent = CONTACT_EMAIL; });
+
+/* form */
+const form = document.getElementById('project-form');
+const statusEl = form.querySelector('.status');
+const btn = form.querySelector('button[type=submit]');
+const rules = {
+  name: v => v.trim().length > 1,
+  email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),
+  message: v => v.trim().length > 9
+};
+const check = el => {
+  const ok = rules[el.name](el.value);
+  el.closest('.field').classList.toggle('invalid', !ok);
+  el.setAttribute('aria-invalid', String(!ok));
+  return ok;
+};
+Object.keys(rules).forEach(n => {
+  const el = form.elements[n];
+  el.addEventListener('blur', () => { if (el.value) check(el); });
+  el.addEventListener('input', () => { if (el.closest('.field').classList.contains('invalid')) check(el); });
+});
+const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  statusEl.className = 'status'; statusEl.textContent = '';
+  if (form.elements._gotcha.value) return;
+  const bad = Object.keys(rules).map(n => form.elements[n]).filter(el => !check(el));
+  if (bad.length) { bad[0].focus(); return; }
+
+  const fd = new FormData(form);
+  const name = fd.get('name').trim();
+  const data = {
+    name, email: fd.get('email').trim(), company: fd.get('company').trim(),
+    services: fd.getAll('services').join(', '), budget: fd.get('budget'), timeline: fd.get('timeline'),
+    message: fd.get('message').trim(), _subject: 'New project enquiry from ' + name
+  };
+
+  btn.disabled = true; btn.classList.add('sending'); btn.querySelector('.btn-text').textContent = 'Sending';
+  try {
+    const r = await fetch(FORM_ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, body:JSON.stringify(data)});
+    if (!r.ok) {
+      const j = await r.json().catch(() => ({}));
+      throw new Error((j.errors || []).map(x => x.message).join(' ') || 'The server answered ' + r.status + '.');
+    }
+    const body = document.getElementById('form-body');
+    body.innerHTML = '<div class="sent" tabindex="-1"><img src="img/aurelith-symbol-light.svg" alt="" width="70" height="83"><h3>Thank you, ' + esc(name.split(' ')[0]) + '.</h3><p>Your project is with us. We\'ll reply to ' + esc(data.email) + ' soon.</p><button class="btn" type="button" id="again">Send another</button></div>';
+    body.querySelector('.sent').focus();
+    document.getElementById('again').addEventListener('click', () => location.reload());
+  } catch (err) {
+    statusEl.className = 'status err-box';
+    statusEl.textContent = "We couldn't send that. " + (err.message && err.message !== 'Failed to fetch' ? err.message + ' ' : 'Check your connection. ') + 'Your message is still here, so you can try again or email ' + CONTACT_EMAIL + '.';
+  } finally {
+    if (btn.isConnected) { btn.disabled = false; btn.classList.remove('sending'); btn.querySelector('.btn-text').textContent = 'Send project'; }
+  }
+});
+}
+</script>
+</body>
+</html>
