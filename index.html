@@ -265,6 +265,45 @@ footer img{height:30px;width:auto}
   footer{flex-direction:column;justify-content:center;gap:.6rem;text-align:center;border-radius:24px;padding:22px 20px;font-size:.82rem}
   footer img{height:26px}
 }
+
+/* how we work: the refinement process */
+.proc .span-3{grid-column:span 3}
+.stage{display:flex;flex-direction:column;gap:.75rem;color:var(--ink);isolation:isolate}
+.stage.dark{color:var(--on-dark)}
+.stage .top{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.stage .kicker{display:flex;align-items:center;gap:.6rem;color:var(--ink-c,var(--ink-2))}
+.stage.dark .kicker{color:var(--c)}
+.stage .kicker::before{content:"";width:9px;height:9px;transform:rotate(45deg);background:var(--c);box-shadow:0 0 12px var(--c);flex:none}
+.stage .n{font:200 2.4rem/1 var(--head);letter-spacing:.04em;color:color-mix(in srgb,var(--c) 70%,transparent)}
+.stage h3{font:300 clamp(1.3rem,2vw,1.75rem)/1.1 var(--head);letter-spacing:.12em;text-transform:uppercase}
+.stage h3 b{font-weight:300;color:var(--c)}
+.stage p{max-width:34rem}
+.stage .chips{margin-top:auto;padding-top:.4rem}
+.stage .glow{position:absolute;z-index:-1}
+.stage .pgem{position:absolute;z-index:-1;pointer-events:none;filter:drop-shadow(0 24px 30px rgba(0,0,0,.35))}
+.has-gem .top{max-width:62%}.has-gem h3,.has-gem p,.has-gem .chips{max-width:62%}
+.s-unearth .pgem{width:210px;right:-28px;bottom:-70px;rotate:-18deg}
+.s-polish .pgem{width:190px;right:-20px;bottom:-80px;rotate:22deg;filter:drop-shadow(0 20px 24px rgba(80,50,10,.35))}
+.s-unearth{--c:#D9AE6B}
+.s-assess{--c:var(--sapphire);--ink-c:var(--sapphire-ink);background:linear-gradient(150deg,rgba(255,252,247,.7),color-mix(in srgb,var(--sapphire) 18%,rgba(244,238,230,.45)))}
+.s-cut{--c:var(--amethyst);--ink-c:var(--amethyst-ink);background:linear-gradient(150deg,rgba(255,252,247,.7),color-mix(in srgb,var(--amethyst) 20%,rgba(244,238,230,.45)))}
+.s-shape{--c:var(--emerald);--ink-c:var(--emerald-ink);background:linear-gradient(150deg,rgba(255,252,247,.7),color-mix(in srgb,var(--emerald) 20%,rgba(244,238,230,.45)))}
+.s-polish{--c:#A97A36;--ink-c:#6B4A14}
+.s-polish .n{color:rgba(94,66,20,.45)}
+.s-reveal{--c:var(--quartz)}
+.loop{display:inline-flex;align-items:center;gap:.55rem;align-self:flex-start;margin-top:auto;padding:.5rem .9rem .5rem .6rem;border-radius:999px;border:1px solid var(--edge-dark);background:rgba(255,255,255,.06);font:500 .64rem/1 var(--head);letter-spacing:.2em;text-transform:uppercase;color:var(--on-dark);transition:background .25s var(--ease),border-color .25s}
+.loop:hover{background:rgba(217,174,107,.16);border-color:rgba(217,174,107,.5)}
+.loop svg{width:18px;height:18px;color:var(--citrine);transition:transform .5s var(--ease)}
+.loop:hover svg{transform:rotate(-180deg)}
+#cut:target{outline:2px solid var(--amethyst);outline-offset:3px}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
+  .proc .stage{animation:stage-in linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+}}
+@keyframes stage-in{from{opacity:0;transform:translateY(28px) scale(.98)}to{opacity:1;transform:none}}
+.nav ul a{white-space:nowrap}
+@media (max-width:1180px){.nav ul{gap:2px}.nav ul a{padding:.6rem .8rem;letter-spacing:.16em}}
+@media (max-width:980px){.proc .span-3,.proc .span-4,.proc .span-5{grid-column:span 6}}
+@media (max-width:640px){.has-gem .top,.has-gem h3,.has-gem p,.has-gem .chips{max-width:none}.stage .pgem{display:none}.proc .span-3,.proc .span-4,.proc .span-5{grid-column:span 12}.stage .n{font-size:2rem}}
 </style>
 <link rel="stylesheet" href="assets/site.css">
 </head>
@@ -275,7 +314,7 @@ footer img{height:30px;width:auto}
 <div class="shell">
   <nav class="nav" aria-label="Main">
     <a href="#top"><img src="img/aurelith-logo-horizontal-light.svg" alt="Aurelith Creative Lab, back to top" width="155" height="34"></a>
-    <ul id="menu"><li><a class="on" href="#top">Home</a></li><li><a href="#about">About us</a></li><li><a href="#services">Services</a></li><li><a href="work/">Our work</a></li><li><a href="#contact">Contact</a></li></ul>
+    <ul id="menu"><li><a class="on" href="#top">Home</a></li><li><a href="#about">About us</a></li><li><a href="#services">Services</a></li><li><a href="#process">Process</a></li><li><a href="work/">Our work</a></li><li><a href="#contact">Contact</a></li></ul>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 1v12M1 7h12"/></svg></button>
     <a class="btn" href="#contact">Start a project <i><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
   </nav>
@@ -360,6 +399,52 @@ footer img{height:30px;width:auto}
       <h3 style="text-align:right">Helps businesses<br>grow sustainably<b>.</b></h3>
       <div class="chips right"><span>Process audits</span><span>Workflow automation</span><span>Systems integration</span></div>
     </a>
+  </section>
+
+  <!-- PROCESS -->
+  <div id="process" class="svc-head">
+    <h2 class="display">How we <span class="g-ink">work.</span></h2>
+    <p class="muted" style="max-width:26rem">The refinement process. Six stages we follow for a brand, a website or an AI tool, with a loop back for each new round.</p>
+  </div>
+  <section class="bento proc" aria-label="The refinement process">
+    <article id="unearth" class="card pad stage dark s-unearth span-5 has-gem">
+      <span class="glow" style="width:380px;height:380px;right:-150px;bottom:-170px"></span><img class="pgem" src="img/gem-obsidian.webp" alt="" loading="lazy">
+      <div class="top"><p class="kicker">Discovery</p><span class="n" aria-hidden="true">01</span></div>
+      <h3>Unearth<b>.</b></h3>
+      <p class="muted">We dig into your goal, your audience and the raw idea. Every option goes on the table before we judge any of them.</p>
+      <div class="chips"><span>Brainstorm</span><span>Interviews</span><span>Idea map</span></div>
+    </article>
+    <article id="assess" class="card pad stage s-assess span-3">
+      <div class="top"><p class="kicker">Strategy</p><span class="n" aria-hidden="true">02</span></div>
+      <h3>Assess<b>.</b></h3>
+      <p class="muted">We test each idea against the market and your resources. Value stays, noise goes.</p>
+      <div class="chips"><span>Research</span><span>Positioning</span><span>Brief</span></div>
+    </article>
+    <article id="cut" class="card pad stage s-cut span-4">
+      <div class="top"><p class="kicker">Experiments</p><span class="n" aria-hidden="true">03</span></div>
+      <h3>Cut<b>.</b></h3>
+      <p class="muted">Quick concepts, sketches and mock-ups. We try several angles side by side and pick the strongest before anything gets built.</p>
+      <div class="chips"><span>Concepts</span><span>Moodboards</span><span>Rough prototypes</span></div>
+    </article>
+    <article id="shape" class="card pad stage s-shape span-4">
+      <div class="top"><p class="kicker">Logic and system</p><span class="n" aria-hidden="true">04</span></div>
+      <h3>Shape<b>.</b></h3>
+      <p class="muted">We work out the idea step by step: how people move through it, how the brand behaves, and how the system runs underneath.</p>
+      <div class="chips"><span>User flows</span><span>Brand system</span><span>Architecture</span></div>
+    </article>
+    <article id="polish" class="card pad stage c-gold s-polish span-5 has-gem">
+      <img class="pgem" src="img/gem-citrine.webp" alt="" loading="lazy">
+      <div class="top"><p class="kicker">First version</p><span class="n" aria-hidden="true">05</span></div>
+      <h3>Polish<b>.</b></h3>
+      <p class="muted">An MVP you can click, hold or launch: a live site, a working app or a complete identity.</p>
+      <div class="chips"><span>MVP</span><span>Design system</span><span>Launch kit</span></div>
+    </article>
+    <article id="reveal" class="card pad stage dark s-reveal span-3">
+      <div class="top"><p class="kicker">Feedback</p><span class="n" aria-hidden="true">06</span></div>
+      <h3>Reveal<b>.</b></h3>
+      <p class="muted">Real people use it. We measure what works and bring their feedback into the next round.</p>
+      <a class="loop" href="#cut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg>Back to Cut</a>
+    </article>
   </section>
 
   <!-- BANNER -->

@@ -20,11 +20,11 @@ a{text-underline-offset:.2em}
 .round{transition:transform .35s var(--out),background-color .25s}
 a.card:active .round{transform:rotate(-45deg) scale(.92)}
 
-/* Phone menu */
+/* Phone and tablet menu */
 .menu-btn{display:none;align-items:center;gap:.55rem;min-height:44px;padding:0 1rem;border-radius:999px;border:1px solid rgba(244,221,174,.35);background:rgba(255,255,255,.06);color:var(--on-dark,#F1ECE6);font:500 .64rem var(--head);letter-spacing:.22em;text-transform:uppercase;cursor:pointer;margin-left:auto}
 .menu-btn svg{width:14px;height:14px;transition:transform .3s var(--out)}
 .nav.open .menu-btn svg{transform:rotate(45deg)}
-@media (max-width:640px){
+@media (max-width:900px){
   .nav{flex-wrap:wrap}
   .menu-btn{display:inline-flex}
   .nav>ul{display:flex!important;order:9;flex-basis:100%;flex-direction:column;gap:2px;margin:0;padding:0;border:0;border-radius:0;background:none;
