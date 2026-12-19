@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../work/work.css">
+<link rel="stylesheet" href="../../assets/site.css">
 <style>
 body{--p-hero:radial-gradient(60% 80% at 85% 30%,rgba(217,174,107,.28),transparent 70%),linear-gradient(115deg,#0D0D0F 0%,#16161A 55%,#1D1A16 100%);--p-hero-ink:#F1ECE6;
 --p-head:"Montserrat",sans-serif;--p-head-w:300;--p-head-ls:.1em;--p-head-tt:uppercase;--p-body:"Outfit",sans-serif;--p-accent:#D9AE6B;
@@ -33,7 +34,8 @@ body{--p-hero:radial-gradient(60% 80% at 85% 30%,rgba(217,174,107,.28),transpare
 <div class="shell">
   <nav class="nav" aria-label="Main">
     <a href="../../"><img src="../../img/aurelith-logo-horizontal-light.svg" alt="Aurelith Creative Lab, home" width="155" height="34"></a>
-    <ul><li><a href="../../">Home</a></li><li><a href="../../#about">About us</a></li><li><a href="../../#services">Services</a></li><li><a class="on" href="../../work/" aria-current="page">Our work</a></li><li><a href="../../#contact">Contact</a></li></ul>
+    <ul id="menu"><li><a href="../../">Home</a></li><li><a href="../../#about">About us</a></li><li><a href="../../#services">Services</a></li><li><a class="on" href="../../work/" aria-current="page">Our work</a></li><li><a href="../../#contact">Contact</a></li></ul>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 1v12M1 7h12"/></svg></button>
     <a class="btn" href="../../#contact">Start a project <i><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
   </nav>
   <main id="main">
@@ -41,23 +43,23 @@ body{--p-hero:radial-gradient(60% 80% at 85% 30%,rgba(217,174,107,.28),transpare
     <section class="p-hero" aria-labelledby="h1">
       <div>
         <img class="logo" src="../../img/aurelith-logo-horizontal-light.svg" alt="Aurelith Creative Lab" width="230" height="50">
-        <p class="kicker" style="color:#D9AE6B">Case study 01 · Our own stone</p>
+        <p class="kicker" style="color:#D9AE6B">Case study · Our own stone</p>
         <h1 id="h1" style="margin-top:1rem">Refining<br>what's <em>next.</em></h1>
-        <p>Before refining anyone else's brand, we cut our own. A design, strategy and AI studio, built from one metaphor: every business holds untapped value, waiting to be shaped under pressure into something lasting.</p>
+        <p>We built our own brand first. Aurelith is a design, strategy and AI studio, and its brand rests on one idea: every business holds value it has not used yet.</p>
       </div>
       <div class="visual"><img src="../../img/gem-obsidian.webp" alt="The obsidian A-stone, Aurelith's master mark" width="420" height="420"></div>
     </section>
     <dl class="card meta" style="margin-top:var(--gap)"><div><dt>Client</dt><dd>Aurelith Creative Lab</dd></div><div><dt>Type</dt><dd>Studio launch, brand and web</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Led by</dt><dd>Haytam Goayech, art director and project manager</dd></div><div><dt>Disciplines</dt><dd>Strategy, vision, branding, visuals, marketing</dd></div></dl>
-    <div class="chapter" style="--c:var(--citrine)"><span class="d"></span><div><p class="kicker">01 · The brief</p><h2>An abstract offer, made tangible</h2></div><span class="line"></span></div>
+    <div class="chapter" style="--c:var(--citrine)"><span class="d"></span><div><p class="kicker">The brief</p><h2>An abstract offer, made tangible</h2></div><span class="line"></span></div>
     <div class="bento">
-      <div class="pc span-7"><span class="lbl">The challenge</span><h3>Design, strategy and AI under one roof</h3><p>A new studio offering brand strategy, visual identity, UX and UI design, AI applications and generative AI. Broad services are hard to explain and easy to forget. The brand had to make one clear promise and hold all of it together.</p></div>
+      <div class="pc span-7"><span class="lbl">The challenge</span><h3>Design, strategy and AI under one roof</h3><p>The studio offers brand strategy, visual identity, UX and UI design, AI applications and generative AI. A list that long is hard to remember. The brand needed one clear promise that covers all of it.</p></div>
       <div class="pc alt span-5"><span class="lbl">The answer in one line</span><p class="quote">Like a gemstone shaped through time and pressure, brands and systems can evolve into something more meaningful.</p></div>
     </div>
-    <div class="chapter" style="--c:var(--amethyst)"><span class="d"></span><div><p class="kicker">02 · Strategy</p><h2>Three pillars, four gems</h2></div><span class="line"></span></div>
+    <div class="chapter" style="--c:var(--amethyst)"><span class="d"></span><div><p class="kicker">Strategy</p><h2>Three pillars, four gems</h2></div><span class="line"></span></div>
     <div class="bento">
-      <div class="pc span-5"><span class="lbl">Positioning</span><h3>Design · Strategy · Intelligence</h3><p>Aurelith sits where creative craft meets business thinking and new technology. The positioning line, Refining what's next, works as tagline, promise and method at once.</p>
+      <div class="pc span-5"><span class="lbl">Positioning</span><h3>Design · Strategy · Intelligence</h3><p>Aurelith combines design craft, business strategy and AI. The line Refining what's next is both the tagline and the promise.</p>
         <ul><li><b>Authenticity over trends.</b> Work that lasts beyond a season.</li><li><b>Clarity.</b> Every decision makes a business clearer to the people it serves.</li><li><b>Long-term partnership.</b> Refinement takes time, so we stay.</li></ul></div>
-      <div class="pc alt span-7"><span class="lbl">One gem per discipline</span><h3 style="color:#F1ECE6">A service system people remember</h3><p style="color:#B9B3AC">Five services were grouped into four disciplines, and each discipline got its own stone, colour and voice. Clients pick a gem, not a line item.</p>
+      <div class="pc alt span-7"><span class="lbl">One gem per discipline</span><h3 style="color:#F1ECE6">A service system people remember</h3><p style="color:#B9B3AC">Five services were grouped into four disciplines, and each discipline got its own stone, colour and voice. Clients choose a gem instead of reading a service list.</p>
         <div class="gemrow">
           <div style="--c:#D9AE6B"><img src="../../img/gem-citrine.webp" alt=""><b>Citrine</b><span>Branding and rebranding</span></div>
           <div style="--c:#8875B4"><img src="../../img/gem-amethyst.webp" alt=""><b>Amethyst</b><span>Experience design</span></div>
@@ -65,12 +67,12 @@ body{--p-hero:radial-gradient(60% 80% at 85% 30%,rgba(217,174,107,.28),transpare
           <div style="--c:#7CA693"><img src="../../img/gem-emerald.webp" alt=""><b>Emerald</b><span>Operations optimization</span></div>
         </div></div>
     </div>
-    <div class="chapter" style="--c:var(--sapphire)"><span class="d"></span><div><p class="kicker">03 · Vision</p><h2>Value, refined under pressure</h2></div><span class="line"></span></div>
+    <div class="chapter" style="--c:var(--sapphire)"><span class="d"></span><div><p class="kicker">Vision</p><h2>Value, refined under pressure</h2></div><span class="line"></span></div>
     <div class="bento">
       <div class="pc accent span-8"><span class="lbl">Vision</span><p class="quote">To redefine how businesses communicate, operate and evolve through meaningful digital experiences that feel alive, memorable and efficient.</p></div>
       <div class="pc span-4"><span class="lbl">Purpose</span><p>We exist to uncover hidden value through thoughtful branding, intuitive digital experiences and intelligent solutions that help businesses grow with clarity and confidence.</p></div>
     </div>
-    <div class="chapter" style="--c:var(--citrine)"><span class="d"></span><div><p class="kicker">04 · Branding</p><h2>The split stone and the gold rule</h2></div><span class="line"></span></div>
+    <div class="chapter" style="--c:var(--citrine)"><span class="d"></span><div><p class="kicker">Branding</p><h2>The split stone and the gold rule</h2></div><span class="line"></span></div>
     <div class="bento">
       <div class="pc alt span-5" style="display:flex;flex-direction:column;justify-content:space-between;gap:1.4rem"><div><span class="lbl">Logo</span><p>Two faceted stone halves, split by a thin gap, form an A. The wordmark draws its A as a clean peak with no crossbar, and CREATIVE LAB sits wide-tracked beneath.</p></div>
         <img src="../../img/aurelith-logo-light.svg" alt="Aurelith Creative Lab logo" style="width:min(260px,70%);margin:0 auto"></div>
@@ -78,13 +80,13 @@ body{--p-hero:radial-gradient(60% 80% at 85% 30%,rgba(217,174,107,.28),transpare
         <div class="swatches"><div><i style="--s:#D9AE6B"></i><span><b>Citrine Glow</b>#D9AE6B</span></div><div><i style="--s:#809EBA"></i><span><b>Sapphire Mist</b>#809EBA</span></div><div><i style="--s:#8875B4"></i><span><b>Amethyst Veil</b>#8875B4</span></div><div><i style="--s:#7CA693"></i><span><b>Emerald Haze</b>#7CA693</span></div><div><i style="--s:#0D0D0F"></i><span><b>Obsidian Black</b>#0D0D0F</span></div><div><i style="--s:#EEE8E1"></i><span><b>Quartz White</b>#EEE8E1</span></div><div><i style="--s:#B1B3B6"></i><span><b>Silver Smoke</b>#B1B3B6</span></div></div>
         <div class="type-spec"><div><span style="font:300 1.5rem var(--head);letter-spacing:.16em;text-transform:uppercase">Refining <span class="g-ink">next.</span></span><small>Montserrat Light · wide tracked</small></div><div><span style="font:300 1.05rem var(--body)">Humanist body text for calm, compact reading.</span><small>Outfit Light</small></div></div></div>
     </div>
-    <div class="chapter" style="--c:var(--emerald)"><span class="d"></span><div><p class="kicker">05 · Visuals</p><h2>Brand bible, deck and site</h2></div><span class="line"></span></div>
+    <div class="chapter" style="--c:var(--emerald)"><span class="d"></span><div><p class="kicker">Visuals</p><h2>Brand bible, deck and site</h2></div><span class="line"></span></div>
     <div class="gallery"><figure class="g-6"><a href="../img/aurelith/bible-01-cover.webp"><img src="../img/aurelith/bible-01-cover.webp" alt="Brand bible cover with the four gems" loading="lazy"></a><figcaption>Brand bible cover with the four gems</figcaption></figure><figure class="g-6"><a href="../img/aurelith/deck-1.webp"><img src="../img/aurelith/deck-1.webp" alt="Pitch deck opener" loading="lazy"></a><figcaption>Pitch deck opener</figcaption></figure><figure class="g-6"><a href="../img/aurelith/bible-08-gem-service-cards-1.webp"><img src="../img/aurelith/bible-08-gem-service-cards-1.webp" alt="Gem service cards on web and phone" loading="lazy"></a><figcaption>Gem service cards on web and phone</figcaption></figure><figure class="g-6"><a href="../img/aurelith/bible-09-gem-service-cards-2.webp"><img src="../img/aurelith/bible-09-gem-service-cards-2.webp" alt="Service cards and landing page" loading="lazy"></a><figcaption>Service cards and landing page</figcaption></figure><figure class="g-4"><a href="../img/aurelith/bible-11-logo-construction-grid.webp"><img src="../img/aurelith/bible-11-logo-construction-grid.webp" alt="Logo construction grid" loading="lazy"></a><figcaption>Logo construction grid</figcaption></figure><figure class="g-4"><a href="../img/aurelith/bible-07-color-palette.webp"><img src="../img/aurelith/bible-07-color-palette.webp" alt="Colour palette page" loading="lazy"></a><figcaption>Colour palette page</figcaption></figure><figure class="g-4"><a href="../img/aurelith/deck-3.webp"><img src="../img/aurelith/deck-3.webp" alt="Our disciplines slide" loading="lazy"></a><figcaption>Our disciplines slide</figcaption></figure><figure class="g-12"><a href="../img/aurelith/site-home.webp"><img src="../img/aurelith/site-home.webp" alt="The live site: glass bento in gold, black and ivory" loading="lazy"></a><figcaption>The live site: glass bento in gold, black and ivory</figcaption></figure></div>
-    <div class="chapter" style="--c:#F4DDAE"><span class="d"></span><div><p class="kicker">06 · Marketing</p><h2>From deck to live site to this page</h2></div><span class="line"></span></div>
+    <div class="chapter" style="--c:#F4DDAE"><span class="d"></span><div><p class="kicker">Marketing</p><h2>From deck to live site to this page</h2></div><span class="line"></span></div>
     <div class="bento">
-      <div class="pc span-4"><span class="lbl">Pitch deck</span><h4>Seven slides that sell the idea</h4><p>Obsidian and cream slides alternate like light on a stone. Each discipline gets one slide with its gem, and the close is a single ask: Let's build what's next.</p></div>
-      <div class="pc span-4"><span class="lbl">Website</span><h4>aurelithcreativelab.com</h4><p>A glass bento site on the studio's own generated scenes, with the gem services, principles and a project form that lands straight in the inbox.</p></div>
-      <div class="pc alt span-4"><span class="lbl">Proof</span><h4 style="color:#F1ECE6">A portfolio as the sales tool</h4><p style="color:#B9B3AC">This collection turns the promise into evidence: real projects, each in its own visual language, each shown from strategy to market.</p></div>
+      <div class="pc span-4"><span class="lbl">Pitch deck</span><h4>Seven slides that sell the idea</h4><p>Slides alternate between obsidian and cream. Each discipline gets one slide with its gem, and the close is a single ask: Let's build what's next.</p></div>
+      <div class="pc span-4"><span class="lbl">Website</span><h4>aurelithcreativelab.com</h4><p>A glass bento site on the studio's own generated scenes, with the gem services, principles and a project form that emails the studio.</p></div>
+      <div class="pc alt span-4"><span class="lbl">Proof</span><h4 style="color:#F1ECE6">A portfolio as the sales tool</h4><p style="color:#B9B3AC">The case studies show the method on real projects, each in its own fonts and colours.</p></div>
     </div>
     <div class="chapter" style="--c:var(--citrine)"><span class="d"></span><div><p class="kicker">Result</p><h2>Aurelith, ready to sell</h2></div><span class="line"></span></div>
     <section class="card dark pad" aria-labelledby="del-title">
@@ -100,10 +102,6 @@ body{--p-hero:radial-gradient(60% 80% at 85% 30%,rgba(217,174,107,.28),transpare
   <footer><img src="../../img/aurelith-logo-horizontal-light.svg" alt="Aurelith Creative Lab" width="137" height="30"><nav aria-label="Footer"><a href="../../">Home</a><a href="../../work/">Our work</a><a href="../../#contact">Contact</a></nav><span>© 2026 Aurelith Creative Lab · Refining what's next.</span></footer>
 </div>
 <dialog class="lb" id="lb" aria-label="Image viewer"><button type="button" aria-label="Close">×</button><img alt=""><p></p></dialog>
-<script>
-(()=>{const d=document.getElementById('lb');if(!d||!d.showModal)return;const im=d.querySelector('img'),cap=d.querySelector('p');
-document.querySelectorAll('.gallery a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();im.src=a.href;const c=a.querySelector('img').alt;im.alt=c;cap.textContent=c;d.showModal();}));
-d.addEventListener('click',e=>{if(e.target!==im)d.close();});})();
-</script>
+<script src="../../assets/site.js" defer></script>
 </body>
 </html>

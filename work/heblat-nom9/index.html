@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Outfit:wght@300;400;500&family=Bebas+Neue&family=Montserrat:wght@400;600;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../work/work.css">
+<link rel="stylesheet" href="../../assets/site.css">
 <style>
 body{--p-hero:radial-gradient(60% 70% at 80% 30%,rgba(180,139,73,.35),transparent 70%),linear-gradient(120deg,#3B2F48,#2E2438);--p-hero-ink:#F4F2EE;
 --p-head:"Bebas Neue",sans-serif;--p-head-w:400;--p-head-ls:.02em;--p-head-tt:uppercase;--p-body:"Montserrat",sans-serif;--p-accent:#B48B49;
@@ -42,7 +43,8 @@ body{--p-hero:radial-gradient(60% 70% at 80% 30%,rgba(180,139,73,.35),transparen
 <div class="shell">
   <nav class="nav" aria-label="Main">
     <a href="../../"><img src="../../img/aurelith-logo-horizontal-light.svg" alt="Aurelith Creative Lab, home" width="155" height="34"></a>
-    <ul><li><a href="../../">Home</a></li><li><a href="../../#about">About us</a></li><li><a href="../../#services">Services</a></li><li><a class="on" href="../../work/" aria-current="page">Our work</a></li><li><a href="../../#contact">Contact</a></li></ul>
+    <ul id="menu"><li><a href="../../">Home</a></li><li><a href="../../#about">About us</a></li><li><a href="../../#services">Services</a></li><li><a class="on" href="../../work/" aria-current="page">Our work</a></li><li><a href="../../#contact">Contact</a></li></ul>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 1v12M1 7h12"/></svg></button>
     <a class="btn" href="../../#contact">Start a project <i><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
   </nav>
   <main id="main">
@@ -57,25 +59,25 @@ body{--p-hero:radial-gradient(60% 70% at 80% 30%,rgba(180,139,73,.35),transparen
       <div class="visual"><img src="../img/heblat/nom9-cover.webp" alt="NOM9 poster: Nze9 and Mserfe9" width="340" height="604"></div>
     </section>
     <dl class="card meta" style="margin-top:var(--gap)"><div><dt>Client</dt><dd>Heblat Studio</dd></div><div><dt>Type</dt><dd>Studio brand, universe bible, 2D animation</dd></div><div><dt>Year</dt><dd>2025</dd></div><div><dt>Led by</dt><dd>Haytam Goayech, creator of NOM9, art director and project manager</dd></div><div><dt>Disciplines</dt><dd>Strategy, vision, branding, visuals, marketing</dd></div></dl>
-    <div class="chapter" style="--c:var(--citrine)"><span class="d"></span><div><p class="kicker">01 · The brief</p><h2>A studio that holds many worlds</h2></div><span class="line"></span></div>
+    <div class="chapter" style="--c:var(--citrine)"><span class="d"></span><div><p class="kicker">The brief</p><h2>A studio that holds many worlds</h2></div><span class="line"></span></div>
     <div class="bento">
-      <div class="pc span-7"><span class="lbl">The challenge</span><h3>Build a universe, not a logo</h3><p>Heblat creates original worlds through comics, animation and visual storytelling. It needed one identity that could hold very different projects, from absurd comedy to quiet drama, and a flagship series to prove the idea.</p><p>The answer was a 55-page brand book and universe bible: brand foundation, visual identity, shared universe rules, the NOM9 project bible, its first episode and a community launch plan.</p></div>
+      <div class="pc span-7"><span class="lbl">The challenge</span><h3>One identity for many worlds</h3><p>Heblat creates original worlds through comics, animation and visual storytelling. It needed one identity that could hold very different projects, from absurd comedy to quiet drama, and a flagship series to prove the idea.</p><p>The answer was a 55-page brand book and universe bible: brand foundation, visual identity, shared universe rules, the NOM9 project bible, its first episode and a community launch plan.</p></div>
       <div class="pc alt span-5"><span class="lbl">Slogan</span><p class="quote" style="font-size:clamp(1.6rem,2.6vw,2.2rem)">Where you feel the chaos</p><p style="margin-top:1rem;opacity:.8">Darija: Hna Fin Kathess B'rwina. Chaos is not noise. It is emotion, truth and creative energy.</p></div>
     </div>
-    <div class="chapter" style="--c:var(--amethyst)"><span class="d"></span><div><p class="kicker">02 · Strategy</p><h2>Ideas over algorithms</h2></div><span class="line"></span></div>
+    <div class="chapter" style="--c:var(--amethyst)"><span class="d"></span><div><p class="kicker">Strategy</p><h2>Ideas over algorithms</h2></div><span class="line"></span></div>
     <div class="bento">
       <div class="pc span-4"><span class="lbl">Core values</span><ul><li><b>Originality.</b> No imitation, no shortcuts.</li><li><b>Emotion.</b> Every project must make people feel.</li><li><b>Honesty.</b> Even absurdity comes from truth.</li><li><b>Patience.</b> Quality over speed.</li><li><b>Curiosity.</b> Mystery is part of the experience.</li></ul></div>
       <div class="pc span-4"><span class="lbl">Creative principles</span><ul><li>Characters come before visuals.</li><li>Humour comes from logic clashes, not noise.</li><li>Simplicity beats over-design.</li><li>Moroccan identity is felt, not explained.</li></ul><p style="margin-top:1rem"><b>Tone:</b> witty, curious, cinematic, human, slightly rebellious. Heblat never shouts. Heblat invites.</p></div>
       <div class="pc alt span-4"><span class="lbl">Heblat is / is not</span><div class="isnot"><div><h4 style="color:#D3AE6E">Is</h4><p>A creative playground. A storytelling studio. A long-term universe.</p></div><div><h4 style="color:#D3AE6E">Is not</h4><p>A trend follower. A content factory. A corporate studio with fixed formulas.</p></div></div></div>
     </div>
-    <div class="chapter" style="--c:var(--sapphire)"><span class="d"></span><div><p class="kicker">03 · Vision</p><h2>A Moroccan-born animation studio</h2></div><span class="line"></span></div>
+    <div class="chapter" style="--c:var(--sapphire)"><span class="d"></span><div><p class="kicker">Vision</p><h2>A Moroccan-born animation studio</h2></div><span class="line"></span></div>
     <div class="bento">
       <div class="pc accent span-7"><span class="lbl">Vision</span><p class="quote" style="font-size:clamp(1.2rem,2vw,1.6rem)">A unique Moroccan-born creative universe that tells original stories through humour, emotion and cinematic imagination, growing into a recognised animation and storytelling studio.</p></div>
       <div class="pc span-5"><span class="lbl">The shared universe</span><p>Projects stand alone but share themes, symbols and emotional logic. Recurring objects reward attentive viewers, and crossovers stay discreet, so the audience says "Wait… was that…?" and never "This was forced."</p><p><b>On the slate:</b> NOM9, Dyawelna, Hbibi and Al Mawroute.</p></div>
     </div>
-    <div class="chapter" style="--c:var(--citrine)"><span class="d"></span><div><p class="kicker">04 · Branding</p><h2>Freedom within structure</h2></div><span class="line"></span></div>
+    <div class="chapter" style="--c:var(--citrine)"><span class="d"></span><div><p class="kicker">Branding</p><h2>Freedom within structure</h2></div><span class="line"></span></div>
     <div class="bento">
-      <div class="pc span-4" style="display:flex;flex-direction:column;gap:1rem"><span class="lbl">Logo system</span><img src="../img/heblat/heblat-logo.webp" alt="Heblat Studio primary logo" style="width:60%;margin:0 auto"><p>Primary, secondary and icon versions: hand-drawn, slightly imperfect and built to sit quietly on everything from animation openings to merch.</p></div>
+      <div class="pc span-4" style="display:flex;flex-direction:column;gap:1rem"><span class="lbl">Logo system</span><img src="../img/heblat/heblat-logo.webp" alt="Heblat Studio primary logo" style="width:60%;margin:0 auto"><p>Primary, secondary and icon versions: hand-drawn, slightly imperfect and small enough to sit on animation openings, print and merch.</p></div>
       <div class="pc span-8"><span class="lbl">Palette and type</span><h3>Dark for depth, light for clarity, warm for chaos</h3>
         <div class="swatches"><div><i style="--s:#111111"></i><span><b>Ink</b>#111111</span></div><div><i style="--s:#F4F2EE"></i><span><b>Paper</b>#F4F2EE</span></div><div><i style="--s:#BDBDBD"></i><span><b>Smoke</b>#BDBDBD</span></div><div><i style="--s:#2B2B2B"></i><span><b>Charcoal</b>#2B2B2B</span></div><div><i style="--s:#C9A877"></i><span><b>Sand</b>#C9A877</span></div><div><i style="--s:#B48B49"></i><span><b>Mustard</b>#B48B49</span></div><div><i style="--s:#3B2F48"></i><span><b>Night plum</b>#3B2F48</span></div></div>
         <div class="type-spec"><div><span style="font:400 2rem 'Bebas Neue';letter-spacing:.02em">HEBLAT STUDIO</span><small>Bebas Neue · titles</small></div><div><span style="font:800 1.1rem Montserrat;text-transform:uppercase">Brand book & universe bible</span><small>Montserrat · headings and body</small></div></div></div>
@@ -83,16 +85,16 @@ body{--p-hero:radial-gradient(60% 70% at 80% 30%,rgba(180,139,73,.35),transparen
     </div>
     <div class="chapter" style="--c:#E0397A"><span class="d"></span><div><p class="kicker">Feature · NOM9</p><h2>Nze9 O Mserfe9</h2></div><span class="line"></span></div>
     <div class="bento">
-      <div class="pc alt span-5"><img src="../img/heblat/nom9-logo.webp" alt="NOM9 logo, Nze9 O Mserfe9" style="width:80%;margin:0 auto 1.4rem"><span class="lbl">The concept</span><p>A comic-driven 2D animation about two non-human characters whose intelligence and stupidity constantly collide, not as opposites but as forces that live in every person. Humour-driven but not childish, simple in form but layered in meaning, rooted in Moroccan Darija yet readable anywhere.</p><p>The logo swaps the Arabic letter ق for a 9 with two dots, a hybrid Arabic-Latin mark that feels expressive and instantly recognisable.</p><span class="credit">Created by Haytam Goayech · Produced by Heblat Studio</span></div>
+      <div class="pc alt span-5"><img src="../img/heblat/nom9-logo.webp" alt="NOM9 logo, Nze9 O Mserfe9" style="width:80%;margin:0 auto 1.4rem"><span class="lbl">The concept</span><p>A comic-driven 2D animation about two non-human characters whose intelligence and stupidity constantly collide, not as opposites but as forces that live in every person. Humour-driven but not childish, simple in form but layered in meaning, rooted in Moroccan Darija yet readable anywhere.</p><p>The logo swaps the Arabic letter ق for a 9 with two dots, so the mark reads in Arabic and Latin at once.</p><span class="credit">Created by Haytam Goayech · Produced by Heblat Studio</span></div>
       <div class="pc span-7"><span class="lbl">The characters</span><div class="chars">
         <div class="char"><img src="../img/heblat/book-31.webp" alt="Nze9 character sheet" loading="lazy"><h4 style="color:#C2346E">Nze9</h4><p>Sharp intelligence, manipulation and overconfidence. Believes intelligence is power, and the world keeps proving him wrong.</p></div>
         <div class="char"><img src="../img/heblat/book-33.webp" alt="Mserfe9 character sheet" loading="lazy"><h4 style="color:#3F7FD0">Mserfe9</h4><p>Emotional chaos, innocence and loyalty. Rounded, soft and explosive. He doesn't understand the world, he feels it.</p></div>
       </div>
       <p style="margin-top:1rem"><b>Episode 1:</b> Nze9 unveils a "genius invention" to prove his superiority. It starts mirroring them both, and pride turns into an identity crisis: "Me?! Then who am I?!"</p></div>
     </div>
-    <div class="chapter" style="--c:var(--emerald)"><span class="d"></span><div><p class="kicker">05 · Visuals</p><h2>Characters first, worlds second</h2></div><span class="line"></span></div>
+    <div class="chapter" style="--c:var(--emerald)"><span class="d"></span><div><p class="kicker">Visuals</p><h2>Characters first, worlds second</h2></div><span class="line"></span></div>
     <div class="gallery"><figure class="g-12"><a href="../img/heblat/shot-workshop.webp"><img src="../img/heblat/shot-workshop.webp" alt="NOM9: the invention in Nze9's workshop" loading="lazy"></a><figcaption>NOM9: the invention in Nze9's workshop</figcaption></figure><figure class="g-4 contain"><a href="../img/heblat/nom9-cover.webp"><img src="../img/heblat/nom9-cover.webp" alt="NOM9 poster" loading="lazy"></a><figcaption>NOM9 poster</figcaption></figure><figure class="g-4"><a href="../img/heblat/shot-hands-portal.webp"><img src="../img/heblat/shot-hands-portal.webp" alt="NOM9: the portal" loading="lazy"></a><figcaption>NOM9: the portal</figcaption></figure><figure class="g-4"><a href="../img/heblat/shot-couch.webp"><img src="../img/heblat/shot-couch.webp" alt="NOM9: the couch" loading="lazy"></a><figcaption>NOM9: the couch</figcaption></figure><figure class="g-6"><a href="../img/heblat/shot-xray-heart.webp"><img src="../img/heblat/shot-xray-heart.webp" alt="NOM9: the x-ray heart" loading="lazy"></a><figcaption>NOM9: the x-ray heart</figcaption></figure><figure class="g-6"><a href="../img/heblat/book-35.webp"><img src="../img/heblat/book-35.webp" alt="NOM9 logo system" loading="lazy"></a><figcaption>NOM9 logo system</figcaption></figure><figure class="g-4"><a href="../img/heblat/book-01.webp"><img src="../img/heblat/book-01.webp" alt="Heblat Studio brand book cover" loading="lazy"></a><figcaption>Heblat Studio brand book cover</figcaption></figure><figure class="g-4"><a href="../img/heblat/book-12.webp"><img src="../img/heblat/book-12.webp" alt="Heblat logo versions" loading="lazy"></a><figcaption>Heblat logo versions</figcaption></figure><figure class="g-4"><a href="../img/heblat/book-20.webp"><img src="../img/heblat/book-20.webp" alt="Symbols and patterns" loading="lazy"></a><figcaption>Symbols and patterns</figcaption></figure></div>
-    <div class="chapter" style="--c:#F4DDAE"><span class="d"></span><div><p class="kicker">06 · Marketing</p><h2>Curiosity, not virality</h2></div><span class="line"></span></div>
+    <div class="chapter" style="--c:#F4DDAE"><span class="d"></span><div><p class="kicker">Marketing</p><h2>Curiosity, not virality</h2></div><span class="line"></span></div>
     <div class="bento">
       <div class="pc span-5"><span class="lbl">Philosophy</span><h3>Heblat doesn't push content. It invites discovery.</h3><ul><li>Mystery instead of over-explanation.</li><li>Process instead of perfection.</li><li>Emotional connection instead of virality.</li></ul><p style="margin-top:1rem"><b>Instagram</b> for teasers and universe building, <b>TikTok</b> for process and behind the scenes, <b>YouTube</b> for trailers and long form.</p></div>
       <div class="pc alt span-7"><span class="lbl">Launch in phases</span><h3 style="color:#F4DDAE">No faces, no names, until the trailer</h3><div class="phases">
@@ -113,10 +115,6 @@ body{--p-hero:radial-gradient(60% 70% at 80% 30%,rgba(180,139,73,.35),transparen
   <footer><img src="../../img/aurelith-logo-horizontal-light.svg" alt="Aurelith Creative Lab" width="137" height="30"><nav aria-label="Footer"><a href="../../">Home</a><a href="../../work/">Our work</a><a href="../../#contact">Contact</a></nav><span>© 2026 Aurelith Creative Lab · Refining what's next.</span></footer>
 </div>
 <dialog class="lb" id="lb" aria-label="Image viewer"><button type="button" aria-label="Close">×</button><img alt=""><p></p></dialog>
-<script>
-(()=>{const d=document.getElementById('lb');if(!d||!d.showModal)return;const im=d.querySelector('img'),cap=d.querySelector('p');
-document.querySelectorAll('.gallery a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();im.src=a.href;const c=a.querySelector('img').alt;im.alt=c;cap.textContent=c;d.showModal();}));
-d.addEventListener('click',e=>{if(e.target!==im)d.close();});})();
-</script>
+<script src="../../assets/site.js" defer></script>
 </body>
 </html>

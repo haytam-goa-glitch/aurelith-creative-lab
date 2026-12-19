@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../work/work.css">
+<link rel="stylesheet" href="../assets/site.css">
 
 </head>
 <body>
@@ -19,7 +20,8 @@
 <div class="shell">
   <nav class="nav" aria-label="Main">
     <a href="../"><img src="../img/aurelith-logo-horizontal-light.svg" alt="Aurelith Creative Lab, home" width="155" height="34"></a>
-    <ul><li><a href="../">Home</a></li><li><a href="../#about">About us</a></li><li><a href="../#services">Services</a></li><li><a class="on" href="../work/" aria-current="page">Our work</a></li><li><a href="../#contact">Contact</a></li></ul>
+    <ul id="menu"><li><a href="../">Home</a></li><li><a href="../#about">About us</a></li><li><a href="../#services">Services</a></li><li><a class="on" href="../work/" aria-current="page">Our work</a></li><li><a href="../#contact">Contact</a></li></ul>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 1v12M1 7h12"/></svg></button>
     <a class="btn" href="../#contact">Start a project <i><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
   </nav>
   <main id="main">
@@ -29,7 +31,7 @@
           <p class="kicker g">Our work · The collection</p>
           <h1 id="w-title" class="display" style="margin-top:1rem">Every project<br>starts as <span class="g">raw stone.</span></h1>
           <div class="rule"></div>
-          <p class="lead muted">Six projects, each taken from a rough idea to a finished world: strategy, vision, branding, visuals and marketing. Every case study is shown in that project's own visual language.</p>
+          <p class="lead muted">Six projects, each with its own case study on strategy, vision, branding, visuals and marketing. Every case study uses that project's own fonts and colours.</p>
           <a class="btn" href="#projects">See the projects <i><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
         </div>
         <div class="stones" aria-hidden="true">
@@ -43,13 +45,9 @@
         <div style="position:relative;z-index:1">
           <p class="kicker g-ink">The hand behind the work</p>
           <h2>Haytam Goayech</h2>
-          <p class="muted">Known as Hitch. Designer, artist, art director and project manager, and the founder of Aurelith Creative Lab. Every project in this collection was led by Hitch, from the first sketch to the final deck.</p>
+          <p class="muted">Known as Hitch. Designer, artist, art director and project manager, and the founder of Aurelith Creative Lab. Hitch led every project on this page.</p>
         </div>
-        <div class="stats" style="position:relative;z-index:1">
-          <div><b>6</b><span>projects</span></div>
-          <div><b>5</b><span>disciplines</span></div>
-          <div><b>6</b><span>visual worlds</span></div>
-        </div>
+        <div class="chips" style="position:relative;z-index:1"><span>Art director</span><span>Project manager</span><span>Designer</span><span>Artist</span></div>
         <div class="sig" style="position:relative;z-index:1"><span class="mono">HG</span><span class="muted" style="font-size:.9rem">Strategy · Vision · Branding · Visuals · Marketing</span></div>
       </div>
     </section>
@@ -61,7 +59,7 @@
 
     <div id="projects" class="sec-title">
       <div><p class="kicker g-ink">Selected projects</p><h2 class="display" style="margin-top:.6rem">Six stones,<br><span class="g-ink">refined.</span></h2></div>
-      <p class="muted">Open a project to see the full case study: the brief, the strategy, the vision, the brand system, the visuals and how it goes to market.</p>
+      <p class="muted">Open a project to read its case study.</p>
     </div>
     <section class="bento" aria-label="Projects">
       <a class="card proj span-7 " href="aurelith/" style="--tone:#E9E2D8;--ink-c:var(--citrine-ink)">
@@ -70,23 +68,23 @@
       </a>
       <a class="card proj span-5 " href="heblat-nom9/" style="--tone:#3B2F48;--ink-c:var(--amethyst-ink)">
         <div class="shot"><img src="img/heblat/shot-workshop.webp" alt="" loading="lazy"><span class="tag">Case study</span></div>
-        <div class="info"><p class="kicker">Animation studio · 2025</p><h3>Heblat Studio & NOM9</h3><span class="round"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span><p class="muted">A Moroccan-born studio for comics and animation, and its flagship series NOM9, created by Haytam Goayech. Brand book, characters and a launch plan built on curiosity.</p><div class="chips"><span>Brand book</span><span>Characters</span><span>Launch plan</span></div></div>
+        <div class="info"><p class="kicker">Animation studio · 2025</p><h3>Heblat Studio & NOM9</h3><span class="round"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span><p class="muted">A Moroccan-born studio for comics and animation, and its flagship series NOM9, created by Haytam Goayech. Brand book, characters and a launch plan that reveals the cast step by step.</p><div class="chips"><span>Brand book</span><span>Characters</span><span>Launch plan</span></div></div>
       </a>
       <a class="card proj span-5 " href="gulai/" style="--tone:#EAFBFF;--ink-c:var(--emerald-ink)">
         <div class="shot"><img src="img/gulai/deck-01.webp" alt="" loading="lazy"><span class="tag">Case study</span></div>
-        <div class="info"><p class="kicker">Health app · Medicine tracker</p><h3>GulAi</h3><span class="round"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span><p class="muted">A calm medication companion with an AI health assistant. Identity, product story and pitch deck for an app that helps people take the right medicine at the right time.</p><div class="chips"><span>Product strategy</span><span>Identity</span><span>UI</span></div></div>
+        <div class="info"><p class="kicker">Health app · Medicine tracker</p><h3>GulAi</h3><span class="round"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span><p class="muted">A medicine tracker with an AI health assistant. Identity, product story and pitch deck for an app that helps people take the right medicine at the right time.</p><div class="chips"><span>Product strategy</span><span>Identity</span><span>UI</span></div></div>
       </a>
       <a class="card proj span-7 dark" href="crypto-scout/" style="--tone:#0C0F1E;--ink-c:var(--sapphire)">
         <div class="shot"><img src="img/crypto/deck-01.webp" alt="" loading="lazy"><span class="tag">Case study</span></div>
-        <div class="info"><p class="kicker">Market intelligence · Solana</p><h3>Crypto Scout</h3><span class="round"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span><p class="muted">A research desk that finds early Solana tokens, checks the risk first and explains every signal. Product story, scoring logic and a dark, data-dense interface.</p><div class="chips"><span>Product strategy</span><span>UI system</span><span>Pitch deck</span></div></div>
+        <div class="info"><p class="kicker">Market intelligence · Solana</p><h3>Crypto Scout</h3><span class="round"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span><p class="muted">A research desk that finds early Solana tokens, checks the risk first and explains every signal. Product story, scoring logic and a dark interface built for dense data.</p><div class="chips"><span>Product strategy</span><span>UI system</span><span>Pitch deck</span></div></div>
       </a>
       <a class="card proj span-6 " href="couples-vault/" style="--tone:#DFE6FB;--ink-c:var(--sapphire-ink)">
         <div class="shot"><img src="img/vault/deck-01.webp" alt="" loading="lazy"><span class="tag">Case study</span></div>
-        <div class="info"><p class="kicker">Private finance app for two</p><h3>Couples Financial Vault</h3><span class="round"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span><p class="muted">One private place where a couple plans, tracks and grows their money together. Two rings, one vault: brand, product and a story told through one sample couple.</p><div class="chips"><span>Brand</span><span>Product design</span><span>Storytelling</span></div></div>
+        <div class="info"><p class="kicker">Private finance app for two</p><h3>Couples Financial Vault</h3><span class="round"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span><p class="muted">One private place where a couple plans, tracks and grows their money together. Brand, product and a pitch told through one sample couple.</p><div class="chips"><span>Brand</span><span>Product design</span><span>Storytelling</span></div></div>
       </a>
       <a class="card proj span-6 dark" href="chikaverse/" style="--tone:#0A0219;--ink-c:var(--citrine)">
         <div class="shot"><img src="img/chika/deck-01.webp" alt="" loading="lazy"><span class="tag">Case study</span></div>
-        <div class="info"><p class="kicker">Story channel · Character IP</p><h3>ChikaVerse</h3><span class="round"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span><p class="muted">A true story universe hosted by Bestie, a 3D Filipino-influenced storyteller voiced by Hitch. Four playlists, four visual worlds, one face, built for the scroll.</p><div class="chips"><span>Character IP</span><span>Content system</span><span>Social</span></div></div>
+        <div class="info"><p class="kicker">Story channel · Character IP</p><h3>ChikaVerse</h3><span class="round"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span><p class="muted">A true story channel hosted by Bestie, a 3D Filipino-influenced storyteller voiced by Hitch. Four playlists, each with its own look, and one face on every thumbnail.</p><div class="chips"><span>Character IP</span><span>Content system</span><span>Social</span></div></div>
       </a>
     </section>
 
@@ -95,7 +93,7 @@
         <p class="kicker g">Your project next</p>
         <h2 id="b-title" class="display" style="margin-top:1rem">Bring us the<br>rough <span class="g">stone.</span></h2>
         <div class="rule"></div>
-        <p class="muted" style="max-width:30rem">Tell us what you are building. We will help you find its value and shape it into a brand, a product and a story people remember.</p>
+        <p class="muted" style="max-width:30rem">Tell us what you are building, and we will help you shape it.</p>
       </div>
       <div class="cta"><a class="btn" href="../#contact">Start a project <i><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a><a class="muted" href="mailto:aurelithcreativel@gmail.com" style="border-bottom:1px solid rgba(255,255,255,.25)">aurelithcreativel@gmail.com</a></div>
     </section>
@@ -103,10 +101,6 @@
   <footer><img src="../img/aurelith-logo-horizontal-light.svg" alt="Aurelith Creative Lab" width="137" height="30"><nav aria-label="Footer"><a href="../">Home</a><a href="../work/">Our work</a><a href="../#contact">Contact</a></nav><span>© 2026 Aurelith Creative Lab · Refining what's next.</span></footer>
 </div>
 <dialog class="lb" id="lb" aria-label="Image viewer"><button type="button" aria-label="Close">×</button><img alt=""><p></p></dialog>
-<script>
-(()=>{const d=document.getElementById('lb');if(!d||!d.showModal)return;const im=d.querySelector('img'),cap=d.querySelector('p');
-document.querySelectorAll('.gallery a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();im.src=a.href;const c=a.querySelector('img').alt;im.alt=c;cap.textContent=c;d.showModal();}));
-d.addEventListener('click',e=>{if(e.target!==im)d.close();});})();
-</script>
+<script src="../assets/site.js" defer></script>
 </body>
 </html>

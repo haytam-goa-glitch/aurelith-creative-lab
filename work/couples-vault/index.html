@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Outfit:wght@300;400;500&family=Manrope:wght@600;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../work/work.css">
+<link rel="stylesheet" href="../../assets/site.css">
 <style>
 body{--p-hero:radial-gradient(50% 60% at 80% 30%,rgba(139,92,246,.45),transparent 70%),radial-gradient(40% 50% at 10% 100%,rgba(240,169,27,.25),transparent 70%),linear-gradient(135deg,#3A5BFF,#5B6BFF 50%,#6D5CF6);--p-hero-ink:#FFFFFF;
 --p-head:"Manrope",sans-serif;--p-head-w:700;--p-head-ls:-.02em;--p-body:"Inter",sans-serif;--p-accent:#3A5BFF;
@@ -42,7 +43,8 @@ body{--p-hero:radial-gradient(50% 60% at 80% 30%,rgba(139,92,246,.45),transparen
 <div class="shell">
   <nav class="nav" aria-label="Main">
     <a href="../../"><img src="../../img/aurelith-logo-horizontal-light.svg" alt="Aurelith Creative Lab, home" width="155" height="34"></a>
-    <ul><li><a href="../../">Home</a></li><li><a href="../../#about">About us</a></li><li><a href="../../#services">Services</a></li><li><a class="on" href="../../work/" aria-current="page">Our work</a></li><li><a href="../../#contact">Contact</a></li></ul>
+    <ul id="menu"><li><a href="../../">Home</a></li><li><a href="../../#about">About us</a></li><li><a href="../../#services">Services</a></li><li><a class="on" href="../../work/" aria-current="page">Our work</a></li><li><a href="../../#contact">Contact</a></li></ul>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 1v12M1 7h12"/></svg></button>
     <a class="btn" href="../../#contact">Start a project <i><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
   </nav>
   <main id="main">
@@ -57,37 +59,37 @@ body{--p-hero:radial-gradient(50% 60% at 80% 30%,rgba(139,92,246,.45),transparen
       <div class="visual"><img src="../img/vault/hero-phones.webp" alt="The vault's dashboard and shares screens on two phones" width="500" height="451"></div>
     </section>
     <dl class="card meta" style="margin-top:var(--gap)"><div><dt>Client</dt><dd>Couples Financial Vault</dd></div><div><dt>Type</dt><dd>Private web app for couples</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Led by</dt><dd>Haytam Goayech, art director and project manager</dd></div><div><dt>Disciplines</dt><dd>Strategy, vision, branding, visuals, marketing</dd></div></dl>
-    <div class="chapter" style="--c:var(--sapphire)"><span class="d"></span><div><p class="kicker">01 · The brief</p><h2>A shared life, an unclear view</h2></div><span class="line"></span></div>
+    <div class="chapter" style="--c:var(--sapphire)"><span class="d"></span><div><p class="kicker">The brief</p><h2>A shared life, an unclear view</h2></div><span class="line"></span></div>
     <div class="bento">
       <div class="pc span-12"><span class="lbl">The problem</span><h3>Couples share a life, but not a clear view of their money</h3><div class="trio">
         <div><h4>Too many places to look</h4><p>Bank apps, card statements, notes and chat messages, and no single picture.</p></div>
         <div><h4>Who paid what</h4><p>Shared bills and goals blur together, so fairness turns into guesswork.</p></div>
         <div><h4>Goals drift</h4><p>Emergency funds, travel and debt payoff slip when nobody sees the progress.</p></div></div></div>
     </div>
-    <div class="chapter" style="--c:var(--amethyst)"><span class="d"></span><div><p class="kicker">02 · Strategy</p><h2>Built for two, not adapted for two</h2></div><span class="line"></span></div>
+    <div class="chapter" style="--c:var(--amethyst)"><span class="d"></span><div><p class="kicker">Strategy</p><h2>Built for two, not adapted for two</h2></div><span class="line"></span></div>
     <div class="bento">
       <div class="pc alt span-6"><span class="lbl">The solution</span><h3>One private vault, built for exactly two</h3><p>Only the two partners can sign in, and both see the same numbers in real time.</p><div class="trio" style="margin-top:1rem"><div><h4>Plan</h4><p>A monthly budget for every area, and what each partner puts in.</p></div><div><h4>Track</h4><p>Every payment in seconds, tagged with who paid.</p></div><div><h4>Grow</h4><p>Savings fill up, debts shrink, investments grow.</p></div></div></div>
       <div class="pc span-6"><span class="lbl">What makes it different</span><ul><li><b>Fair shares.</b> Every area split per partner, with who paid tracked automatically.</li><li><b>Expert tips built in.</b> 28 sourced money tips for couples, from the Gottman Institute, FINRA, Kiplinger and more.</li><li><b>Private by design.</b> Four locks: an access gate, private sign-in, data locked per member and a hardened session.</li><li><b>No running cost.</b> Built on free tiers: no fees, no ads, no subscriptions. $0 a month.</li></ul></div>
     </div>
-    <div class="chapter" style="--c:var(--sapphire)"><span class="d"></span><div><p class="kicker">03 · Vision</p><h2>A few taps a day, a full picture</h2></div><span class="line"></span></div>
+    <div class="chapter" style="--c:var(--sapphire)"><span class="d"></span><div><p class="kicker">Vision</p><h2>A few taps a day, a full picture</h2></div><span class="line"></span></div>
     <div class="bento">
       <div class="pc span-12"><span class="lbl">How it fits a real week</span><h3>Money talk without the argument</h3><div class="week"><div><b>1</b><strong>Morning.</strong> Adam fills up the car and logs AED 175 from the + button.</div><div><b>2</b><strong>Evening.</strong> Sara adds the grocery run, and her Food ring updates at once.</div><div><b>3</b><strong>Weekend.</strong> Both open the dashboard and see what's left.</div><div><b>4</b><strong>Month end.</strong> The statement lands in both inboxes and they adjust next month's shares.</div></div></div>
     </div>
-    <div class="chapter" style="--c:var(--citrine)"><span class="d"></span><div><p class="kicker">04 · Branding</p><h2>Two rings, one vault</h2></div><span class="line"></span></div>
+    <div class="chapter" style="--c:var(--citrine)"><span class="d"></span><div><p class="kicker">Branding</p><h2>Two rings, one vault</h2></div><span class="line"></span></div>
     <div class="bento">
       <div class="pc span-5" style="text-align:center"><span class="lbl">The mark</span><img src="../img/vault/rings.webp" alt="Two interlocking rings with a gold keyhole" style="width:46%;margin:1.2rem auto;background:linear-gradient(140deg,#3A5BFF,#6D5CF6);border-radius:24px;padding:20px"><p>Two partners, linked: each keeps their own ring, and together they form one shape. A gold keyhole sits in the overlap, because what the couple shares is what the vault protects.</p></div>
       <div class="pc span-7"><span class="lbl">Palette and type</span>
         <div class="swatches"><div><i style="--s:#3A5BFF"></i><span><b>Vault blue</b>#3A5BFF</span></div><div><i style="--s:#8B5CF6"></i><span><b>Violet</b>#8B5CF6</span></div><div><i style="--s:#F0A91B"></i><span><b>Gold</b>#F0A91B</span></div><div><i style="--s:#DFE6FB"></i><span><b>Frost</b>#DFE6FB</span></div></div>
         <div class="type-spec"><div><span style="font:700 1.8rem Manrope;color:#141A3A;letter-spacing:-.02em">Two rings, one vault</span><small>Manrope · headings</small></div><div><span style="font:400 1rem Inter">Glass panels, soft glow and gradients, as in the app.</span><small>Inter · text</small></div></div></div>
     </div>
-    <div class="chapter" style="--c:var(--emerald)"><span class="d"></span><div><p class="kicker">05 · Visuals</p><h2>Glass, glow and clear numbers</h2></div><span class="line"></span></div>
+    <div class="chapter" style="--c:var(--emerald)"><span class="d"></span><div><p class="kicker">Visuals</p><h2>Glass, glow and clear numbers</h2></div><span class="line"></span></div>
     <div class="gallery"><figure class="g-6"><a href="../img/vault/deck-05.webp"><img src="../img/vault/deck-05.webp" alt="The whole month at a glance" loading="lazy"></a><figcaption>The whole month at a glance</figcaption></figure><figure class="g-6"><a href="../img/vault/deck-01.webp"><img src="../img/vault/deck-01.webp" alt="Cover" loading="lazy"></a><figcaption>Cover</figcaption></figure><figure class="g-6"><a href="../img/vault/deck-08.webp"><img src="../img/vault/deck-08.webp" alt="Monthly targets, one ring per area" loading="lazy"></a><figcaption>Monthly targets, one ring per area</figcaption></figure><figure class="g-6"><a href="../img/vault/deck-11.webp"><img src="../img/vault/deck-11.webp" alt="Fair shares per partner" loading="lazy"></a><figcaption>Fair shares per partner</figcaption></figure><figure class="g-4"><a href="../img/vault/deck-16.webp"><img src="../img/vault/deck-16.webp" alt="Made for the phone" loading="lazy"></a><figcaption>Made for the phone</figcaption></figure><figure class="g-4"><a href="../img/vault/deck-18.webp"><img src="../img/vault/deck-18.webp" alt="Four locks keep the vault private" loading="lazy"></a><figcaption>Four locks keep the vault private</figcaption></figure><figure class="g-4"><a href="../img/vault/deck-22.webp"><img src="../img/vault/deck-22.webp" alt="The brand: two rings, one vault" loading="lazy"></a><figcaption>The brand: two rings, one vault</figcaption></figure></div>
-    <div class="chapter" style="--c:#F4DDAE"><span class="d"></span><div><p class="kicker">06 · Marketing</p><h2>One sample couple tells the story</h2></div><span class="line"></span></div>
+    <div class="chapter" style="--c:#F4DDAE"><span class="d"></span><div><p class="kicker">Marketing</p><h2>One sample couple tells the story</h2></div><span class="line"></span></div>
     <div class="bento">
-      <div class="pc span-6"><span class="lbl">Storytelling device</span><h3>Meet Adam and Sara</h3><p>Two incomes, one home, a car loan, a credit card to clear and a trip they keep postponing. Every screen in the deck follows the same fictional couple, so features turn into moments people recognise.</p><div class="couple"><div><small>Partner A</small><b>Adam</b>Pays the bigger house and car shares.</div><div><small>Partner B</small><b>Sara</b>Runs groceries and tops up the travel goal.</div></div></div>
-      <div class="pc accent span-6"><span class="lbl">The message</span><p class="big">$0 a month</p><h3 style="margin-top:.8rem">Plan together. Track together. Grow together.</h3><p>A 24-slide deck that moves from a shared problem to a private solution, then proves it screen by screen, and closes on a three-beat promise couples can repeat.</p></div>
+      <div class="pc span-6"><span class="lbl">Storytelling device</span><h3>Meet Adam and Sara</h3><p>Two incomes, one home, a car loan, a credit card to clear and a trip they keep postponing. Every screen in the deck follows the same fictional couple, so each feature shows up as a real moment in their week.</p><div class="couple"><div><small>Partner A</small><b>Adam</b>Pays the bigger house and car shares.</div><div><small>Partner B</small><b>Sara</b>Runs groceries and tops up the travel goal.</div></div></div>
+      <div class="pc accent span-6"><span class="lbl">The message</span><p class="big">$0 a month</p><h3 style="margin-top:.8rem">Plan together. Track together. Grow together.</h3><p>A 24-slide deck. It opens on a problem every couple knows, shows the app screen by screen, and ends on one line couples can repeat.</p></div>
     </div>
-    <div class="chapter" style="--c:var(--citrine)"><span class="d"></span><div><p class="kicker">Result</p><h2>A money app with a relationship at its heart</h2></div><span class="line"></span></div>
+    <div class="chapter" style="--c:var(--citrine)"><span class="d"></span><div><p class="kicker">Result</p><h2>A money app made for two people</h2></div><span class="line"></span></div>
     <section class="card dark pad" aria-labelledby="del-title">
       <p class="kicker g">What Aurelith delivered</p>
       <h2 id="del-title" class="display" style="font-size:clamp(1.4rem,2.6vw,2.1rem);margin-top:.6rem">Brand and product story, built for two</h2>
@@ -101,10 +103,6 @@ body{--p-hero:radial-gradient(50% 60% at 80% 30%,rgba(139,92,246,.45),transparen
   <footer><img src="../../img/aurelith-logo-horizontal-light.svg" alt="Aurelith Creative Lab" width="137" height="30"><nav aria-label="Footer"><a href="../../">Home</a><a href="../../work/">Our work</a><a href="../../#contact">Contact</a></nav><span>© 2026 Aurelith Creative Lab · Refining what's next.</span></footer>
 </div>
 <dialog class="lb" id="lb" aria-label="Image viewer"><button type="button" aria-label="Close">×</button><img alt=""><p></p></dialog>
-<script>
-(()=>{const d=document.getElementById('lb');if(!d||!d.showModal)return;const im=d.querySelector('img'),cap=d.querySelector('p');
-document.querySelectorAll('.gallery a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();im.src=a.href;const c=a.querySelector('img').alt;im.alt=c;cap.textContent=c;d.showModal();}));
-d.addEventListener('click',e=>{if(e.target!==im)d.close();});})();
-</script>
+<script src="../../assets/site.js" defer></script>
 </body>
 </html>

@@ -56,7 +56,7 @@ section{margin-top:var(--gap)}
 .btn{white-space:nowrap;display:inline-flex;align-items:center;gap:.7rem;min-height:44px;padding:.55rem .6rem .55rem 1.3rem;border-radius:999px;font:500 .68rem/1 var(--head);letter-spacing:.22em;text-transform:uppercase;color:#1A1206;
   background:var(--glass-gold);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,240,210,.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 24px -12px rgba(169,122,54,.8);cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s}
 .btn i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(13,13,15,.85);color:var(--citrine);font-style:normal}
-.btn:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 16px 28px -12px rgba(169,122,54,.9)}
+.btn:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 16px 28px -12px rgba(169,122,54,.9)}
 .round{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid currentColor;background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:transform .25s;flex:none}
 a.card:hover .round,a:hover>.round{transform:rotate(-45deg)}
 .arrow{width:16px;height:16px}
@@ -67,7 +67,6 @@ a.card:hover .round,a:hover>.round{transform:rotate(-45deg)}
 .nav img{height:34px;width:auto}
 .nav ul{display:flex;gap:6px;list-style:none;padding:4px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
 .nav ul a{display:block;padding:.6rem 1.1rem;border-radius:999px;font:400 .68rem var(--head);letter-spacing:.22em;text-transform:uppercase;color:var(--on-dark-2);transition:background .2s,color .2s;white-space:nowrap}
-.nav-work{display:none}
 .nav ul a:hover,.nav ul a.on{color:#1A1206;background:linear-gradient(140deg,rgba(248,232,198,.9),rgba(217,174,107,.85))}
 
 footer{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:var(--gap);padding:18px 24px;border-radius:999px;background:var(--obsidian);color:var(--on-dark-2);font-size:.88rem}

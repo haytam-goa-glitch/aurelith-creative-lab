@@ -1,0 +1,68 @@
+/* Aurelith: shared polish layer for every page (home and /work).
+   Browser surfaces, phone menu, feedback states and the one authored
+   entrance: things come into focus the way a stone is refined. */
+
+:root{--out:cubic-bezier(.16,1,.3,1);--sel:rgba(217,174,107,.38)}
+::selection{background:var(--sel);color:inherit}
+html{scrollbar-color:rgba(133,96,31,.55) transparent;caret-color:#A97A36}
+[id]{scroll-margin-top:96px}
+a{text-underline-offset:.2em}
+.stats b,.nums b,.tl b,.score,.meta dd,.pc .big,.week b,.steps b,.phases b{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Buttons stay still under the pointer. The arrow carries the motion. */
+.btn{transition:box-shadow .25s var(--out),background-color .25s,filter .25s}
+.btn:hover{transform:none}
+.btn i{transition:transform .3s var(--out)}
+.btn:hover i{transform:translateX(3px)}
+.btn:active{filter:brightness(.96)}
+.btn:active i{transform:translateX(1px) scale(.94)}
+.round{transition:transform .35s var(--out),background-color .25s}
+a.card:active .round{transform:rotate(-45deg) scale(.92)}
+
+/* Phone menu */
+.menu-btn{display:none;align-items:center;gap:.55rem;min-height:44px;padding:0 1rem;border-radius:999px;border:1px solid rgba(244,221,174,.35);background:rgba(255,255,255,.06);color:var(--on-dark,#F1ECE6);font:500 .64rem var(--head);letter-spacing:.22em;text-transform:uppercase;cursor:pointer;margin-left:auto}
+.menu-btn svg{width:14px;height:14px;transition:transform .3s var(--out)}
+.nav.open .menu-btn svg{transform:rotate(45deg)}
+@media (max-width:640px){
+  .nav{flex-wrap:wrap}
+  .menu-btn{display:inline-flex}
+  .nav>ul{display:flex!important;order:9;flex-basis:100%;flex-direction:column;gap:2px;margin:0;padding:0;border:0;border-radius:0;background:none;
+    max-height:0;overflow:hidden;opacity:0;visibility:hidden;transition:max-height .35s var(--out),opacity .2s,visibility 0s .35s,margin .35s var(--out)}
+  .nav.open>ul{max-height:320px;opacity:1;visibility:visible;margin:8px 0 4px;transition:max-height .45s var(--out),opacity .3s,visibility 0s,margin .45s var(--out)}
+  .nav>ul a{padding:.95rem 1rem;font-size:.7rem;border-radius:14px}
+  .nav.open{border-radius:26px}
+}
+
+/* Entrance: one moment per page, content stays visible if animation never runs */
+@keyframes rise-clip{from{clip-path:inset(0 -10% 100% -10%);transform:translateY(.35em)}to{clip-path:inset(-20% -10% -20% -10%);transform:none}}
+@keyframes focus-in{from{filter:blur(16px) brightness(.55);opacity:.35;transform:scale(1.04)}to{filter:none;opacity:1;transform:none}}
+@keyframes fade-up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes sweep{from{background-position:120% 0}to{background-position:0 0}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+  .hero h1,.w-hero h1,.p-hero h1{animation:rise-clip .9s var(--out) .1s both}
+  .hero h1 .g,.w-hero h1 .g{background-image:linear-gradient(100deg,#F4DDAE 0%,#D9AE6B 30%,#A97A36 55%,#FFF4DC 70%,#D9AE6B 85%);background-size:250% 100%;animation:sweep 1.6s var(--out) .55s both}
+  .hero .rule,.w-hero .rule{animation:fade-up .7s var(--out) .45s both}
+  .hero p,.hero .btn,.w-hero p,.w-hero .btn,.p-hero p,.p-hero .logo,.p-hero .wm,.p-hero .brand,.p-hero .credit,.p-hero .tags,.p-hero .hash,.p-hero .eyebrow{animation:fade-up .7s var(--out) .5s both}
+  .p-hero .visual,.w-hero .stones,.cta-card img{animation:focus-in 1.2s var(--out) .2s both}
+  .side .bar{animation:fade-up .6s var(--out) both}
+  .side .bar:nth-child(2){animation-delay:.25s}.side .bar:nth-child(3){animation-delay:.3s}.side .bar:nth-child(4){animation-delay:.35s}.side .bar:nth-child(5){animation-delay:.4s}
+  .sticker{animation:fade-up .5s var(--out) 1s both}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero h1,.w-hero h1,.p-hero h1,.p-hero .visual,.w-hero .stones{animation:fade .4s ease-out both}
+}
+
+/* Floating gems rest when they are off screen */
+.paused img{animation-play-state:paused!important}
+
+/* Lightbox: opens from the image, closes faster than it opens */
+dialog.lb[open]{animation:lb-in .35s var(--out)}
+dialog.lb[open]::backdrop{animation:fade .3s ease-out}
+dialog.lb.closing{animation:lb-out .16s ease-in forwards}
+dialog.lb.closing::backdrop{animation:fade .16s ease-in reverse forwards}
+@keyframes lb-in{from{opacity:0;transform:scale(.96);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes lb-out{to{opacity:0;transform:scale(.98)}}
+dialog.lb button:hover{background:rgba(217,174,107,.3)}
+@media (prefers-reduced-motion:reduce){dialog.lb[open],dialog.lb.closing{animation-name:fade}}
