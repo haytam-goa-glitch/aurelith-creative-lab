@@ -116,7 +116,10 @@ section{margin-top:var(--gap)}
 .svc .kicker{color:var(--ink-c)}
 .svc h3{font:300 clamp(1.25rem,2vw,1.7rem)/1.12 var(--head);letter-spacing:.1em;text-transform:uppercase;margin:.9rem 0 .7rem}
 .svc h3 b{font-weight:300;color:var(--c)}
-.svc p{max-width:22rem}
+.svc p{max-width:27rem;font-size:clamp(1rem,1.3vw,1.22rem);line-height:1.5}
+.svc .p-narrow{max-width:min(27rem,62%)}
+.svc .p-right{text-align:right;margin-left:auto}
+@media (max-width:640px){.svc .p-narrow{max-width:none}.svc .p-right{text-align:left;margin-left:0}}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:1.4rem;max-width:24rem}
 .chips.right{align-self:flex-end;justify-content:flex-end}
 .chips span{font-size:.8rem;padding:.38rem .8rem;border-radius:999px;background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.8)}
@@ -129,7 +132,7 @@ section{margin-top:var(--gap)}
 .c-amethyst{--c:var(--amethyst);--ink-c:var(--amethyst-ink);background:linear-gradient(150deg,rgba(250,247,253,.7),rgba(222,212,238,.45))}
 .c-sapphire{--c:var(--sapphire);--ink-c:var(--sapphire-ink);background:linear-gradient(150deg,rgba(246,249,252,.7),rgba(206,219,232,.45))}
 .c-emerald{--c:var(--emerald);--ink-c:var(--emerald-ink);background:linear-gradient(150deg,rgba(246,250,247,.7),rgba(204,224,212,.45))}
-.big{min-height:520px}
+.big{min-height:470px}
 
 /* banner on the celestial scene, gems keep floating */
 .banner{display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:380px;background-image:linear-gradient(90deg,rgba(8,8,10,.85),rgba(8,8,10,.35) 55%,rgba(8,8,10,.1)),url(img/bg-celestial.webp)}
@@ -387,7 +390,7 @@ footer img{height:30px;width:auto}
     <a id="citrine" class="card pad svc c-citrine span-7 big" href="#contact">
       <span class="round"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
       <span class="glow" style="width:520px;height:520px;left:-200px;bottom:-220px"></span>
-      <img class="gem" src="img/gem-citrine.webp" alt="" width="362" height="600" style="left:-80px;bottom:-250px;width:310px;rotate:28deg">
+      <img class="gem" src="img/gem-citrine.webp" alt="" width="362" height="600" style="left:-30px;bottom:-110px;width:230px;rotate:22deg">
       <p class="kicker">Citrine · Branding &amp; rebranding</p>
       <h3>Discovers<br>opportunity<b>.</b></h3>
       <p class="muted">We find the position your brand can own, then give it an identity and a story people remember.</p>
@@ -396,7 +399,7 @@ footer img{height:30px;width:auto}
     <a id="amethyst" class="card pad svc c-amethyst span-5 big" href="#contact">
       <span class="round"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
       <span class="glow" style="width:460px;height:460px;right:-180px;bottom:-200px"></span>
-      <img class="gem" src="img/gem-amethyst.webp" alt="" width="424" height="600" style="right:-100px;bottom:-230px;width:310px;rotate:-26deg">
+      <img class="gem" src="img/gem-amethyst.webp" alt="" width="424" height="600" style="right:-50px;bottom:-100px;width:250px;rotate:-20deg">
       <p class="kicker">Amethyst · Experience design</p>
       <h3>Shapes meaningful<br>experiences<b>.</b></h3>
       <p class="muted">Websites and apps that people understand the first time they use them.</p>
@@ -405,17 +408,19 @@ footer img{height:30px;width:auto}
     <a id="sapphire" class="card pad svc c-sapphire span-5" href="#contact">
       <span class="round"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
       <span class="glow" style="width:380px;height:380px;right:-150px;bottom:-170px"></span>
-      <img class="gem" src="img/gem-sapphire.webp" alt="" width="424" height="600" style="right:-80px;bottom:-170px;width:240px;rotate:-24deg">
+      <img class="gem" src="img/gem-sapphire.webp" alt="" width="424" height="600" style="right:-30px;bottom:-70px;width:200px;rotate:-18deg">
       <p class="kicker">Sapphire · Digital solutions</p>
       <h3>Builds intelligent<br>systems<b>.</b></h3>
+      <p class="muted p-narrow">AI tools and custom software that take repetitive work off your team and answer questions in seconds.</p>
       <div class="chips"><span>AI applications</span><span>Generative AI</span><span>Custom software</span></div>
     </a>
     <a id="emerald" class="card pad svc c-emerald span-7" href="#contact">
       <span class="round"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
       <span class="glow" style="width:420px;height:420px;left:-170px;bottom:-190px"></span>
-      <img class="gem" src="img/gem-emerald.webp" alt="" width="426" height="600" style="left:-60px;bottom:-150px;width:260px;rotate:26deg">
-      <p class="kicker" style="text-align:right;padding-right:60px">Emerald · Operations optimization</p>
+      <img class="gem" src="img/gem-emerald.webp" alt="" width="426" height="600" style="left:-40px;bottom:-70px;width:250px;rotate:22deg">
+      <p class="kicker">Emerald · Operations optimization</p>
       <h3 style="text-align:right">Helps businesses<br>grow sustainably<b>.</b></h3>
+      <p class="muted p-right">We map how work moves through your business, remove the slow steps and connect the tools you already use.</p>
       <div class="chips right"><span>Process audits</span><span>Workflow automation</span><span>Systems integration</span></div>
     </a>
   </section>
