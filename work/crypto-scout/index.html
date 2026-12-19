@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crypto Scout · Case study · Aurelith</title>
+<meta name="description" content="Crypto Scout: early Solana token research with risk-first, explainable scoring. Product strategy, brand and UI by Aurelith Creative Lab.">
+<meta name="theme-color" content="#0D0D0F">
+<link rel="icon" href="../../img/favicon-white.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Outfit:wght@300;400;500&family=Geist:wght@300;400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../work/work.css">
+<style>
+body{--p-hero:radial-gradient(50% 70% at 20% 0%,rgba(91,106,255,.35),transparent 70%),radial-gradient(40% 60% at 100% 100%,rgba(140,80,220,.25),transparent 70%),linear-gradient(160deg,#121733,#0C0F1E 60%);--p-hero-ink:#E6EBFF;
+--p-head:"Geist",sans-serif;--p-head-w:300;--p-head-ls:-.02em;--p-body:"Geist",sans-serif;--p-accent:#7FB8FF;
+--p-surface:linear-gradient(160deg,#151A36,#0E1124);--p-text:#C9D1EE;--p-surface-2:#0B0D1A;--p-text-2:#C9D1EE;--p-accent-bg:linear-gradient(120deg,#4F6BFF,#7B5CFF);--p-on-accent:#fff;
+--p-r:16px;--p-line:rgba(130,150,255,.16);--p-tile:rgba(255,255,255,.03);--p-lbl:400 .66rem/1.5 "Geist Mono",monospace;--p-lbl-ls:.24em;--p-shadow:0 24px 50px -28px rgba(5,8,30,.9)}
+.pc h3,.pc h4{color:#F1F4FF}
+.pc .lbl{color:#8EC9FF}
+.pc.accent .lbl{color:#fff}
+.p-hero{background-image:var(--p-hero),linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:auto,40px 40px,40px 40px;grid-template-columns:.9fr 1.1fr}
+.p-hero .logo{max-height:56px;mix-blend-mode:lighten}
+.pc img[src*="crypto/logo"]{mix-blend-mode:lighten}
+.p-hero h1{font-size:clamp(2.6rem,5.4vw,4.6rem)}
+.p-hero .visual img{border-radius:14px;border:1px solid rgba(130,150,255,.25);box-shadow:0 40px 80px -30px rgba(0,0,0,.8);max-height:430px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:1.4rem}
+.tags span{font:400 .72rem "Geist Mono",monospace;padding:.4rem .8rem;border-radius:999px;border:1px solid rgba(130,150,255,.3);background:rgba(79,107,255,.12)}
+.weights{display:grid;gap:12px;margin-top:1rem}
+.weights div{display:grid;grid-template-columns:110px 1fr 44px;align-items:center;gap:12px;font-size:.88rem}
+.weights i{height:6px;border-radius:6px;background:linear-gradient(90deg,#38E1C6,#7FB8FF);width:var(--w)}
+.weights span:last-child{font-family:"Geist Mono";text-align:right}
+.score{display:grid;place-items:center;width:120px;height:120px;border-radius:50%;margin:0 auto 1rem;border:6px solid rgba(56,225,198,.25);border-top-color:#38E1C6;border-right-color:#38E1C6;font:300 2.8rem Geist;color:#fff}
+.mono{font-family:"Geist Mono",monospace}
+.cmp{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:.8rem}
+.cmp th{font:400 .62rem "Geist Mono";letter-spacing:.2em;text-transform:uppercase;text-align:left;color:#8EC9FF;padding:.6rem .4rem;border-bottom:1px solid rgba(130,150,255,.2)}
+.cmp td{padding:.7rem .4rem;border-bottom:1px solid rgba(130,150,255,.1);vertical-align:top}
+.cmp td:first-child{color:#F1F4FF}.cmp td:last-child{color:#BFF5EA}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:1rem}
+.nums div{padding:14px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(130,150,255,.14)}
+.nums b{display:block;font:300 2rem "Geist Mono";color:#38E1C6}
+@media(max-width:980px){.p-hero{grid-template-columns:1fr}}
+@media(max-width:640px){.cmp{font-size:.8rem}.nums{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bg" aria-hidden="true"><svg viewBox="0 0 1400 900" fill="none" stroke="currentColor"><ellipse cx="700" cy="450" rx="680" ry="200" transform="rotate(-12 700 450)"/><ellipse cx="760" cy="420" rx="520" ry="140" transform="rotate(-12 760 420)" stroke-dasharray="3 8"/></svg></div>
+<div class="shell">
+  <nav class="nav" aria-label="Main">
+    <a href="../../"><img src="../../img/aurelith-logo-horizontal-light.svg" alt="Aurelith Creative Lab, home" width="155" height="34"></a>
+    <ul><li><a href="../../">Home</a></li><li><a href="../../#about">About us</a></li><li><a href="../../#services">Services</a></li><li><a class="on" href="../../work/" aria-current="page">Our work</a></li><li><a href="../../#contact">Contact</a></li></ul>
+    <a class="btn" href="../../#contact">Start a project <i><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
+  </nav>
+  <main id="main">
+    <div class="card crumb"><ol><li><a href="../../">Home</a></li><li><a href="../">Our work</a></li><li aria-current="page">Crypto Scout</li></ol><div class="pn"><a href="../gulai/"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 8H3M7 4L3 8l4 4"/></svg> Previous</a><a href="../couples-vault/">Next <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div></div>
+    <section class="p-hero" aria-labelledby="h1">
+      <div>
+        <img class="logo" src="../img/crypto/logo.webp" alt="Crypto Scout: detect, analyze, report" width="300" height="68">
+        <h1 id="h1">Intelligence,<br>not noise.</h1>
+        <p>Crypto Scout finds early Solana tokens, checks the risk first, and explains every signal with evidence you can verify.</p>
+        <div class="tags"><span>Live on Solana</span><span>Deterministic scoring</span><span>Telegram alerts</span></div>
+      </div>
+      <div class="visual"><img src="../img/crypto/hero-desk.webp" alt="Crypto Scout market pulse dashboard" width="600" height="514"></div>
+    </section>
+    <dl class="card meta" style="margin-top:var(--gap)"><div><dt>Client</dt><dd>Crypto Scout</dd></div><div><dt>Type</dt><dd>Market intelligence web app</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Led by</dt><dd>Haytam Goayech</dd></div><div><dt>Disciplines</dt><dd>Strategy, vision, branding, visuals, marketing</dd></div></dl>
+    <div class="chapter" style="--c:var(--sapphire)"><span class="d"></span><div><p class="kicker">01 · The brief</p><h2>Too fast to research by hand</h2></div><span class="line"></span></div>
+    <div class="bento">
+      <div class="pc span-12"><span class="lbl">01 · The problem</span><h3>New Solana tokens launch faster than anyone can research them.</h3><p>Checking one token by hand means a price chart, a contract scanner, a holder explorer, X search and a wallet tracker. By the time it's done, the move is over or the liquidity is gone.</p>
+      <div class="trio" style="grid-template-columns:repeat(4,1fr);margin-top:1rem"><div><span class="lbl">Volume</span><h4>Too many launches</h4><p>Thousands a day, nearly all noise.</p></div><div><span class="lbl">Risk</span><h4>Traps look like chances</h4><p>Rugs and honeypots hide behind a green candle.</p></div><div><span class="lbl">Hype</span><h4>Attention is easy to fake</h4><p>Bots make a token look popular.</p></div><div><span class="lbl">Time</span><h4>Data goes stale</h4><p>An hour-old safety check can be wrong now.</p></div></div></div>
+    </div>
+    <div class="chapter" style="--c:var(--amethyst)"><span class="d"></span><div><p class="kicker">02 · Strategy</p><h2>Risk first, explained always</h2></div><span class="line"></span></div>
+    <div class="bento">
+      <div class="pc span-4"><span class="lbl">02 · The solution</span><h3>One research desk. Every check. One score.</h3><ul><li><b>Detect</b> new tokens, rising attention and smart-money moves.</li><li><b>Analyze</b> safety, chart health, hype and earlyness.</li><li><b>Report</b> a clear verdict, the biggest risk and the age of the evidence.</li></ul></div>
+      <div class="pc span-4"><span class="lbl">04 · The Scout score</span><div class="score">74</div><h4 style="text-align:center">Deterministic. Explainable. No black box.</h4><div class="weights"><div><span>Hype</span><i style="--w:100%"></i><span>35%</span></div><div><span>Safety</span><i style="--w:86%"></i><span>30%</span></div><div><span>Chart health</span><i style="--w:57%"></i><span>20%</span></div><div><span>Earlyness</span><i style="--w:43%"></i><span>15%</span></div></div></div>
+      <div class="pc alt span-4"><span class="lbl">Product rules</span><h3>Safety before upside. Always.</h3><ul><li>A token that fails a hard guardrail is blocked, whatever its hype.</li><li>"Not checked" never counts as a pass.</li><li>Missing data is marked "No data", never counted as zero.</li><li>Every signal answers why, the biggest risk and how fresh the evidence is.</li><li>Scout grades its own calls on what the price did next.</li></ul></div>
+    </div>
+    <div class="chapter" style="--c:var(--sapphire)"><span class="d"></span><div><p class="kicker">03 · Vision</p><h2>Built today, getting sharper</h2></div><span class="line"></span></div>
+    <div class="bento">
+      <div class="pc accent span-5"><span class="lbl">The promise</span><p class="quote" style="font-weight:300">Hours of tab-switching, replaced by one ranked list with the reasoning attached.</p></div>
+      <div class="pc span-7"><span class="lbl">Running nonstop</span><h3>Five kinds of evidence, around the clock</h3><p>Market, safety, token data, wallets and social attention, from DexScreener, GoPlus, RugCheck, Jupiter, Helius and X, plus candles built in-house.</p><div class="nums"><div><b>~350</b><span class="mono">pipeline jobs / hour</span></div><div><b>24/7</b><span class="mono">scanning and scoring</span></div><div><b>4</b><span class="mono">weighted factors</span></div></div><p style="margin-top:1rem"><b>Next:</b> RugCheck and Jupiter evidence inside the score, Reddit and more social sources, holder-cluster checks, more Telegram recipients.</p></div>
+    </div>
+    <div class="chapter" style="--c:var(--citrine)"><span class="d"></span><div><p class="kicker">04 · Branding</p><h2>A scout's lens in the dark</h2></div><span class="line"></span></div>
+    <div class="bento">
+      <div class="pc span-5" style="display:flex;flex-direction:column;gap:1rem"><span class="lbl">Mark and voice</span><img src="../img/crypto/logo.webp" alt="Crypto Scout logo" style="width:90%"><p>A pair of linked lenses: the scout looking closer. The voice is calm, exact and evidence-led, the opposite of the hype it filters. Detect · Analyze · Report.</p></div>
+      <div class="pc span-7"><span class="lbl">Palette and type</span>
+        <div class="swatches"><div><i style="--s:#0C0F1E"></i><span><b>Deep space</b>#0C0F1E</span></div><div><i style="--s:#1D264F"></i><span><b>Night navy</b>#1D264F</span></div><div><i style="--s:#4F6BFF"></i><span><b>Scout blue</b>#4F6BFF</span></div><div><i style="--s:#7B5CFF"></i><span><b>Signal violet</b>#7B5CFF</span></div><div><i style="--s:#38E1C6"></i><span><b>Signal mint</b>#38E1C6</span></div><div><i style="--s:#E6EBFF"></i><span><b>Ice text</b>#E6EBFF</span></div></div>
+        <div class="type-spec"><div><span style="font:300 2rem Geist;color:#fff">Intelligence, not noise.</span><small>Geist Light</small></div><div><span class="mono" style="font-size:.9rem;letter-spacing:.2em;color:#8EC9FF">05 · RISK FIRST · 5,112 TRACKED</span><small>Geist Mono · labels and data</small></div></div></div>
+    </div>
+    <div class="chapter" style="--c:var(--emerald)"><span class="d"></span><div><p class="kicker">05 · Visuals</p><h2>Data-dense, never cluttered</h2></div><span class="line"></span></div>
+    <div class="gallery"><figure class="g-6"><a href="../img/crypto/deck-04.webp"><img src="../img/crypto/deck-04.webp" alt="Market pulse dashboard" loading="lazy"></a><figcaption>Market pulse dashboard</figcaption></figure><figure class="g-6"><a href="../img/crypto/deck-05.webp"><img src="../img/crypto/deck-05.webp" alt="The Scout score" loading="lazy"></a><figcaption>The Scout score</figcaption></figure><figure class="g-6"><a href="../img/crypto/deck-08.webp"><img src="../img/crypto/deck-08.webp" alt="Live signals, ranked" loading="lazy"></a><figcaption>Live signals, ranked</figcaption></figure><figure class="g-6"><a href="../img/crypto/deck-09.webp"><img src="../img/crypto/deck-09.webp" alt="One page per token" loading="lazy"></a><figcaption>One page per token</figcaption></figure><figure class="g-4"><a href="../img/crypto/deck-06.webp"><img src="../img/crypto/deck-06.webp" alt="Safety checks" loading="lazy"></a><figcaption>Safety checks</figcaption></figure><figure class="g-4"><a href="../img/crypto/deck-14.webp"><img src="../img/crypto/deck-14.webp" alt="The full desk on mobile" loading="lazy"></a><figcaption>The full desk on mobile</figcaption></figure><figure class="g-4"><a href="../img/crypto/deck-12.webp"><img src="../img/crypto/deck-12.webp" alt="Scout grades its own calls" loading="lazy"></a><figcaption>Scout grades its own calls</figcaption></figure></div>
+    <div class="chapter" style="--c:#F4DDAE"><span class="d"></span><div><p class="kicker">06 · Marketing</p><h2>Sell the method, not the moon</h2></div><span class="line"></span></div>
+    <div class="bento">
+      <div class="pc span-7"><span class="lbl">14 · Why Crypto Scout</span><h3>Hours of tab-switching, replaced</h3><table class="cmp"><thead><tr><th scope="col"></th><th scope="col">By hand</th><th scope="col">With Crypto Scout</th></tr></thead><tbody>
+        <tr><td>Finding tokens</td><td>Scroll launch lists and hope</td><td>Ranked list, scored as they appear</td></tr>
+        <tr><td>Safety</td><td>Paste the address into several scanners</td><td>Every check on one card, risk first</td></tr>
+        <tr><td>Hype</td><td>Search X and guess what's real</td><td>Mentions, authors and manipulation flags</td></tr>
+        <tr><td>Track record</td><td>Memory and screenshots</td><td>Every signal graded automatically</td></tr></tbody></table></div>
+      <div class="pc alt span-5"><span class="lbl">Go to market</span><h3>A demo-led product overview</h3><ul><li>A 17-slide product overview that walks from problem to engine to roadmap.</li><li>Alerts that live where traders already are: Telegram, with morning and evening digests.</li><li>One call to action: request a demo.</li><li>Honest by default: research signals, not investment advice.</li></ul></div>
+    </div>
+    <div class="chapter" style="--c:var(--citrine)"><span class="d"></span><div><p class="kicker">Result</p><h2>Trust as the product</h2></div><span class="line"></span></div>
+    <section class="card dark pad" aria-labelledby="del-title">
+      <p class="kicker g">What Aurelith delivered</p>
+      <h2 id="del-title" class="display" style="font-size:clamp(1.4rem,2.6vw,2.1rem);margin-top:.6rem">A data product that explains itself</h2>
+      <div class="delivered"><div><b>Strategy</b><p>Risk-first scoring logic and rules</p></div><div><b>Vision</b><p>Promise, engine and roadmap</p></div><div><b>Branding</b><p>Lens mark, night palette, Geist</p></div><div><b>Visuals</b><p>Dashboard, signals, token pages</p></div><div><b>Marketing</b><p>Product overview and demo story</p></div></div>
+    </section>
+    <div class="next">
+      <a class="card" href="../couples-vault/"><img src="../img/vault/deck-01.webp" alt="" loading="lazy"><div><p class="kicker g-ink">Next project</p><h3>Couples Financial Vault</h3></div><span class="round"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a>
+      <a class="card c-gold" href="../../#contact"><div><p class="kicker">Your turn</p><h3>Start a project with Aurelith</h3></div><span class="round"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a>
+    </div>
+  </main>
+  <footer><img src="../../img/aurelith-logo-horizontal-light.svg" alt="Aurelith Creative Lab" width="137" height="30"><nav aria-label="Footer"><a href="../../">Home</a><a href="../../work/">Our work</a><a href="../../#contact">Contact</a></nav><span>© 2026 Aurelith Creative Lab · Refining what's next.</span></footer>
+</div>
+<dialog class="lb" id="lb" aria-label="Image viewer"><button type="button" aria-label="Close">×</button><img alt=""><p></p></dialog>
+<script>
+(()=>{const d=document.getElementById('lb');if(!d||!d.showModal)return;const im=d.querySelector('img'),cap=d.querySelector('p');
+document.querySelectorAll('.gallery a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();im.src=a.href;const c=a.querySelector('img').alt;im.alt=c;cap.textContent=c;d.showModal();}));
+d.addEventListener('click',e=>{if(e.target!==im)d.close();});})();
+</script>
+</body>
+</html>
