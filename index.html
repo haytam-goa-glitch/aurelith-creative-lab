@@ -304,6 +304,37 @@ footer img{height:30px;width:auto}
 @media (max-width:1180px){.nav ul{gap:2px}.nav ul a{padding:.6rem .8rem;letter-spacing:.16em}}
 @media (max-width:980px){.proc .span-3,.proc .span-4,.proc .span-5{grid-column:span 6}}
 @media (max-width:640px){.has-gem .top,.has-gem h3,.has-gem p,.has-gem .chips{max-width:none}.stage .pgem{display:none}.proc .span-3,.proc .span-4,.proc .span-5{grid-column:span 12}.stage .n{font-size:2rem}}
+
+/* selected work strip */
+.sel{display:flex;flex-direction:column;color:var(--ink);isolation:isolate}
+.sel.dark{color:var(--on-dark)}
+.sel .shot{position:relative;flex:1;min-height:250px;margin:10px 10px 0;border-radius:calc(var(--r) - 8px);overflow:hidden;background:var(--tone,#222)}
+.sel .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .8s var(--ease)}
+.sel:hover .shot img{transform:scale(1.04)}
+.sel .info{display:grid;grid-template-columns:1fr auto;gap:.35rem 1rem;align-items:start;padding:18px 24px 22px}
+.sel .kicker{grid-column:1/-1;color:var(--citrine-ink)}
+.sel.dark .kicker{color:var(--citrine)}
+.sel h3{font:300 clamp(1.2rem,1.9vw,1.55rem)/1.12 var(--head);letter-spacing:.1em;text-transform:uppercase}
+.sel .round{grid-row:2;grid-column:2;color:inherit}
+.sel p.muted{grid-column:1/-1;font-size:.95rem;max-width:36rem}
+.sel-all{display:flex;flex-direction:column;gap:.8rem;color:var(--ink)}
+.sel-all .kicker{color:#6B4A14}
+.sel-all h3{font:300 clamp(1.4rem,2.2vw,1.9rem)/1.12 var(--head);letter-spacing:.1em;text-transform:uppercase}
+.sel-all h3 b{font-weight:300;color:#A97A36}
+.sel-all{min-height:360px}
+.sel-all .gem{position:absolute;z-index:-1;right:-40px;bottom:-90px;width:200px;rotate:24deg;filter:drop-shadow(0 20px 24px rgba(80,50,10,.35));pointer-events:none}
+.sel-all{isolation:isolate}
+.sel-all .btn{margin-top:auto;align-self:flex-start;background:rgba(13,13,15,.88);color:var(--quartz);border-color:rgba(255,255,255,.15)}
+.sel-all .btn i{background:var(--citrine);color:var(--obsidian)}
+@media (prefers-reduced-motion:reduce){.sel .shot img{transition:none}}
+@media (max-width:640px){.sel .info,.sel-all{text-align:left}.sel-all{min-height:0}.sel-all .btn{margin-top:.6rem}.sel .shot{min-height:0;flex:none;aspect-ratio:16/10}.sel-all .gem{width:130px;bottom:-60px}}
+
+.from-note{display:flex;align-items:center;gap:.7rem;margin-bottom:1rem;padding:.65rem .6rem .65rem 1rem;border-radius:16px;background:rgba(217,174,107,.14);border:1px solid rgba(217,174,107,.4);color:var(--on-dark);font-size:.9rem}
+.from-note[hidden]{display:none}
+.from-note b{font-weight:500;color:var(--citrine)}
+.from-note .d{width:9px;height:9px;transform:rotate(45deg);background:var(--citrine);box-shadow:0 0 10px var(--citrine);flex:none}
+.from-note button{margin-left:auto;flex:none;width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:var(--on-dark);font-size:1.1rem;line-height:1;cursor:pointer}
+.from-note button:hover{background:rgba(255,255,255,.14)}
 </style>
 <link rel="stylesheet" href="assets/site.css">
 </head>
@@ -314,7 +345,7 @@ footer img{height:30px;width:auto}
 <div class="shell">
   <nav class="nav" aria-label="Main">
     <a href="#top"><img src="img/aurelith-logo-horizontal-light.svg" alt="Aurelith Creative Lab, back to top" width="155" height="34"></a>
-    <ul id="menu"><li><a class="on" href="#top">Home</a></li><li><a href="#about">About us</a></li><li><a href="#services">Services</a></li><li><a href="#process">Process</a></li><li><a href="work/">Our work</a></li><li><a href="#contact">Contact</a></li></ul>
+    <ul id="menu"><li><a class="on" href="#top">Home</a></li><li><a href="#services">Services</a></li><li><a href="work/">Our work</a></li><li><a href="#process">Process</a></li><li><a href="#about">About us</a></li><li><a href="#contact">Contact</a></li></ul>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 1v12M1 7h12"/></svg></button>
     <a class="btn" href="#contact">Start a project <i><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
   </nav>
@@ -345,18 +376,6 @@ footer img{height:30px;width:auto}
         <img src="img/gem-citrine.webp" alt="" width="362" height="600">
       </a>
     </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section id="about" class="bento about" aria-labelledby="about-title">
-    <div class="card pad span-6">
-      <p class="kicker" style="color:var(--citrine-ink)">About us</p>
-      <h2 id="about-title" class="display">Value, refined<br>under pressure<span style="color:var(--citrine)">.</span></h2>
-      <p class="muted">Every business holds value it hasn't used yet. A gemstone takes its shape under time and pressure, and a brand can be refined the same way. We bring that value out through branding, digital experiences and intelligent systems.</p>
-    </div>
-    <div class="card span-2 principle"><span class="n">01</span><div><h3>Authenticity over trends</h3><p class="muted">We build on what is true about your business, not on this year's look.</p></div></div>
-    <div class="card span-2 principle dark"><span class="n" style="color:rgba(255,255,255,.2)">02</span><div><h3>Clarity over complexity</h3><p class="muted">Every screen, system and sentence gets easier to understand.</p></div></div>
-    <div class="card span-2 principle c-gold"><span class="n" style="color:rgba(94,66,20,.35)">03</span><div><h3>Partners for the long term</h3><p class="muted">We stay with clients after launch.</p></div></div>
   </section>
 
   <!-- SERVICES -->
@@ -398,6 +417,33 @@ footer img{height:30px;width:auto}
       <p class="kicker" style="text-align:right;padding-right:60px">Emerald · Operations optimization</p>
       <h3 style="text-align:right">Helps businesses<br>grow sustainably<b>.</b></h3>
       <div class="chips right"><span>Process audits</span><span>Workflow automation</span><span>Systems integration</span></div>
+    </a>
+  </section>
+
+  <!-- WORK -->
+  <div id="work" class="svc-head">
+    <h2 class="display">Selected <span class="g-ink">work.</span></h2>
+    <p class="muted" style="max-width:26rem">Real projects, each with its own case study on strategy, branding, visuals and marketing.</p>
+  </div>
+  <section class="bento" aria-label="Selected work">
+    <a class="card sel span-5" href="work/heblat-nom9/" style="--tone:#3B2F48">
+      <div class="shot"><img src="work/img/heblat/shot-workshop.webp" alt="" loading="lazy" width="1600" height="900"></div>
+      <div class="info"><p class="kicker">Animation studio · 2025</p><h3>Heblat Studio &amp; NOM9</h3><span class="round"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span><p class="muted">A brand book and universe bible for a Moroccan animation studio and its flagship series.</p></div>
+    </a>
+    <a class="card sel span-7 dark" href="work/crypto-scout/" style="--tone:#0C0F1E">
+      <div class="shot"><img src="work/img/crypto/deck-01.webp" alt="" loading="lazy" width="1600" height="900"></div>
+      <div class="info"><p class="kicker">Market intelligence · 2026</p><h3>Crypto Scout</h3><span class="round"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span><p class="muted">A research desk that scores every new Solana token and shows the evidence behind each call.</p></div>
+    </a>
+    <a class="card sel span-8 dark" href="work/chikaverse/" style="--tone:#260868">
+      <div class="shot"><img src="work/img/chika/deck-01.webp" alt="" loading="lazy" width="1600" height="900"></div>
+      <div class="info"><p class="kicker">Character IP · 2026</p><h3>ChikaVerse</h3><span class="round"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span><p class="muted">A true-story channel hosted by Bestie, with four playlists and one face on every thumbnail.</p></div>
+    </a>
+    <a class="card pad c-gold span-4 sel-all" href="work/">
+      <img class="gem" src="img/gem-citrine.webp" alt="" loading="lazy">
+      <p class="kicker">Our work</p>
+      <h3>Six projects,<br>six case studies<b>.</b></h3>
+      <p class="muted">Aurelith, GulAi, Couples Financial Vault and these three, each in its own fonts and colours.</p>
+      <span class="btn">See all projects <i><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></span>
     </a>
   </section>
 
@@ -447,6 +493,18 @@ footer img{height:30px;width:auto}
     </article>
   </section>
 
+  <!-- ABOUT -->
+  <section id="about" class="bento about" aria-labelledby="about-title">
+    <div class="card pad span-6">
+      <p class="kicker" style="color:var(--citrine-ink)">About us</p>
+      <h2 id="about-title" class="display">Value, refined<br>under pressure<span style="color:var(--citrine)">.</span></h2>
+      <p class="muted">Every business holds value it hasn't used yet. A gemstone takes its shape under time and pressure, and a brand can be refined the same way. We bring that value out through branding, digital experiences and intelligent systems.</p>
+    </div>
+    <div class="card span-2 principle"><span class="n">01</span><div><h3>Authenticity over trends</h3><p class="muted">We build on what is true about your business, not on this year's look.</p></div></div>
+    <div class="card span-2 principle dark"><span class="n" style="color:rgba(255,255,255,.2)">02</span><div><h3>Clarity over complexity</h3><p class="muted">Every screen, system and sentence gets easier to understand.</p></div></div>
+    <div class="card span-2 principle c-gold"><span class="n" style="color:rgba(94,66,20,.35)">03</span><div><h3>Partners for the long term</h3><p class="muted">We stay with clients after launch.</p></div></div>
+  </section>
+
   <!-- BANNER -->
   <section class="bento" aria-label="Call to action">
     <div class="card dark scene pad span-12 banner">
@@ -475,6 +533,7 @@ footer img{height:30px;width:auto}
       </div>
       <form id="project-form" novalidate style="position:relative;z-index:1">
         <div id="form-body">
+        <div class="from-note" id="from-note" hidden><span class="d" aria-hidden="true"></span><span>Inspired by <b id="from-name"></b>. We'll read your enquiry with that case study in mind.</span><button type="button" id="from-clear" aria-label="Remove the project reference">&times;</button><input type="hidden" name="inspired_by" id="inspired_by"></div>
         <div class="row">
           <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required aria-describedby="name-err"><span class="err" id="name-err">Please enter your name.</span></div>
           <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="email-err"><span class="err" id="email-err">Please enter an email address like name@company.com.</span></div>
@@ -555,7 +614,7 @@ form.addEventListener('submit', async e => {
   const data = {
     name, email: fd.get('email').trim(), company: fd.get('company').trim(),
     services: fd.getAll('services').join(', '), budget: fd.get('budget'), timeline: fd.get('timeline'),
-    message: fd.get('message').trim(), _subject: 'New project enquiry from ' + name
+    message: fd.get('message').trim(), inspired_by: fd.get('inspired_by') || '', _subject: 'New project enquiry from ' + name + (fd.get('inspired_by') ? ' (inspired by ' + fd.get('inspired_by') + ')' : '')
   };
 
   btn.disabled = true; btn.classList.add('sending'); btn.querySelector('.btn-text').textContent = 'Sending';
@@ -577,6 +636,23 @@ form.addEventListener('submit', async e => {
   }
 });
 }
+</script>
+<script>
+/* Enquiries that start on a case page carry the project name */
+(() => {
+  const names = {'aurelith':'Aurelith Creative Lab','heblat-nom9':'Heblat Studio & NOM9','gulai':'GulAi','crypto-scout':'Crypto Scout','couples-vault':'Couples Financial Vault','chikaverse':'ChikaVerse'};
+  const from = new URLSearchParams(location.search).get('from');
+  const note = document.getElementById('from-note');
+  if (!note || !names[from]) return;
+  document.getElementById('from-name').textContent = names[from];
+  document.getElementById('inspired_by').value = names[from];
+  note.hidden = false;
+  document.getElementById('from-clear').addEventListener('click', () => {
+    note.hidden = true; document.getElementById('inspired_by').value = '';
+    history.replaceState(null, '', location.pathname + location.hash);
+    document.getElementById('name').focus();
+  });
+})();
 </script>
 <script src="assets/site.js" defer></script>
 </body>

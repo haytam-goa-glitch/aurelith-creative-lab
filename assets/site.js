@@ -46,3 +46,12 @@
     d.addEventListener('cancel', e => { e.preventDefault(); close(); });
   }
 })();
+
+/* Case pages: "Start a project" tells the form which project the visitor came from */
+(() => {
+  const m = location.pathname.match(/\/work\/([a-z0-9-]+)\/?$/);
+  if (!m) return;
+  document.querySelectorAll('a[href$="#contact"]').forEach(a => {
+    a.href = a.getAttribute('href').replace('#contact', '?from=' + m[1] + '#contact');
+  });
+})();
