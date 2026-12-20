@@ -84,6 +84,9 @@ footer nav a:hover{color:var(--citrine)}
 .maker{display:flex;flex-direction:column;justify-content:space-between;gap:1.4rem}
 .maker h2{font:300 clamp(1.3rem,2.2vw,1.8rem)/1.15 var(--head);letter-spacing:.08em;text-transform:uppercase;margin:.6rem 0 .5rem}
 .maker .sig{display:flex;align-items:center;gap:14px}
+.maker .li{margin-left:auto;color:var(--ink)}
+.maker a.li:hover{transform:none;background:var(--obsidian);color:var(--citrine);border-color:var(--obsidian)}
+.maker .li{transition:background-color .25s,color .25s,border-color .25s}
 .maker .mono{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--obsidian);color:var(--citrine);font:500 1rem var(--head);letter-spacing:.08em;flex:none}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .stats div{padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.7)}
