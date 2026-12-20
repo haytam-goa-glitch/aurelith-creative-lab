@@ -1,0 +1,26 @@
+# Aurelith Creative Lab
+
+> Aurelith Creative Lab is a design, strategy and AI studio based in the United Arab Emirates, founded by Haytam Goayech. It works with clients across the UAE (Dubai, Abu Dhabi, Sharjah and the other emirates) and remotely worldwide. It helps businesses with branding and rebranding, UX/UI and experience design for websites and apps, AI applications and custom software, and operations optimization. Tagline: "Refining what's next."
+
+Contact: aurelithcreativel@gmail.com, or the project form at https://aurelithcreativelab.com/#contact
+
+## Services
+
+- Branding & rebranding (Citrine): brand positioning, visual identity systems, brand guidelines, rebranding.
+- Experience design (Amethyst): user research, wireframes and prototypes, UI design for websites and apps, design systems.
+- Digital solutions (Sapphire): AI applications, generative AI integration, custom software.
+- Operations optimization (Emerald): process audits, workflow automation, systems integration.
+
+## How we work
+
+The Refinement Process: Unearth (discovery), Assess (strategy), Cut (experiments), Shape (logic and system), Polish (MVP), Reveal (feedback and iteration).
+
+## Case studies
+
+- [Our work](https://aurelithcreativelab.com/work/): all six case studies.
+- [Aurelith](https://aurelithcreativelab.com/work/aurelith/): the studio's own brand strategy, gem system and identity.
+- [Heblat Studio & NOM9](https://aurelithcreativelab.com/work/heblat-nom9/): brand book and universe bible for a Moroccan animation studio and its flagship 2D series.
+- [Crypto Scout](https://aurelithcreativelab.com/work/crypto-scout/): product strategy, brand and UI for a Solana token research desk with explainable, risk-first scoring.
+- [ChikaVerse](https://aurelithcreativelab.com/work/chikaverse/): character IP, content system and visual language for a true-story channel hosted by Bestie.
+- [GulAi](https://aurelithcreativelab.com/work/gulai/): identity and product strategy for a medicine tracker with an AI health assistant.
+- [Couples Financial Vault](https://aurelithcreativelab.com/work/couples-vault/): brand, product and storytelling for a private money app for couples.
