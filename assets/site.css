@@ -66,3 +66,6 @@ dialog.lb.closing::backdrop{animation:fade .16s ease-in reverse forwards}
 @keyframes lb-out{to{opacity:0;transform:scale(.98)}}
 dialog.lb button:hover{background:rgba(217,174,107,.3)}
 @media (prefers-reduced-motion:reduce){dialog.lb[open],dialog.lb.closing{animation-name:fade}}
+
+/* FAQ cards, home and /faq/ */
+.faq h3{font:400 .95rem/1.4 var(--head);letter-spacing:.05em;margin-bottom:.5rem}

@@ -15,6 +15,10 @@ Contact: aurelithcreativel@gmail.com, or the project form at https://aurelithcre
 
 The Refinement Process: Unearth (discovery), Assess (strategy), Cut (experiments), Shape (logic and system), Polish (MVP), Reveal (feedback and iteration).
 
+## Questions and answers
+
+- [FAQ](https://aurelithcreativelab.com/faq/): how the studio works, AI and automation, CRMs and SaaS, design and branding, timelines and how to start.
+
 ## Case studies
 
 - [Our work](https://aurelithcreativelab.com/work/): all six case studies.
