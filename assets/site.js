@@ -63,3 +63,28 @@
     a.href = a.getAttribute('href').replace('#contact', '?from=' + m[1] + '#contact');
   });
 })();
+
+/* Soft reveal on scroll. Only blocks below the fold wait; reduced motion and no-JS see everything at once. */
+(() => {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const items = [...document.querySelectorAll('.svc-head,.sec-title,.chapter,.banner,main .bento>*,.shell>.bento>*,.gallery>*,.next>*')]
+    .filter(el => el.getBoundingClientRect().top > innerHeight && !el.querySelector('form'));
+  const done = e => { if (e.animationName === 'reveal') { e.target.classList.remove('rv', 'rv-in'); e.target.style.removeProperty('--rd'); e.target.removeEventListener('animationend', done); } };
+  const io = new IntersectionObserver(entries => {
+    let n = 0;
+    entries.filter(e => e.isIntersecting).forEach(e => {
+      const el = e.target;
+      io.unobserve(el);
+      el.style.setProperty('--rd', Math.min(n++, 4) * 80 + 'ms');
+      el.addEventListener('animationend', done);
+      el.classList.add('rv-in');
+    });
+    /* A fast jump can skip blocks: whatever is already above the screen just shows */
+    document.querySelectorAll('.rv:not(.rv-in)').forEach(el => { if (el.getBoundingClientRect().bottom < 0) { io.unobserve(el); el.classList.remove('rv'); } });
+  }, { rootMargin: '0px 0px -4% 0px' });
+  items.forEach(el => { el.classList.add('rv'); io.observe(el); });
+
+  /* Banner and form headlines shimmer once, when they come into view */
+  const lit = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('lit'); lit.unobserve(e.target); } }), { threshold: .6 });
+  document.querySelectorAll('h2.headline').forEach(h => lit.observe(h));
+})();

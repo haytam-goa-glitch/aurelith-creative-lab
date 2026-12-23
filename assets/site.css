@@ -38,11 +38,16 @@ a.card:active .round{transform:rotate(-45deg) scale(.92)}
 @keyframes rise-clip{from{clip-path:inset(0 -10% 100% -10%);transform:translateY(.35em)}to{clip-path:inset(-20% -10% -20% -10%);transform:none}}
 @keyframes focus-in{from{filter:blur(16px) brightness(.55);opacity:.35;transform:scale(1.04)}to{filter:none;opacity:1;transform:none}}
 @keyframes fade-up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@keyframes sweep{from{background-position:120% 0}to{background-position:0 0}}
+@keyframes sweep{from{background-position:100% 0}to{background-position:0 0}}
+@keyframes reveal{from{opacity:0;translate:0 26px}to{opacity:1;translate:0 0}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:no-preference){
   .hero h1,.w-hero h1,.p-hero h1{animation:rise-clip .9s var(--out) .1s both}
-  .hero h1 .g,.w-hero h1 .g{background-image:linear-gradient(100deg,#F4DDAE 0%,#D9AE6B 30%,#A97A36 55%,#FFF4DC 70%,#D9AE6B 85%);background-size:250% 100%;animation:sweep 1.6s var(--out) .55s both}
+  /* Gold shimmer: a highlight crosses the italic words once, then rests on the normal gradient */
+  h1.headline i,h2.headline.lit i{background-image:linear-gradient(95deg,#D29A5B 0%,#F3D7B0 40%,#FFFBF0 52%,#D29A5B 66%,#F3D7B0 100%);background-size:250% 100%;animation:sweep 1.9s cubic-bezier(.45,.05,.25,1) .45s both}
+  /* Scroll reveal: site.js adds these only to blocks below the fold, so nothing is hidden without it */
+  .rv{opacity:0}
+  .rv.rv-in{animation:reveal .85s var(--out) var(--rd,0ms) both}
   .hero .rule,.w-hero .rule{animation:fade-up .7s var(--out) .45s both}
   .hero p,.hero .btn,.w-hero p,.w-hero .btn,.p-hero p,.p-hero .logo,.p-hero .wm,.p-hero .brand,.p-hero .credit,.p-hero .tags,.p-hero .hash,.p-hero .eyebrow{animation:fade-up .7s var(--out) .5s both}
   .p-hero .visual,.w-hero .stones,.cta-card img{animation:focus-in 1.2s var(--out) .2s both}
@@ -88,3 +93,9 @@ dialog.lb button:hover{background:rgba(217,174,107,.3)}
 .privacy{margin-bottom:1.1rem}
 .privacy a{text-decoration:underline}
 .privacy a:hover{color:var(--on-dark)}
+
+/* Menu text and bar: readable over light and dark sections */
+.nav{background:linear-gradient(120deg,rgba(22,22,26,.92),rgba(13,13,15,.88))}
+.nav ul a:not(.on):not(:hover){color:#DCD6CE}
+
+@media print{.rv{opacity:1!important;animation:none!important}}
