@@ -47,6 +47,12 @@ section{margin-top:var(--gap)}
 .pad{padding:clamp(22px,3vw,40px)}
 
 .display{font-family:var(--head);font-weight:300;text-transform:uppercase;letter-spacing:.12em;line-height:1.08;text-wrap:balance}
+/* social headline: gold italic serif, upright serif, very heavy sans ending in a gold full stop; tight stack (dark cards only) */
+.headline{font-family:"Newsreader",Georgia,serif;font-weight:400;font-optical-sizing:auto;letter-spacing:-.035em;line-height:.9;color:#EEE8E1}
+.headline i,.headline b span{-webkit-background-clip:text;background-clip:text;color:transparent}
+.headline i{font-size:1.06em;font-feature-settings:"liga";padding-right:.08em;margin-right:-.08em;background-image:linear-gradient(95deg,#D29A5B,#F3D7B0)}
+.headline b{font-family:"Inter",system-ui,sans-serif;font-weight:820;font-size:.84em;letter-spacing:-.03em}
+.headline b span{padding-right:.04em;background-image:linear-gradient(95deg,#D29A5B,#F3D7B0)}
 .g{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
 .g-ink{background:linear-gradient(100deg,#B8863F,#85601F);-webkit-background-clip:text;background-clip:text;color:transparent}
 .kicker{font:500 .68rem/1.7 var(--head);letter-spacing:.32em;text-transform:uppercase}
@@ -77,6 +83,8 @@ footer nav a:hover{color:var(--citrine)}
 /* ---------- hub ---------- */
 .w-hero{min-height:0;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;background-image:linear-gradient(90deg,rgba(8,8,10,.94) 0%,rgba(8,8,10,.7) 45%,rgba(8,8,10,.15) 80%),url(../img/bg-celestial.webp);background-size:cover;background-position:center}
 .w-hero h1{font-size:clamp(1.9rem,3.8vw,3.3rem)}
+.w-hero h1.headline{font-size:clamp(min(13vw,3.4rem),5vw,4.7rem);line-height:.96}
+.w-hero h1.headline b{display:block;margin-top:-.04em}
 .w-hero p.lead{max-width:30rem;margin-bottom:1.6rem}
 .w-hero .stones{position:relative;height:100%;min-height:300px}
 .w-hero .stones img{position:absolute;filter:drop-shadow(0 20px 24px rgba(0,0,0,.6));animation:bob 8s ease-in-out infinite}
@@ -118,6 +126,7 @@ footer nav a:hover{color:var(--citrine)}
 
 .banner{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:2rem;min-height:320px;background-image:linear-gradient(90deg,rgba(8,8,10,.9),rgba(8,8,10,.55) 60%,rgba(8,8,10,.2)),url(../img/bg-amber.webp);background-size:cover;background-position:center}
 .banner h2{font-size:clamp(1.6rem,3.2vw,2.6rem)}
+.banner h2.headline{font-size:clamp(min(13.5vw,3.2rem),5vw,4.6rem)}
 .banner .cta{display:flex;flex-direction:column;align-items:flex-start;gap:1rem;justify-self:end;position:relative;z-index:1}
 
 /* ---------- case study frame ---------- */
