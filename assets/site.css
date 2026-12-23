@@ -99,3 +99,29 @@ dialog.lb button:hover{background:rgba(217,174,107,.3)}
 .nav ul a:not(.on):not(:hover){color:#DCD6CE}
 
 @media print{.rv{opacity:1!important;animation:none!important}}
+
+/* Living gems: site.js sets --mx and --my from the cursor, and adds the .shine copy that carries the light */
+@media (prefers-reduced-motion:no-preference){
+  .svc .gem,.svc:hover .gem{transform:perspective(900px) translate3d(calc(var(--mx,0)*10px),calc(var(--my,0)*8px + var(--lift,0px)),0) rotateY(calc(var(--mx,0)*16deg)) rotateX(calc(var(--my,0)*-12deg));transition:transform .5s var(--out),opacity .45s}
+  .svc:hover{--lift:-10px}
+  .svc.live .gem{transition-duration:.18s,.45s}
+  .svc .gem.shine{opacity:0;filter:none;mix-blend-mode:plus-lighter;-webkit-mask:var(--gem) center/100% 100% no-repeat;mask:var(--gem) center/100% 100% no-repeat;
+    background:radial-gradient(circle at var(--lx,50%) var(--ly,30%),rgba(255,246,225,.46) 0,rgba(255,238,205,.2) 20%,transparent 50%)}
+  .svc.live .gem.shine{opacity:1}
+  .svc .gem.shine.glint{background:linear-gradient(115deg,transparent 40%,rgba(255,250,235,.75) 50%,transparent 60%) 0 0/300% 300%;animation:glint 1.5s ease-in-out both}
+  .cluster img{transform:translate(calc(var(--mx,0)*var(--dp,14)*1px),calc(var(--my,0)*var(--dp,14)*1px));transition:transform .6s var(--out)}
+  .cluster img:nth-child(2){--dp:26}.cluster img:nth-child(3){--dp:-14}.cluster img:nth-child(4){--dp:34}
+}
+@keyframes glint{0%{opacity:0;background-position:100% 100%}25%{opacity:.9}100%{opacity:0;background-position:0 0}}
+
+/* Linked pages: pages.js gives the project picture and the case study top the same name */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  .nav{view-transition-name:nav}
+  ::view-transition-group(nav){z-index:2}
+  ::view-transition-group(stone){animation-duration:.75s;animation-timing-function:cubic-bezier(.3,.05,.1,1)}
+  ::view-transition-image-pair(stone){overflow:clip;border-radius:26px}
+  ::view-transition-old(stone),::view-transition-new(stone){height:100%;width:100%;object-fit:cover;object-position:left center;animation-duration:.5s}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.4s}
+  .linked .p-hero,.linked .p-hero *:not(i){animation:none!important}
+}

@@ -67,8 +67,11 @@
 /* Soft reveal on scroll. Only blocks below the fold wait; reduced motion and no-JS see everything at once. */
 (() => {
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  /* Coming back to a page shows it as it was left */
+  const visit = performance.getEntriesByType('navigation')[0];
+  const back = visit && visit.type === 'back_forward';
   const items = [...document.querySelectorAll('.svc-head,.sec-title,.chapter,.banner,main .bento>*,.shell>.bento>*,.gallery>*,.next>*')]
-    .filter(el => el.getBoundingClientRect().top > innerHeight && !el.querySelector('form'));
+    .filter(el => !back && el.getBoundingClientRect().top > innerHeight && !el.querySelector('form'));
   const done = e => { if (e.animationName === 'reveal') { e.target.classList.remove('rv', 'rv-in'); e.target.style.removeProperty('--rd'); e.target.removeEventListener('animationend', done); } };
   const io = new IntersectionObserver(entries => {
     let n = 0;
@@ -87,4 +90,43 @@
   /* Banner and form headlines shimmer once, when they come into view */
   const lit = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('lit'); lit.unobserve(e.target); } }), { threshold: .6 });
   document.querySelectorAll('h2.headline').forEach(h => lit.observe(h));
+})();
+
+/* Living gems: they lean towards the cursor and catch its light. On touch, light passes over each gem once. */
+(() => {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const touch = !matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const follow = (area, target, extra) => {
+    const set = (x, y) => { target.style.setProperty('--mx', x); target.style.setProperty('--my', y); };
+    area.addEventListener('pointermove', e => {
+      if (e.pointerType === 'touch') return;
+      const r = area.getBoundingClientRect();
+      set(((e.clientX - r.left) / r.width * 2 - 1).toFixed(3), ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3));
+      if (extra) extra(e);
+    });
+    area.addEventListener('pointerleave', () => { area.classList.remove('live'); set(0, 0); });
+  };
+  const near = v => Math.max(5, Math.min(95, v)).toFixed(1) + '%';
+
+  /* The light is a copy of the gem's shape, added only when the card is on screen so gem images stay lazy */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const card = e.target, gem = card.querySelector('.gem'), shine = document.createElement('span');
+    io.unobserve(card);
+    shine.className = 'gem shine';
+    shine.setAttribute('aria-hidden', 'true');
+    shine.style.cssText = gem.style.cssText;
+    shine.style.aspectRatio = gem.getAttribute('width') + '/' + gem.getAttribute('height');
+    shine.style.setProperty('--gem', `url("${gem.src}")`);
+    gem.after(shine);
+    if (touch) shine.classList.add('glint');
+    follow(card, card, ev => {
+      const g = gem.getBoundingClientRect();
+      card.classList.add('live');
+      shine.style.setProperty('--lx', near((ev.clientX - g.left) / g.width * 100));
+      shine.style.setProperty('--ly', near((ev.clientY - g.top) / g.height * 100));
+    });
+  }), { threshold: touch ? .6 : 0 });
+  document.querySelectorAll('.svc').forEach(card => { if (card.querySelector('.gem')) io.observe(card); });
+  document.querySelectorAll('.banner').forEach(b => { const c = b.querySelector('.cluster'); if (c) follow(b, c); });
 })();
