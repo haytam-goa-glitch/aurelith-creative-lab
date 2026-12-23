@@ -152,551 +152,134 @@
 </script>
 <!-- SEO:end -->
 <link rel="icon" href="img/favicon-white.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="img/bg-monolith.webp" fetchpriority="high">
+<link rel="preload" as="image" href="img/home/hero.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,820&family=Montserrat:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-/* Aurelith site v3. Glass bento layout: gold, obsidian and ivory glass over the studio's generated scenes. */
-:root{
-  --citrine:#D9AE6B; --sapphire:#809EBA; --amethyst:#8875B4; --emerald:#7CA693;
-  --obsidian:#0D0D0F; --quartz:#EEE8E1; --silver:#B1B3B6;
-  --citrine-ink:#85601F; --sapphire-ink:#3E607F; --amethyst-ink:#5B4790; --emerald-ink:#3B6A55;
-  --page:#E7E0D7; --ink:#141416; --ink-2:#4A4642; --on-dark:#F1ECE6; --on-dark-2:#B9B3AC;
-  --gold:linear-gradient(100deg,#F4DDAE 0%,#D9AE6B 45%,#A97A36 100%);
-  --glass-ivory:linear-gradient(150deg,rgba(255,252,247,.62),rgba(244,238,230,.38));
-  --glass-dark:linear-gradient(150deg,rgba(28,28,33,.86),rgba(10,10,12,.8));
-  --glass-gold:linear-gradient(140deg,rgba(248,232,198,.75),rgba(217,174,107,.55) 60%,rgba(169,122,54,.55));
-  --edge-light:rgba(255,255,255,.7); --edge-dark:rgba(255,255,255,.14);
-  --head:"Montserrat",system-ui,sans-serif; --body:"Outfit",system-ui,sans-serif;
-  --r:28px; --gap:14px; --ease:cubic-bezier(.2,.7,.2,1);
-}
-*{box-sizing:border-box;margin:0;padding:0;min-width:0}
-html{scroll-behavior:smooth}
-body{font:300 16px/1.55 var(--body);color:var(--ink);background:var(--page);overflow-x:clip;-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%;height:auto}
-a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid var(--citrine);outline-offset:3px}
-
-.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:
-  radial-gradient(40% 35% at 85% 8%,rgba(217,174,107,.35),transparent 70%),
-  radial-gradient(35% 30% at 8% 40%,rgba(136,117,180,.22),transparent 70%),
-  radial-gradient(35% 30% at 92% 70%,rgba(124,166,147,.22),transparent 70%),
-  radial-gradient(30% 25% at 20% 95%,rgba(128,158,186,.22),transparent 70%),
-  linear-gradient(112deg,transparent 30%,rgba(255,255,255,.55) 36%,transparent 44%),
-  linear-gradient(120deg,transparent 58%,rgba(255,255,255,.4) 62%,transparent 68%),var(--page)}
-.bg svg{position:absolute;width:140vw;left:-20vw;top:8vh;color:rgba(20,20,22,.09)}
-
-.shell{width:min(1280px,100% - 32px);margin:0 auto;padding:16px 0 28px}
-.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap)}
-section{margin-top:var(--gap)}
-
-/* glass surfaces */
-.card{position:relative;border-radius:var(--r);overflow:hidden;background:var(--glass-ivory);
-  -webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);
-  border:1px solid var(--edge-light);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.25),0 24px 48px -28px rgba(40,30,20,.35)}
-.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.35),transparent 35%)}
-.dark{background:var(--glass-dark);color:var(--on-dark);border-color:var(--edge-dark);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 24px 48px -26px rgba(0,0,0,.6)}
-.dark::after{background:linear-gradient(135deg,rgba(255,255,255,.08),transparent 35%)}
-.scene{background-size:cover;background-position:center;background-color:var(--obsidian)}
-.pad{padding:clamp(22px,3vw,40px)}
-.span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-7{grid-column:span 7}.span-6{grid-column:span 6}.span-5{grid-column:span 5}.span-4{grid-column:span 4}.span-2{grid-column:span 2}
-
-.display{font-family:var(--head);font-weight:300;text-transform:uppercase;letter-spacing:.12em;line-height:1.08;text-wrap:balance}
-/* social headline: gold italic serif, upright serif, very heavy sans ending in a gold full stop; tight stack (dark cards only) */
-.headline{font-family:"Newsreader",Georgia,serif;font-weight:400;font-optical-sizing:auto;letter-spacing:-.035em;line-height:.9;color:#EEE8E1}
-.headline i,.headline b span{-webkit-background-clip:text;background-clip:text;color:transparent}
-.headline i{font-size:1.06em;font-feature-settings:"liga";padding-right:.08em;margin-right:-.08em;background-image:linear-gradient(95deg,#D29A5B,#F3D7B0)}
-.headline b{font-family:"Inter",system-ui,sans-serif;font-weight:820;font-size:.84em;letter-spacing:-.03em}
-.headline b span{padding-right:.04em;background-image:linear-gradient(95deg,#D29A5B,#F3D7B0)}
-.g-ink{background:linear-gradient(100deg,#B8863F,#85601F);-webkit-background-clip:text;background-clip:text;color:transparent}
-.kicker{font:500 .68rem/1.7 var(--head);letter-spacing:.32em;text-transform:uppercase}
-.muted{color:var(--ink-2)}.dark .muted{color:var(--on-dark-2)}
-
-/* gold glass buttons */
-.btn{white-space:nowrap;display:inline-flex;align-items:center;gap:.7rem;min-height:44px;padding:.55rem .6rem .55rem 1.3rem;border-radius:999px;font:500 .68rem/1 var(--head);letter-spacing:.22em;text-transform:uppercase;color:#1A1206;
-  background:var(--glass-gold);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,240,210,.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 24px -12px rgba(169,122,54,.8);cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s}
-.btn i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(13,13,15,.85);color:var(--citrine);font-style:normal}
-.btn:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 16px 28px -12px rgba(169,122,54,.9)}
-.round{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid currentColor;background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:transform .25s;flex:none}
-.card:hover .round{transform:rotate(-45deg)}
-.arrow{width:16px;height:16px}
-
-/* glass menu bar */
-.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:9px 9px 9px 22px;border-radius:999px;position:sticky;top:12px;z-index:20;color:var(--on-dark);
-  background:linear-gradient(120deg,rgba(22,22,26,.8),rgba(13,13,15,.72));-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);
-  border:1px solid rgba(244,221,174,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 18px 40px -22px rgba(0,0,0,.7)}
-.nav img{height:34px;width:auto}
-.nav ul{display:flex;gap:6px;list-style:none;padding:4px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
-.nav ul a{display:block;padding:.6rem 1.1rem;border-radius:999px;font:400 .68rem var(--head);letter-spacing:.22em;text-transform:uppercase;color:var(--on-dark-2);transition:background .2s,color .2s}
-.nav ul a:hover,.nav ul a.on{color:#1A1206;background:linear-gradient(140deg,rgba(248,232,198,.9),rgba(217,174,107,.85))}
-
-/* hero on the monolith scene */
-.hero{min-height:600px;display:flex;align-items:center;background-image:linear-gradient(90deg,rgba(8,8,10,.92) 0%,rgba(8,8,10,.6) 38%,rgba(8,8,10,0) 62%),url(img/bg-monolith.webp);background-position:center,70% center}
-.hero h1{font-size:clamp(3.4rem,6.6vw,6rem);line-height:.96} /* a touch looser so the f clears the h below */
-.hero .rule{width:46px;height:2px;background:var(--gold);margin:1.4rem 0 1rem}
-.hero p.lead{max-width:24rem;margin:1.2rem 0 1.8rem}
-.side{display:grid;gap:var(--gap);grid-template-rows:auto 1fr}
-.bars{display:grid;gap:8px}
-.bar{display:flex;align-items:center;gap:.9rem;min-height:58px;padding:0 9px 0 20px;border-radius:18px;font:400 .92rem var(--head);letter-spacing:.05em}
-.bar.head{min-height:48px;font:500 .66rem var(--head);letter-spacing:.3em;text-transform:uppercase;color:var(--on-dark);background:var(--glass-dark);border-color:var(--edge-dark)}
-.bar .d{width:10px;height:10px;transform:rotate(45deg);background:var(--c);box-shadow:0 0 12px var(--c);flex:none}
-.bar .round{margin-left:auto;width:38px;height:38px;color:var(--ink)}
-.bar:hover{background:linear-gradient(150deg,rgba(255,252,247,.8),color-mix(in srgb,var(--c) 22%,rgba(244,238,230,.5)))}
-.cta-card{background:var(--glass-gold);display:flex;flex-direction:column;justify-content:space-between;min-height:200px;border-color:rgba(255,240,210,.85)}
-.cta-card h3{font:300 1.5rem/1.15 var(--head);letter-spacing:.06em;text-transform:uppercase;position:relative;z-index:1}
-.cta-card .round{position:relative;z-index:1;color:var(--obsidian)}
-.cta-card .spin{position:absolute;right:-3%;bottom:-20%;width:38%;rotate:10deg}
-
-/* about */
-.about h2{font-size:clamp(1.5rem,2.6vw,2.2rem);margin:1rem 0}
-.about p{max-width:34rem}
-.principle{display:flex;flex-direction:column;justify-content:space-between;gap:2.4rem;min-height:220px;padding:24px}
-.principle .n{font:300 2.6rem/1 var(--head);color:rgba(20,20,22,.6)}
-.principle h3{font:400 .95rem var(--head);letter-spacing:.05em;margin-bottom:.4rem}
-.principle p{font-size:.92rem}
-.c-gold{background:var(--glass-gold);border-color:rgba(255,240,210,.85)}
-
-/* services: big gems, tilted, half hidden in a corner */
-.svc-head{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;padding:clamp(28px,4vw,48px) 6px 18px}
-.svc-head h2{font-size:clamp(1.8rem,3.6vw,3rem)}
-.svc{display:flex;flex-direction:column;min-height:320px;color:var(--ink);isolation:isolate}
-.svc>*:not(.gem):not(.glow):not(.round){position:relative;z-index:2}
-.svc.dark{color:var(--on-dark)}
-.svc .kicker{color:var(--ink-c);padding-right:60px}
-.svc .line{font:300 clamp(1.25rem,2vw,1.7rem)/1.12 var(--head);letter-spacing:.1em;text-transform:uppercase;margin:.9rem 0 .7rem}
-.svc .line b{font-weight:300;color:var(--ink-c)}
-.svc p{max-width:27rem;font-size:clamp(1rem,1.3vw,1.22rem);line-height:1.5}
-.svc .p-narrow{max-width:min(27rem,62%)}
-.svc .p-right{text-align:right;margin-left:auto}
-.svc .kicker.p-right{align-self:flex-end}
-@media (max-width:640px){.svc .p-narrow{max-width:none}.svc .p-right{text-align:left;margin-left:0}}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:1.4rem;max-width:24rem}
-.chips.right{align-self:flex-end;justify-content:flex-end}
-.chips span{font-size:.8rem;padding:.38rem .8rem;border-radius:999px;background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.8)}
-.dark .chips span{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16)}
-.svc .gem{position:absolute;z-index:1;pointer-events:none;transition:transform .6s var(--ease)}
-.svc:hover .gem{transform:translateY(-10px)}
-.svc .glow{position:absolute;z-index:0;border-radius:50%;background:radial-gradient(closest-side,var(--c),transparent);opacity:.35;filter:blur(14px)}
-.svc .round{position:absolute;top:22px;right:22px;z-index:3}
-.c-citrine{--c:var(--citrine);--ink-c:var(--citrine-ink);background:linear-gradient(150deg,rgba(255,248,236,.7),rgba(234,214,184,.45))}
-.c-amethyst{--c:var(--amethyst);--ink-c:var(--amethyst-ink);background:linear-gradient(150deg,rgba(250,247,253,.7),rgba(222,212,238,.45))}
-.c-sapphire{--c:var(--sapphire);--ink-c:var(--sapphire-ink);background:linear-gradient(150deg,rgba(246,249,252,.7),rgba(206,219,232,.45))}
-.c-emerald{--c:var(--emerald);--ink-c:var(--emerald-ink);background:linear-gradient(150deg,rgba(246,250,247,.7),rgba(204,224,212,.45))}
-.big{min-height:470px}
-
-/* banner on the celestial scene, gems keep floating */
-.banner{display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:380px;background-image:linear-gradient(90deg,rgba(8,8,10,.85),rgba(8,8,10,.35) 55%,rgba(8,8,10,.1)),url(img/bg-celestial-clear.webp)}
-.banner h2{font-size:clamp(3rem,5.6vw,5.2rem)}
-.cluster{position:relative;height:100%;min-height:280px}
-.cluster .stone{position:absolute;animation:bob 8s ease-in-out infinite}
-@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -12px}}
-
-/* form: same fields as the live site, on the amber scene */
-.form-wrap{background-image:linear-gradient(90deg,rgba(8,8,10,.9),rgba(8,8,10,.7) 55%,rgba(8,8,10,.35)),url(img/bg-amber.webp);background-position:center,right center;display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(20px,4vw,56px);align-items:start}
-.form-wrap h2{font-size:clamp(2.9rem,4.7vw,4.3rem)}
-.form-wrap .rule{width:46px;height:2px;background:var(--gold);margin:1.4rem 0 1rem}
-form{padding:clamp(18px,2.6vw,30px);border-radius:22px;background:rgba(18,18,22,.55);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.12)}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
-.field{display:flex;flex-direction:column;gap:.45rem;margin-bottom:1.1rem}
-.field>label,legend{font:500 .66rem var(--head);letter-spacing:.18em;text-transform:uppercase;color:var(--on-dark-2)}
-.opt{font-family:var(--body);letter-spacing:.02em;text-transform:none;font-weight:300}
-input,select,textarea{font:300 16px var(--body);color:var(--on-dark);background:rgba(8,8,10,.6);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:.8rem 1rem;min-height:48px;width:100%}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--citrine);box-shadow:0 0 0 3px rgba(217,174,107,.18)}
-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23D9AE6B' stroke-width='1.5'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center}
-textarea{min-height:120px;resize:vertical}
-fieldset{border:0;margin-bottom:1.1rem}legend{margin-bottom:.7rem}
-.chipset{display:flex;flex-wrap:wrap;gap:6px}
-.chip{position:relative}.chip input{position:absolute;inset:0;opacity:0;cursor:pointer;min-height:0}
-.chip span{display:inline-flex;align-items:center;gap:.55rem;min-height:40px;padding:.45rem 1rem;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:var(--on-dark);font-size:.9rem}
-.chip span::before{content:"";width:8px;height:8px;transform:rotate(45deg);background:var(--c);opacity:.5}
-.chip input:checked+span{border-color:var(--c);background:color-mix(in srgb,var(--c) 18%,transparent)}
-.chip input:checked+span::before{opacity:1}
-.hint{font-size:.86rem;color:#A8A29B}
-.skip{position:fixed;left:16px;top:-60px;z-index:40;padding:.7rem 1rem;border-radius:999px;background:var(--obsidian);color:var(--quartz);font-size:.9rem}
-.skip:focus{top:16px}
-.err{display:none;font-size:.84rem;color:#F0A58E}
-.field.invalid input,.field.invalid textarea{border-color:#E0876C}
-.field.invalid .err{display:block}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.status:empty{display:none}
-.status.err-box{margin-top:1rem;padding:.8rem 1rem;border-radius:12px;border:1px solid rgba(224,135,108,.5);background:rgba(224,135,108,.12);color:#F3C1B1;font-size:.9rem}
-.btn .spinner{display:none;width:16px;height:16px;border-radius:50%;border:2px solid rgba(13,13,15,.25);border-top-color:var(--obsidian);animation:spin .8s linear infinite}
-.btn.sending i{display:none}.btn.sending .spinner{display:inline-block}
-.btn:disabled{opacity:.75;cursor:progress}
-@keyframes spin{to{transform:rotate(360deg)}}
-.sent{display:flex;flex-direction:column;align-items:flex-start;gap:1rem;padding:1rem 0;outline:none}
-.sent h3{font:300 clamp(1.4rem,2.4vw,2rem) var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--on-dark)}
-.sent p{color:var(--on-dark-2)}
-
-/* one info bar under the form */
-.info{display:flex;align-items:center;justify-content:space-between;gap:1rem 2rem;flex-wrap:wrap;padding:12px 12px 12px 26px;border-radius:999px}
-.info>span{display:flex;align-items:center;gap:.9rem;position:relative;z-index:1}
-.info .kicker{color:var(--citrine-ink)}
-.info a.mail{font:400 1rem var(--head);letter-spacing:.04em;border-bottom:1px solid rgba(20,20,22,.25)}
-.info .btn{position:relative;z-index:1}
-
-footer{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:var(--gap);padding:18px 24px;border-radius:999px;background:var(--obsidian);color:var(--on-dark-2);font-size:.88rem}
-footer img{height:30px;width:auto}
-
-@media (prefers-reduced-motion:reduce){.cluster .stone{animation:none}.svc .gem{transition:none}}
-@media (max-width:980px){
-  .span-8,.span-7,.span-6,.span-5,.span-4{grid-column:span 12}
-  .span-2{grid-column:span 4}
-  .hero{min-height:520px;align-items:flex-end;background-image:linear-gradient(0deg,rgba(8,8,10,.95) 0%,rgba(8,8,10,.6) 45%,rgba(8,8,10,0) 75%),url(img/bg-monolith.webp);background-position:center,72% center}
-  .side{grid-template-rows:none}
-  .big{min-height:440px}
-  .banner,.form-wrap{grid-template-columns:1fr}
-}
-@media (max-width:640px){
-  .nav ul{display:none}
-  .nav .btn{font-size:0;gap:0;padding:.5rem}
-  .span-2{grid-column:span 12}
-  .principle{min-height:0;gap:1rem}
-  .row{grid-template-columns:1fr}
-  .svc .kicker{padding-right:52px}
-  .svc .gem{width:230px!important}
-  .info{border-radius:22px}
-}
-
-/* phone polish (mobile notes, 2026-12-10) */
-@media (max-width:640px){
-  :root{--r:24px;--gap:12px}
-  .shell{width:calc(100% - 24px);padding-top:12px}
-  .nav{padding:7px 7px 7px 14px}
-  .nav img{height:28px}
-
-  .cta-card{min-height:0;gap:1.1rem;padding:22px}
-  .cta-card h3{font-size:1.2rem}
-  .cta-card .spin{width:30%;right:-1%;bottom:-24%}
-
-  .about .pad{padding:24px 22px}
-  .about h2{font-size:1.35rem;margin:.8rem 0}
-  .about .pad>p.muted{font-size:.95rem}
-  .principle{display:grid;grid-template-columns:52px 1fr;align-items:start;gap:0 12px;min-height:0;padding:20px 22px}
-  .principle .n{font-size:1.9rem}
-  .principle h3{font-size:.9rem;margin-bottom:.3rem}
-  .principle p{font-size:.86rem;line-height:1.5}
-
-  .svc-head{padding:28px 4px 14px}
-  .svc-head h2{font-size:1.6rem}
-  .svc,.big{min-height:0}
-  .svc{padding:22px 22px 130px}
-  .svc .kicker{font-size:.6rem;letter-spacing:.24em;padding-right:52px}
-  .svc .line{font-size:1.15rem;margin:.7rem 0 .5rem}
-  .svc p{font-size:.95rem}
-  .svc .round{top:18px;right:18px;width:38px;height:38px}
-  #emerald .kicker,#emerald .line{text-align:left!important;padding-right:52px}
-  #emerald .line{padding-right:0}
-  .chips{padding-top:1.1rem;max-width:100%}
-  .chips span{font-size:.76rem;padding:.34rem .72rem}
-  .svc .gem{width:220px!important}
-  #citrine .gem{left:-40px!important;bottom:-150px!important}
-  #amethyst .gem{right:-50px!important;bottom:-120px!important}
-  #sapphire .gem{right:-50px!important;bottom:-110px!important}
-  #emerald .gem{left:-44px!important;bottom:-135px!important}
-  #citrine .chips,#emerald .chips{align-self:flex-end;justify-content:flex-end;max-width:92%}
-  #amethyst .chips,#sapphire .chips{max-width:92%}
-  .svc .glow{width:280px!important;height:280px!important;bottom:-140px!important}
-
-  .banner{min-height:0;padding:26px 22px 0}
-  .hero h1{font-size:min(15vw,3.7rem)}
-  .banner h2{font-size:min(14.5vw,3.4rem)}
-  .banner p{font-size:.95rem}
-  .cluster{min-height:210px;height:210px;margin:0 -22px}
-  .cluster .stone:nth-child(1){left:36%!important;top:6%!important;width:24%!important}
-  .cluster .stone:nth-child(2){left:60%!important;top:34%!important;width:20%!important}
-  .cluster .stone:nth-child(3){left:14%!important;top:36%!important;width:17%!important}
-  .cluster .stone:nth-child(4){left:80%!important;top:4%!important;width:13%!important}
-
-  .form-wrap{padding:24px 18px}
-  .form-wrap h2{font-size:min(13.5vw,3.2rem)}
-
-  .info{flex-direction:column;align-items:stretch;text-align:center;gap:14px;padding:22px 18px 16px;border-radius:24px}
-  .info>span:first-child{flex-direction:column;gap:.5rem}
-  .info a.mail{font-size:1.05rem}
-  .info .btn{justify-content:space-between;padding-left:1.4rem}
-
-  footer{flex-direction:column;justify-content:center;gap:.6rem;text-align:center;border-radius:24px;padding:22px 20px;font-size:.82rem}
-  footer img{height:26px}
-}
-
-/* how we work: the refinement process */
-.proc .span-3{grid-column:span 3}
-.stage{display:flex;flex-direction:column;gap:.75rem;color:var(--ink);isolation:isolate}
-.stage.dark{color:var(--on-dark)}
-.stage .top{display:flex;align-items:center;justify-content:space-between;gap:1rem}
-.stage .kicker{display:flex;align-items:center;gap:.6rem;color:var(--ink-c,var(--ink-2))}
-.stage.dark .kicker{color:var(--c)}
-.stage .kicker::before{content:"";width:9px;height:9px;transform:rotate(45deg);background:var(--c);box-shadow:0 0 12px var(--c);flex:none}
-.stage .n{font:200 2.4rem/1 var(--head);letter-spacing:.04em;color:var(--ink-c,var(--c))}
-.stage h3{font:300 clamp(1.3rem,2vw,1.75rem)/1.1 var(--head);letter-spacing:.12em;text-transform:uppercase}
-.stage h3 b{font-weight:300;color:var(--ink-c,var(--c))}
-.stage p{max-width:34rem}
-.stage .chips{margin-top:auto;padding-top:.4rem}
-.stage .glow{position:absolute;z-index:-1}
-.stage .pgem{position:absolute;z-index:-1;pointer-events:none}
-.has-gem .top{max-width:62%}.has-gem h3,.has-gem p,.has-gem .chips{max-width:62%}
-.s-unearth .pgem{width:195px;right:-14px;bottom:-40px;rotate:-8deg}
-.s-polish .pgem{width:185px;right:-4px;bottom:-56px;rotate:12deg}
-.s-unearth{--c:#D9AE6B}
-.s-assess{--c:var(--sapphire);--ink-c:var(--sapphire-ink);background:linear-gradient(150deg,rgba(255,252,247,.7),color-mix(in srgb,var(--sapphire) 18%,rgba(244,238,230,.45)))}
-.s-cut{--c:var(--amethyst);--ink-c:var(--amethyst-ink);background:linear-gradient(150deg,rgba(255,252,247,.7),color-mix(in srgb,var(--amethyst) 20%,rgba(244,238,230,.45)))}
-.s-shape{--c:var(--emerald);--ink-c:var(--emerald-ink);background:linear-gradient(150deg,rgba(255,252,247,.7),color-mix(in srgb,var(--emerald) 20%,rgba(244,238,230,.45)))}
-.s-polish{--c:#A97A36;--ink-c:#6B4A14}
-.s-reveal{--c:var(--quartz)}
-.loop{display:inline-flex;align-items:center;gap:.55rem;align-self:flex-start;margin-top:auto;padding:.5rem .9rem .5rem .6rem;border-radius:999px;border:1px solid var(--edge-dark);background:rgba(255,255,255,.06);font:500 .64rem/1 var(--head);letter-spacing:.2em;text-transform:uppercase;color:var(--on-dark);transition:background .25s var(--ease),border-color .25s}
-.loop:hover{background:rgba(217,174,107,.16);border-color:rgba(217,174,107,.5)}
-.loop svg{width:18px;height:18px;color:var(--citrine);transition:transform .5s var(--ease)}
-.loop:hover svg{transform:rotate(-180deg)}
-#cut:target{outline:2px solid var(--amethyst);outline-offset:3px}
-.nav ul a{white-space:nowrap}
-@media (max-width:1180px){.nav ul{gap:2px}.nav ul a{padding:.6rem .8rem;letter-spacing:.16em}}
-@media (max-width:980px){.proc .span-3,.proc .span-4,.proc .span-5{grid-column:span 6}}
-@media (max-width:640px){.has-gem .top,.has-gem h3,.has-gem p,.has-gem .chips{max-width:none}.stage .pgem{display:none}.proc .span-3,.proc .span-4,.proc .span-5{grid-column:span 12}.stage .n{font-size:2rem}}
-
-/* selected work strip */
-.sel{display:flex;flex-direction:column;color:var(--ink);isolation:isolate}
-.sel.dark{color:var(--on-dark)}
-@media (min-width:981px){.sel.span-8 .shot{min-height:400px}.sel.span-8 .shot img{object-position:50% 40%}}
-.sel .shot{position:relative;flex:1;min-height:320px;margin:10px 10px 0;border-radius:calc(var(--r) - 8px);overflow:hidden;background:var(--tone,#222)}
-.sel .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .8s var(--ease)}
-.sel:hover .shot img{transform:scale(1.04)}
-.sel .info{display:grid;grid-template-columns:1fr auto;gap:.35rem 1rem;align-items:start;padding:18px 24px 22px}
-.sel .kicker{grid-column:1/-1;color:var(--citrine-ink)}
-.sel.dark .kicker{color:var(--citrine)}
-.sel h3{font:300 clamp(1.2rem,1.9vw,1.55rem)/1.12 var(--head);letter-spacing:.1em;text-transform:uppercase}
-.sel .round{grid-row:2;grid-column:2;color:inherit}
-.sel p.muted{grid-column:1/-1;font-size:.95rem;max-width:36rem}
-.sel-all{display:flex;flex-direction:column;gap:.8rem;color:var(--ink)}
-.sel-all .kicker{color:#6B4A14}
-.sel-all h3{font:300 clamp(1.4rem,2.2vw,1.9rem)/1.12 var(--head);letter-spacing:.1em;text-transform:uppercase}
-.sel-all h3 b{font-weight:300;color:#6B4A14}
-.sel-all{min-height:360px}
-.sel-all .gem{position:absolute;z-index:-1;right:-40px;bottom:-90px;width:200px;rotate:24deg;filter:drop-shadow(0 20px 24px rgba(80,50,10,.35));pointer-events:none}
-.sel-all{isolation:isolate}
-.sel-all .btn{margin-top:auto;align-self:flex-start;background:rgba(13,13,15,.88);color:var(--quartz);border-color:rgba(255,255,255,.15)}
-.sel-all .btn i{background:var(--citrine);color:var(--obsidian)}
-@media (prefers-reduced-motion:reduce){.sel .shot img{transition:none}}
-@media (max-width:640px){.sel .info,.sel-all{text-align:left}.sel-all{min-height:0}.sel-all .btn{margin-top:.6rem}.sel .shot{min-height:0;flex:none;aspect-ratio:16/10}.sel-all .gem{width:130px;bottom:-60px}.sel-all .muted{max-width:84%}}
-
-.from-note{display:flex;align-items:center;gap:.7rem;margin-bottom:1rem;padding:.65rem .6rem .65rem 1rem;border-radius:16px;background:rgba(217,174,107,.14);border:1px solid rgba(217,174,107,.4);color:var(--on-dark);font-size:.9rem}
-.from-note[hidden]{display:none}
-.from-note b{font-weight:500;color:var(--citrine)}
-.from-note .d{width:9px;height:9px;transform:rotate(45deg);background:var(--citrine);box-shadow:0 0 10px var(--citrine);flex:none}
-.from-note button{margin-left:auto;flex:none;width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:var(--on-dark);font-size:1.1rem;line-height:1;cursor:pointer}
-.from-note button:hover{background:rgba(255,255,255,.14)}
-</style>
-<link rel="stylesheet" href="assets/site.css?v=20261223f">
-<script src="assets/pages.js?v=20261223f"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..820&amp;family=Montserrat:wght@500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="assets/home.css?v=20261223g">
+<script src="assets/pages.js?v=20261223g"></script>
 </head>
 <body>
-<div class="bg" aria-hidden="true"><svg viewBox="0 0 1400 900" fill="none" stroke="currentColor"><ellipse cx="700" cy="450" rx="680" ry="200" transform="rotate(-12 700 450)"/><ellipse cx="760" cy="420" rx="520" ry="140" transform="rotate(-12 760 420)" stroke-dasharray="3 8"/></svg></div>
+<div class="sky" aria-hidden="true"></div>
 <a class="skip" href="#contact">Skip to the project form</a>
-
-<div class="shell">
-  <nav class="nav" aria-label="Main">
-    <a href="#top"><img src="img/aurelith-logo-horizontal-light.svg" alt="Aurelith Creative Lab, back to top" width="155" height="34"></a>
-    <ul id="menu"><li><a class="on" href="#top">Home</a></li><li><a href="#services">Services</a></li><li><a href="work/">Our work</a></li><li><a href="#process">Process</a></li><li><a href="#about">About us</a></li><li><a href="#contact">Contact</a></li></ul>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 1v12M1 7h12"/></svg></button>
-    <a class="btn" href="#contact">Start a project <i><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
+<div class="pg" id="top">
+<header class="nav" id="nav">
+  <a class="logo" href="#top"><img src="img/aurelith-logo-horizontal-light.svg" alt="Aurelith Creative Lab, back to top" width="155" height="34"></a>
+  <nav aria-label="Main">
+    <div class="it"><a href="#work" data-s="work">Work</a><div class="drop w6"><a href="work/heblat-nom9/"><img src="work/img/heblat/shot-portal-chase.webp" alt="" width="1600" height="900" loading="lazy"><span>Heblat Studio &amp; NOM9</span></a><a href="work/crypto-scout/"><img src="img/home/crypto-deck.webp" alt="" width="1600" height="900" loading="lazy"><span>Crypto Scout</span></a><a href="work/couples-vault/"><img src="img/home/vault-deck.webp" alt="" width="1600" height="900" loading="lazy"><span>Couples Financial Vault</span></a><a href="work/gulai/"><img src="img/home/gulai-deck.webp" alt="" width="1600" height="900" loading="lazy"><span>GulAi</span></a><a href="work/chikaverse/"><img src="img/home/chika-deck.webp" alt="" width="1600" height="900" loading="lazy"><span>ChikaVerse</span></a><a href="work/aurelith/"><img src="img/home/bible.webp" alt="" width="1600" height="842" loading="lazy"><span>Aurelith</span></a><a class="all" href="work/">See all six case studies</a></div></div>
+    <div class="it"><a href="#services" data-s="services">Services</a><div class="drop s4"><a href="#services" data-pick="n1"><img src="img/home/citrine.webp" alt="" width="384" height="516" loading="lazy"><span>Branding &amp; rebranding</span></a><a href="#services" data-pick="n2"><img src="img/home/amethyst.webp" alt="" width="448" height="608" loading="lazy"><span>UX/UI &amp; product design</span></a><a href="#services" data-pick="n3"><img src="img/home/sapphire.webp" alt="" width="448" height="608" loading="lazy"><span>AI, CRMs &amp; SaaS</span></a><a href="#services" data-pick="n4"><img src="img/home/emerald.webp" alt="" width="448" height="608" loading="lazy"><span>Automation &amp; operations</span></a></div></div>
+    <div class="it"><a href="#process" data-s="process">Process</a></div>
+    <div class="it"><a href="#studio" data-s="studio">Studio</a></div>
+    <div class="it"><a href="faq/">FAQ</a></div>
+    <span class="bar" aria-hidden="true"></span>
   </nav>
+  <a class="btn" href="#contact">Start a project <i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
+  <details class="menu"><summary>Menu</summary><div><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#studio">Studio</a><a href="faq/">FAQ</a><a class="btn" href="#contact">Start a project <i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a></div></details>
+</header>
 
-  <!-- HERO -->
-  <section id="top" class="bento" aria-label="Introduction">
-    <div class="card dark scene span-8 pad hero">
-      <div style="position:relative;z-index:1">
-        <h1 class="headline"><i>Refining</i><br>what’s <b>next<span>.</span></b></h1>
-        <div class="rule"></div>
-        <p class="kicker muted">Strategy. Design. Intelligence. Impact.</p>
-        <p class="lead muted">An AI, product design and branding studio in the UAE. We help businesses find the value they already have and build on it.</p>
-        <a class="btn" href="#contact">Start a project <i><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
-      </div>
-    </div>
-    <div class="span-4 side">
-      <div class="bars">
-        <div class="card bar head">Four gems · four disciplines</div>
-        <a class="card bar" href="#citrine" style="--c:var(--citrine)"><span class="d"></span>Branding &amp; rebranding<span class="round"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a>
-        <a class="card bar" href="#amethyst" style="--c:var(--amethyst)"><span class="d"></span>UX/UI &amp; product design<span class="round"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a>
-        <a class="card bar" href="#sapphire" style="--c:var(--sapphire)"><span class="d"></span>AI, CRMs &amp; SaaS<span class="round"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a>
-        <a class="card bar" href="#emerald" style="--c:var(--emerald)"><span class="d"></span>Automation &amp; operations<span class="round"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a>
-      </div>
-      <a class="card pad cta-card" href="#contact">
-        <p class="kicker" style="color:#5E4214;position:relative;z-index:1">Let's talk</p>
-        <h3>Have a project<br>in mind?</h3>
-        <span class="round"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
-        <span class="spin" data-spin="citrine" aria-hidden="true"><img src="img/gems/citrine.webp" alt="" fetchpriority="low" width="600" height="829"></span>
-      </a>
-    </div>
-  </section>
-
-  <!-- SERVICES -->
-  <div id="services" class="svc-head">
-    <h2 class="display">What we <span class="g-ink">refine.</span></h2>
-    <p class="muted" style="max-width:24rem">AI solutions, automations, CRMs and SaaS, with product design and branding, for businesses in the UAE and beyond. Each discipline is a gem.</p>
+<main>
+<section class="hero box" aria-label="Introduction"><canvas class="dust" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h1 class="hl"><i>Refining</i><br>what’s <b>next<span>.</span></b></h1>
+    <p class="lead">An AI, product design and branding studio in the UAE. We help businesses find the value they already have and build on it.</p>
+    <div class="acts"><a class="btn" href="#contact">Start a project <i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a><a class="lnk" href="#work">See the work</a></div>
   </div>
-  <section class="bento" aria-label="Services">
-    <a id="citrine" class="card pad svc c-citrine span-7 big" href="#contact">
-      <span class="round"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
-      <span class="glow" style="width:520px;height:520px;left:-200px;bottom:-220px"></span>
-      <span class="gem" data-gem="citrine" style="left:-50px;bottom:-140px;width:275px;rotate:20deg" aria-hidden="true"><img src="img/gems/citrine.webp" alt="" width="600" height="829" loading="lazy"></span>
-      <h3 class="kicker">Citrine · Branding &amp; rebranding</h3>
-      <p class="line">Discovers<br>opportunity<b>.</b></p>
-      <p class="muted">We find the position your brand can own, then give it an identity and a story people remember.</p>
-      <div class="chips right"><span>Brand positioning</span><span>Visual identity systems</span><span>Brand guidelines</span><span>Rebranding</span></div>
-    </a>
-    <a id="amethyst" class="card pad svc c-amethyst span-5 big" href="#contact">
-      <span class="round"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
-      <span class="glow" style="width:460px;height:460px;right:-180px;bottom:-200px"></span>
-      <span class="gem" data-gem="amethyst" style="right:-60px;bottom:-130px;width:265px;rotate:-18deg" aria-hidden="true"><img src="img/gems/amethyst.webp" alt="" width="600" height="851" loading="lazy"></span>
-      <h3 class="kicker">Amethyst · UX/UI &amp; product design</h3>
-      <p class="line">Shapes meaningful<br>experiences<b>.</b></p>
-      <p class="muted">Websites and apps that people understand the first time they use them.</p>
-      <div class="chips"><span>User research</span><span>Wireframes &amp; prototypes</span><span>UI design</span><span>Design systems</span></div>
-    </a>
-    <a id="sapphire" class="card pad svc c-sapphire span-5" href="#contact">
-      <span class="round"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
-      <span class="glow" style="width:380px;height:380px;right:-150px;bottom:-170px"></span>
-      <span class="gem" data-gem="sapphire" style="right:-44px;bottom:-70px;width:235px;rotate:-14deg" aria-hidden="true"><img src="img/gems/sapphire.webp" alt="" width="600" height="860" loading="lazy"></span>
-      <h3 class="kicker">Sapphire · AI, CRMs &amp; SaaS products</h3>
-      <p class="line">Builds intelligent<br>systems<b>.</b></p>
-      <p class="muted p-narrow">AI applications, CRMs and SaaS products that take repetitive work off your team and answer questions in seconds.</p>
-      <div class="chips"><span>AI applications</span><span>CRMs</span><span>SaaS products</span><span>Custom software</span></div>
-    </a>
-    <a id="emerald" class="card pad svc c-emerald span-7" href="#contact">
-      <span class="round"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
-      <span class="glow" style="width:420px;height:420px;left:-170px;bottom:-190px"></span>
-      <span class="gem" data-gem="emerald" style="left:-50px;bottom:-70px;width:285px;rotate:16deg" aria-hidden="true"><img src="img/gems/emerald.webp" alt="" width="600" height="852" loading="lazy"></span>
-      <h3 class="kicker p-right">Emerald · Automation &amp; operations</h3>
-      <p class="line p-right">Helps businesses<br>grow sustainably<b>.</b></p>
-      <p class="muted p-right">We map how work moves through your business, automate the slow steps and connect the tools you already use.</p>
-      <div class="chips right"><span>Process audits</span><span>Workflow automation</span><span>Systems integration</span></div>
-    </a>
-  </section>
-
-  <!-- WORK -->
-  <div id="work" class="svc-head">
-    <h2 class="display">Selected <span class="g-ink">work.</span></h2>
-    <p class="muted" style="max-width:26rem">Real projects, each with its own case study on strategy, branding, visuals and marketing.</p>
+  <div class="proof">
+    <a href="#nom9"><img src="work/img/heblat/shot-portal-chase.webp" alt="" width="1600" height="900"><span><b>Heblat Studio &amp; NOM9</b>Brand and animated series</span></a>
+    <a href="#crypto"><img src="img/home/crypto-deck.webp" alt="" width="1600" height="900"><span><b>Crypto Scout</b>Market intelligence app</span></a>
+    <a href="#vault"><img src="img/home/vault-deck.webp" alt="" width="1600" height="900"><span><b>Couples Financial Vault</b>Private money app</span></a>
   </div>
-  <section class="bento" aria-label="Selected work">
-    <a class="card sel span-5" href="work/heblat-nom9/" style="--tone:#3B2F48">
-      <div class="shot"><img src="work/img/heblat/shot-workshop.webp" alt="Heblat Studio and NOM9 brand book case study" loading="lazy" width="1600" height="900"></div>
-      <div class="info"><p class="kicker">Animation studio · 2025</p><h3>Heblat Studio &amp; NOM9</h3><span class="round"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span><p class="muted">A brand book and universe bible for a Moroccan animation studio and its flagship series.</p></div>
-    </a>
-    <a class="card sel span-7 dark" href="work/crypto-scout/" style="--tone:#0C0F1E">
-      <div class="shot"><img src="work/img/crypto/deck-01.webp" alt="Crypto Scout product and brand case study" loading="lazy" width="1600" height="900"></div>
-      <div class="info"><p class="kicker">Market intelligence · 2026</p><h3>Crypto Scout</h3><span class="round"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span><p class="muted">A research desk that scores every new Solana token and shows the evidence behind each call.</p></div>
-    </a>
-    <a class="card sel span-8 dark" href="work/chikaverse/" style="--tone:#260868">
-      <div class="shot"><img src="work/img/chika/deck-01.webp" alt="ChikaVerse character IP case study" loading="lazy" width="1600" height="900"></div>
-      <div class="info"><p class="kicker">Character IP · 2026</p><h3>ChikaVerse</h3><span class="round"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span><p class="muted">A true-story channel hosted by Bestie, with four playlists and one face on every thumbnail.</p></div>
-    </a>
-    <a class="card pad c-gold span-4 sel-all" href="work/">
-      <img class="gem" src="img/gems/citrine.webp" alt="" loading="lazy" width="600" height="829">
-      <p class="kicker">Our work</p>
-      <h3>Six projects,<br>six case studies<b>.</b></h3>
-      <p class="muted">Aurelith, GulAi, Couples Financial Vault and these three, each in its own fonts and colours.</p>
-      <span class="btn">See all projects <i><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></span>
-    </a>
-  </section>
+</section>
 
-  <!-- PROCESS -->
-  <div id="process" class="svc-head">
-    <h2 class="display">How we <span class="g-ink">work.</span></h2>
-    <p class="muted" style="max-width:26rem">The refinement process. Six stages we follow for a brand, a website or an AI tool, with a loop back for each new round.</p>
+<section class="ch nom box" id="nom9">
+  <img class="full" data-case="heblat-nom9" src="img/home/nom9-scene.webp" alt="Nze9 runs from a glowing portal in a scene from NOM9" width="3200" height="1801" loading="lazy"><span class="shade"></span>
+  <div class="wrap" id="work">
+    <div class="marks"><img src="img/home/heblat-logo.webp" alt="Heblat Studio" width="667" height="632" loading="lazy"><span aria-hidden="true"></span><img src="work/img/heblat/nom9-logo.webp" alt="NOM9" width="800" height="355" loading="lazy"></div>
+    <div><h2>One identity for a studio full of worlds.</h2>
+    <p>Heblat Studio needed a brand that could hold absurd comedy and quiet drama. We built a 55-page brand book and universe bible, and NOM9, its flagship animated series.</p>
+    <a class="btn glass" href="work/heblat-nom9/" aria-label="Read the Heblat case study">Case study <i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a></div>
   </div>
-  <section class="bento proc" aria-label="The refinement process">
-    <article id="unearth" class="card pad stage dark s-unearth span-5 has-gem">
-      <span class="glow" style="width:380px;height:380px;right:-150px;bottom:-170px"></span><span class="pgem spin" data-spin="obsidian" aria-hidden="true"><img src="img/gems/obsidian.webp" alt="" loading="lazy" width="600" height="725"></span>
-      <div class="top"><p class="kicker">Discovery</p><span class="n" aria-hidden="true">01</span></div>
-      <h3>Unearth<b>.</b></h3>
-      <p class="muted">We dig into your goal, your audience and the raw idea. Every option goes on the table before we judge any of them.</p>
-      <div class="chips"><span>Brainstorm</span><span>Interviews</span><span>Idea map</span></div>
-    </article>
-    <article id="assess" class="card pad stage s-assess span-3">
-      <div class="top"><p class="kicker">Strategy</p><span class="n" aria-hidden="true">02</span></div>
-      <h3>Assess<b>.</b></h3>
-      <p class="muted">We test each idea against the market and your resources. Value stays, noise goes.</p>
-      <div class="chips"><span>Research</span><span>Positioning</span><span>Brief</span></div>
-    </article>
-    <article id="cut" class="card pad stage s-cut span-4">
-      <div class="top"><p class="kicker">Experiments</p><span class="n" aria-hidden="true">03</span></div>
-      <h3>Cut<b>.</b></h3>
-      <p class="muted">Quick concepts, sketches and mock-ups. We try several angles side by side and pick the strongest before anything gets built.</p>
-      <div class="chips"><span>Concepts</span><span>Moodboards</span><span>Rough prototypes</span></div>
-    </article>
-    <article id="shape" class="card pad stage s-shape span-4">
-      <div class="top"><p class="kicker">Logic and system</p><span class="n" aria-hidden="true">04</span></div>
-      <h3>Shape<b>.</b></h3>
-      <p class="muted">We work out the idea step by step: how people move through it, how the brand behaves, and how the system runs underneath.</p>
-      <div class="chips"><span>User flows</span><span>Brand system</span><span>Architecture</span></div>
-    </article>
-    <article id="polish" class="card pad stage c-gold s-polish span-5 has-gem">
-      <span class="pgem spin" data-spin="citrine" aria-hidden="true"><img src="img/gems/citrine.webp" alt="" loading="lazy" width="600" height="829"></span>
-      <div class="top"><p class="kicker">First version</p><span class="n" aria-hidden="true">05</span></div>
-      <h3>Polish<b>.</b></h3>
-      <p class="muted">An MVP you can click, hold or launch: a live site, a working app or a complete identity.</p>
-      <div class="chips"><span>MVP</span><span>Design system</span><span>Launch kit</span></div>
-    </article>
-    <article id="reveal" class="card pad stage dark s-reveal span-3">
-      <div class="top"><p class="kicker">Feedback</p><span class="n" aria-hidden="true">06</span></div>
-      <h3>Reveal<b>.</b></h3>
-      <p class="muted">Real people use it. We measure what works and bring their feedback into the next round.</p>
-      <a class="loop" href="#cut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg>Back to Cut</a>
-    </article>
-  </section>
+</section>
 
-  <!-- ABOUT -->
-  <section id="about" class="bento about" aria-labelledby="about-title">
-    <div class="card pad span-6">
-      <p class="kicker" style="color:var(--citrine-ink)">About us</p>
-      <h2 id="about-title" class="display">Value, refined<br>under pressure<span style="color:var(--citrine-ink)">.</span></h2>
-      <p class="muted">Every business holds value it hasn't used yet. A gemstone takes its shape under time and pressure, and a brand can be refined the same way. We bring that value out through AI systems, product design for websites and apps, and brand identity, for businesses across the UAE.</p>
+<section class="ch duo cry box" id="crypto">
+  <div class="txt">
+    <img class="mark" src="img/home/logo.webp" alt="Crypto Scout" width="462" height="70" loading="lazy">
+    <h2>Hours of research, on one screen.</h2>
+    <p>New tokens launch faster than anyone can check them by hand. Crypto Scout ranks them in one list, checks the risk first and shows the evidence behind every score.</p>
+    <a class="btn glass" href="work/crypto-scout/" aria-label="Read the Crypto Scout case study">Case study <i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
+  </div>
+  <div class="pic"><img data-case="crypto-scout" src="img/home/hero-desk.webp" alt="Crypto Scout dashboard with a market pulse and a token score of 74" width="1570" height="1440" loading="lazy"></div>
+</section>
+
+<section class="ch duo vau box" id="vault">
+  <div class="pic"><img data-case="couples-vault" src="img/home/hero-phones.webp" alt="Couples Financial Vault on two phones, showing the month in AED and each partner’s share" width="1360" height="1240" loading="lazy"></div>
+  <div class="txt">
+    <img class="mark ring" src="work/img/vault/rings.webp" alt="" width="248" height="173" loading="lazy">
+    <h2>One clear view of a shared life.</h2>
+    <p>Couples split their money across bank apps, notes and chats. The Vault gives two people one private place to plan it, track it and see who paid what.</p>
+    <a class="btn glass" href="work/couples-vault/" aria-label="Read the Vault case study">Case study <i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
+  </div>
+</section>
+
+<section class="more box" aria-label="More projects">
+  <a href="work/gulai/"><img data-case="gulai" src="img/home/gulai-deck.webp" alt="" width="1600" height="900" loading="lazy"><span><b>GulAi</b>Medicine tracker with an AI assistant</span></a>
+  <a href="work/chikaverse/"><img data-case="chikaverse" src="img/home/chika-deck.webp" alt="" width="1600" height="900" loading="lazy"><span><b>ChikaVerse</b>Character and story channel</span></a>
+  <a href="work/aurelith/"><img data-case="aurelith" src="img/home/bible.webp" alt="" width="1600" height="842" loading="lazy"><span><b>Aurelith</b>Our own brand bible</span></a>
+</section>
+
+<section class="serv box" id="services">
+  <h2 class="hl ink"><i>What needs</i> <b>refining<span>?</span></b></h2>
+  <div class="pick">
+    <fieldset><legend>Pick the sentence that sounds like you.</legend>
+      <label><input type="radio" name="need" id="n1"><span>People don’t remember our brand.</span></label>
+      <label><input type="radio" name="need" id="n2"><span>Customers get lost in our website or app.</span></label>
+      <label><input type="radio" name="need" id="n3"><span>My team answers the same questions all day.</span></label>
+      <label><input type="radio" name="need" id="n4"><span>Our work is stuck in spreadsheets and chats.</span></label>
+    </fieldset>
+    <div class="stage">
+      <article class="p1"><span class="gem" data-spin="citrine"><img src="img/home/citrine.webp" alt="" width="384" height="516" loading="lazy"></span><div><h3>Branding &amp; rebranding</h3><p>We find the position your brand can own, then give it an identity and a story people remember.</p><ul><li>Brand positioning</li><li>Visual identity systems</li><li>Brand guidelines</li><li>Rebranding</li></ul><a class="btn dk" href="#contact">Talk about your brand <i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a></div></article>
+      <article class="p2"><span class="gem" data-spin="amethyst"><img src="img/home/amethyst.webp" alt="" width="448" height="608" loading="lazy"></span><div><h3>UX/UI &amp; product design</h3><p>We design websites and apps that people understand the first time they use them.</p><ul><li>User research</li><li>Wireframes &amp; prototypes</li><li>UI design</li><li>Design systems</li></ul><a class="btn dk" href="#contact">Talk about your product <i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a></div></article>
+      <article class="p3"><span class="gem" data-spin="sapphire"><img src="img/home/sapphire.webp" alt="" width="448" height="608" loading="lazy"></span><div><h3>AI, CRMs &amp; SaaS</h3><p>We build AI applications, CRMs and SaaS products that take repetitive work off your team.</p><ul><li>AI applications</li><li>CRMs</li><li>SaaS products</li><li>Custom software</li></ul><a class="btn dk" href="#contact">Talk about an AI tool <i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a></div></article>
+      <article class="p4"><span class="gem" data-spin="emerald"><img src="img/home/emerald.webp" alt="" width="448" height="608" loading="lazy"></span><div><h3>Automation &amp; operations</h3><p>We map how work moves through your business, automate the slow steps and connect the tools you already use.</p><ul><li>Process audits</li><li>Workflow automation</li><li>Systems integration</li></ul><a class="btn dk" href="#contact">Talk about your workflow <i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a></div></article>
     </div>
-    <div class="card span-2 principle"><span class="n">01</span><div><h3>Authenticity over trends</h3><p class="muted">We build on what is true about your business, not on this year's look.</p></div></div>
-    <div class="card span-2 principle dark"><span class="n" style="color:rgba(255,255,255,.6)">02</span><div><h3>Clarity over complexity</h3><p class="muted">Every screen, system and sentence gets easier to understand.</p></div></div>
-    <div class="card span-2 principle c-gold"><span class="n" style="color:#6B4A14">03</span><div><h3>Partners for the long term</h3><p class="muted">We stay with clients after launch.</p></div></div>
-  </section>
-
-  <!-- BANNER -->
-  <section class="bento" aria-label="Call to action">
-    <div class="card dark scene pad span-12 banner">
-      <div style="position:relative;z-index:1">
-        <h2 class="headline"><i>Let’s</i> build<br>what’s <b>next<span>.</span></b></h2>
-        <p class="muted" style="margin:1rem 0 1.6rem;max-width:26rem">Tell us what you're working on. The more we know, the more useful our first reply will be.</p>
-        <a class="btn" href="#contact">Start a project <i><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
-      </div>
-      <div class="cluster" aria-hidden="true">
-        <span class="stone" data-gem="emerald" style="left:30%;top:6%;width:20%;rotate:-14deg"><img src="img/gems/emerald.webp" alt="" width="600" height="852" loading="lazy"></span>
-        <span class="stone" data-gem="amethyst" style="left:50%;top:30%;width:17%;rotate:16deg;animation-delay:-3s"><img src="img/gems/amethyst.webp" alt="" width="600" height="851" loading="lazy"></span>
-        <span class="stone" data-gem="citrine" style="left:14%;top:40%;width:14%;rotate:-22deg;animation-delay:-5s"><img src="img/gems/citrine.webp" alt="" width="600" height="829" loading="lazy"></span>
-        <span class="stone" data-gem="sapphire" style="left:66%;top:4%;width:12%;rotate:12deg;animation-delay:-2s"><img src="img/gems/sapphire.webp" alt="" width="600" height="860" loading="lazy"></span>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <div id="faq" class="svc-head">
-    <h2 class="display">Questions, <span class="g-ink">answered.</span></h2>
-    <a class="btn" href="faq/">See all questions <i><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
   </div>
-  <section class="bento" aria-label="Frequently asked questions">
-    <div class="card pad span-4 faq"><h3>What does Aurelith Creative Lab do?</h3><p class="muted">We are an AI, product design and branding studio. We build AI applications, automations, CRMs and SaaS products, design websites and apps, and create brand identities.</p></div>
-    <div class="card pad span-4 faq"><h3>Do you work with businesses across the UAE?</h3><p class="muted">Yes. We are based in the UAE and work with businesses in Dubai, Abu Dhabi, Sharjah and the other emirates, as well as with clients abroad.</p></div>
-    <div class="card pad span-4 faq"><h3>How do we start?</h3><p class="muted">Send a few sentences about what you're building through the form below or by email. We read every enquiry ourselves and reply with next steps.</p></div>
-  </section>
+</section>
 
-  <section id="contact" class="bento" aria-labelledby="contact-title">
-    <div class="card dark scene pad span-12 form-wrap">
-      <div style="position:relative;z-index:1">
-        <p class="kicker muted">Start a project</p>
-        <h2 id="contact-title" class="headline" style="margin-top:1.6rem"><i>Tell us</i> what<br>you’re <b>building<span>.</span></b></h2>
-        <div class="rule"></div>
-        <p class="muted" style="max-width:22rem">A few sentences is enough. We read every enquiry ourselves.</p>
-      </div>
-      <form id="project-form" novalidate style="position:relative;z-index:1">
+<section class="proc box" id="process">
+  <div class="scene" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2 class="hl"><i>From raw stone</i><br>to <b>ready<span>.</span></b></h2>
+    <ol>
+      <li><h3>Unearth</h3><p>We dig into your goal, your audience and the raw idea.</p></li>
+      <li><h3>Assess</h3><p>We test each idea against the market and your resources.</p></li>
+      <li><h3>Cut</h3><p>We make quick concepts and keep the strongest one.</p></li>
+      <li><h3>Shape</h3><p>We design the user flows, the brand system and the architecture.</p></li>
+      <li><h3>Polish</h3><p>We build a first version you can click, hold or launch.</p></li>
+      <li><h3>Reveal</h3><p>Real people use it. What we learn starts the next round.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="stu box" id="studio"><span id="about"></span>
+  <div class="por"><span class="gem" data-spin="obsidian"><img src="img/gems/obsidian.webp" alt="" width="600" height="725" loading="lazy"></span></div>
+  <div>
+    <h2 class="hl ink"><i>The hand</i> behind<br>the <b>work<span>.</span></b></h2>
+    <p class="big">Haytam Goayech founded Aurelith and leads every project on this page, as art director and project manager.</p>
+    <dl>
+      <div><dt>Authenticity over trends</dt><dd>We build on what is true about your business, not on this year’s look.</dd></div>
+      <div><dt>Clarity over complexity</dt><dd>We make screens and text easier to understand.</dd></div>
+      <div><dt>Partners for the long term</dt><dd>We stay with clients after launch.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="con box" id="contact">
+  <div class="wrap">
+    <div><h2 class="hl"><i>Tell us</i> what<br>you’re <b>building<span>.</span></b></h2>
+      <p class="lead">A few sentences are enough. We read every enquiry ourselves.</p>
+      <div class="ways"><a class="way" href="mailto:aurelithcreativel@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6.500L21 7"/></svg><span><b>Email</b>aurelithcreativel@gmail.com</span></a></div>
+    </div>
+    <form id="project-form" novalidate>
         <div id="form-body">
         <div class="from-note" id="from-note" hidden><span class="d" aria-hidden="true"></span><span>Inspired by <b id="from-name"></b>. We'll read your enquiry with that case study in mind.</span><button type="button" id="from-clear" aria-label="Remove the project reference">&times;</button><input type="hidden" name="inspired_by" id="inspired_by"></div>
         <div class="row">
@@ -720,105 +303,19 @@ footer img{height:30px;width:auto}
         <div class="field"><label for="message">About the project</label><textarea id="message" name="message" required aria-describedby="message-hint message-err" placeholder="What are you building, and what should change?"></textarea><span class="hint" id="message-hint">Links are welcome.</span><span class="err" id="message-err">Please tell us a little about the project.</span></div>
         <div class="hp" aria-hidden="true"><label for="gotcha">Leave this empty</label><input id="gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
         <p class="hint privacy" id="privacy">We use your details only to reply and talk about your project. The form is delivered by <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener">Formspree</a>. To have your details deleted, email <a class="mail-link" href="mailto:aurelithcreativel@gmail.com">aurelithcreativel@gmail.com</a>.</p>
-        <button class="btn" type="submit"><span class="btn-text">Send project</span> <i><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i><span class="spinner" aria-hidden="true"></span></button>
+        <button class="btn" type="submit"><span class="btn-text">Send project</span> <i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i><span class="spinner" aria-hidden="true"></span></button>
         <p class="status" role="alert"></p>
         </div>
       </form>
-    </div>
-    <div class="card info span-12">
-      <span><span class="kicker">Prefer email?</span><a class="mail mail-link" href="mailto:aurelithcreativel@gmail.com">aurelithcreativel@gmail.com</a></span>
-      <span class="muted">We reply within two working days.</span>
-      <a class="btn" href="#contact">Start a project <i><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
-    </div>
-  </section>
-
-  <footer><img src="img/aurelith-logo-horizontal-light.svg" alt="Aurelith Creative Lab" width="137" height="30"><span>© 2026 Aurelith Creative Lab · Refining what's next.</span></footer>
+  </div>
+  <footer>
+    <img src="img/aurelith-logo-horizontal-light.svg" alt="Aurelith Creative Lab" width="155" height="34">
+    <nav aria-label="Footer"><a href="work/">All work</a><a href="#services">Services</a><a href="faq/">FAQ</a><a href="#contact">Contact</a></nav>
+    <span>© 2026 Aurelith Creative Lab</span>
+  </footer>
+</section>
+</main>
 </div>
-<script>
-{
-/* ===== Settings ================================================
-   FORM_ENDPOINT: the studio's Formspree form. Enquiries are emailed
-   to the inbox that owns it.
-================================================================= */
-const FORM_ENDPOINT = "https://formspree.io/f/mbgydqle";
-const CONTACT_EMAIL = "aurelithcreativel@gmail.com";
-
-document.querySelectorAll('.mail-link').forEach(a => { a.href = 'mailto:' + CONTACT_EMAIL; a.textContent = CONTACT_EMAIL; });
-
-/* form */
-const form = document.getElementById('project-form');
-const statusEl = form.querySelector('.status');
-const btn = form.querySelector('button[type=submit]');
-const rules = {
-  name: v => v.trim().length > 1,
-  email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),
-  message: v => v.trim().length > 9
-};
-const check = el => {
-  const ok = rules[el.name](el.value);
-  el.closest('.field').classList.toggle('invalid', !ok);
-  el.setAttribute('aria-invalid', String(!ok));
-  return ok;
-};
-Object.keys(rules).forEach(n => {
-  const el = form.elements[n];
-  el.addEventListener('blur', () => { if (el.value) check(el); });
-  el.addEventListener('input', () => { if (el.closest('.field').classList.contains('invalid')) check(el); });
-});
-const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-form.addEventListener('submit', async e => {
-  e.preventDefault();
-  statusEl.className = 'status'; statusEl.textContent = '';
-  if (form.elements._gotcha.value) return;
-  const bad = Object.keys(rules).map(n => form.elements[n]).filter(el => !check(el));
-  if (bad.length) { bad[0].focus(); return; }
-
-  const fd = new FormData(form);
-  const name = fd.get('name').trim();
-  const data = {
-    name, email: fd.get('email').trim(), company: fd.get('company').trim(),
-    services: fd.getAll('services').join(', '), budget: fd.get('budget'), timeline: fd.get('timeline'),
-    message: fd.get('message').trim(), inspired_by: fd.get('inspired_by') || '', _subject: 'New project enquiry from ' + name + (fd.get('inspired_by') ? ' (inspired by ' + fd.get('inspired_by') + ')' : '')
-  };
-
-  btn.disabled = true; btn.classList.add('sending'); btn.querySelector('.btn-text').textContent = 'Sending';
-  try {
-    const r = await fetch(FORM_ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, body:JSON.stringify(data)});
-    if (!r.ok) {
-      const j = await r.json().catch(() => ({}));
-      throw new Error((j.errors || []).map(x => x.message).join(' ') || 'The server answered ' + r.status + '.');
-    }
-    const body = document.getElementById('form-body');
-    body.innerHTML = '<div class="sent" tabindex="-1"><img src="img/aurelith-symbol-light.svg" alt="" width="70" height="83"><h3>Thank you, ' + esc(name.split(' ')[0]) + '.</h3><p>Your project is with us. We\'ll reply to ' + esc(data.email) + ' soon.</p><button class="btn" type="button" id="again">Send another</button></div>';
-    body.querySelector('.sent').focus();
-    document.getElementById('again').addEventListener('click', () => location.reload());
-  } catch (err) {
-    statusEl.className = 'status err-box';
-    statusEl.textContent = "We couldn't send that. " + (err.message && err.message !== 'Failed to fetch' ? err.message + ' ' : 'Check your connection. ') + 'Your message is still here, so you can try again or email ' + CONTACT_EMAIL + '.';
-  } finally {
-    if (btn.isConnected) { btn.disabled = false; btn.classList.remove('sending'); btn.querySelector('.btn-text').textContent = 'Send project'; }
-  }
-});
-}
-</script>
-<script>
-/* Enquiries that start on a case page carry the project name */
-(() => {
-  const names = {'aurelith':'Aurelith Creative Lab','heblat-nom9':'Heblat Studio & NOM9','gulai':'GulAi','crypto-scout':'Crypto Scout','couples-vault':'Couples Financial Vault','chikaverse':'ChikaVerse'};
-  const from = new URLSearchParams(location.search).get('from');
-  const note = document.getElementById('from-note');
-  if (!note || !names[from]) return;
-  document.getElementById('from-name').textContent = names[from];
-  document.getElementById('inspired_by').value = names[from];
-  note.hidden = false;
-  document.getElementById('from-clear').addEventListener('click', () => {
-    note.hidden = true; document.getElementById('inspired_by').value = '';
-    history.replaceState(null, '', location.pathname + location.hash);
-    document.getElementById('name').focus();
-  });
-})();
-</script>
-<script src="assets/site.js?v=20261223f" defer></script>
+<script src="assets/home.js?v=20261223g" defer></script>
 </body>
 </html>
