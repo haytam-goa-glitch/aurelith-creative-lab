@@ -153,7 +153,7 @@
 <link rel="icon" href="img/favicon-white.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;800&family=Outfit:wght@300;400;500&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,820&family=Montserrat:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 /* Aurelith site v3. Glass bento layout: gold, obsidian and ivory glass over the studio's generated scenes. */
 :root{
@@ -202,11 +202,12 @@ section{margin-top:var(--gap)}
 .span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-7{grid-column:span 7}.span-6{grid-column:span 6}.span-5{grid-column:span 5}.span-4{grid-column:span 4}.span-2{grid-column:span 2}
 
 .display{font-family:var(--head);font-weight:300;text-transform:uppercase;letter-spacing:.12em;line-height:1.08;text-wrap:balance}
-/* social headline: gold italic word, quiet serif line, heavy last word with a gold full stop (dark cards only) */
-.headline{font-family:"Playfair Display",Georgia,serif;font-weight:400;line-height:1.05;color:var(--on-dark)}
-.headline i{color:var(--citrine)}
-.headline b{font-family:var(--head);font-weight:800;letter-spacing:-.025em}
-.headline b span{color:var(--citrine)}
+/* social headline: gold italic serif, upright serif, very heavy sans ending in a gold full stop; tight stack (dark cards only) */
+.headline{font-family:"Newsreader",Georgia,serif;font-weight:400;font-optical-sizing:auto;letter-spacing:-.035em;line-height:.9;color:#EEE8E1}
+.headline i,.headline b span{-webkit-background-clip:text;background-clip:text;color:transparent}
+.headline i{font-size:1.06em;font-feature-settings:"liga";padding-right:.08em;margin-right:-.08em;background-image:linear-gradient(95deg,#D29A5B,#F3D7B0)}
+.headline b{font-family:"Inter",system-ui,sans-serif;font-weight:820;font-size:.84em;letter-spacing:-.03em}
+.headline b span{padding-right:.04em;background-image:linear-gradient(95deg,#D29A5B,#F3D7B0)}
 .g{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
 .g-ink{background:linear-gradient(100deg,#B8863F,#85601F);-webkit-background-clip:text;background-clip:text;color:transparent}
 .kicker{font:500 .68rem/1.7 var(--head);letter-spacing:.32em;text-transform:uppercase}
@@ -232,7 +233,7 @@ section{margin-top:var(--gap)}
 
 /* hero on the monolith scene */
 .hero{min-height:600px;display:flex;align-items:center;background-image:linear-gradient(90deg,rgba(8,8,10,.92) 0%,rgba(8,8,10,.6) 38%,rgba(8,8,10,0) 62%),url(img/bg-monolith.webp);background-position:center,70% center}
-.hero h1{font-size:clamp(3rem,5.6vw,5rem)}
+.hero h1{font-size:clamp(3.4rem,6.6vw,6rem);line-height:.96} /* a touch looser so the f clears the h below */
 .hero .rule{width:46px;height:2px;background:var(--gold);margin:1.4rem 0 1rem}
 .hero p.lead{max-width:24rem;margin:1.2rem 0 1.8rem}
 .side{display:grid;gap:var(--gap);grid-template-rows:auto 1fr}
@@ -285,7 +286,7 @@ section{margin-top:var(--gap)}
 
 /* banner on the celestial scene, gems keep floating */
 .banner{display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:380px;background-image:linear-gradient(90deg,rgba(8,8,10,.85),rgba(8,8,10,.35) 55%,rgba(8,8,10,.1)),url(img/bg-celestial.webp)}
-.banner h2{font-size:clamp(2.6rem,4.9vw,4.4rem)}
+.banner h2{font-size:clamp(3rem,5.6vw,5.2rem)}
 .cluster{position:relative;height:100%;min-height:280px}
 .cluster img{position:absolute;filter:drop-shadow(0 20px 24px rgba(0,0,0,.6));animation:bob 8s ease-in-out infinite}
 @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -12px}}
@@ -398,8 +399,8 @@ footer img{height:30px;width:auto}
   .svc .glow{width:280px!important;height:280px!important;bottom:-140px!important}
 
   .banner{min-height:0;padding:26px 22px 0}
-  .hero h1{font-size:min(13vw,3rem)}
-  .banner h2{font-size:2.6rem}
+  .hero h1{font-size:min(15vw,3.7rem)}
+  .banner h2{font-size:min(14.5vw,3.4rem)}
   .banner p{font-size:.95rem}
   .cluster{min-height:210px;height:210px;margin:0 -22px}
   .cluster img:nth-child(1){left:36%!important;top:6%!important;width:24%!important}
