@@ -208,7 +208,6 @@ section{margin-top:var(--gap)}
 .headline i{font-size:1.06em;font-feature-settings:"liga";padding-right:.08em;margin-right:-.08em;background-image:linear-gradient(95deg,#D29A5B,#F3D7B0)}
 .headline b{font-family:"Inter",system-ui,sans-serif;font-weight:820;font-size:.84em;letter-spacing:-.03em}
 .headline b span{padding-right:.04em;background-image:linear-gradient(95deg,#D29A5B,#F3D7B0)}
-.g{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
 .g-ink{background:linear-gradient(100deg,#B8863F,#85601F);-webkit-background-clip:text;background-clip:text;color:transparent}
 .kicker{font:500 .68rem/1.7 var(--head);letter-spacing:.32em;text-transform:uppercase}
 .muted{color:var(--ink-2)}.dark .muted{color:var(--on-dark-2)}
@@ -293,7 +292,7 @@ section{margin-top:var(--gap)}
 
 /* form: same fields as the live site, on the amber scene */
 .form-wrap{background-image:linear-gradient(90deg,rgba(8,8,10,.9),rgba(8,8,10,.7) 55%,rgba(8,8,10,.35)),url(img/bg-amber.webp);background-position:center,right center;display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(20px,4vw,56px);align-items:start}
-.form-wrap h2{font-size:clamp(1.6rem,3vw,2.5rem)}
+.form-wrap h2{font-size:clamp(2.9rem,4.7vw,4.3rem)}
 .form-wrap .rule{width:46px;height:2px;background:var(--gold);margin:1.4rem 0 1rem}
 form{padding:clamp(18px,2.6vw,30px);border-radius:22px;background:rgba(18,18,22,.55);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.12)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
@@ -409,7 +408,7 @@ footer img{height:30px;width:auto}
   .cluster img:nth-child(4){left:80%!important;top:4%!important;width:13%!important}
 
   .form-wrap{padding:24px 18px}
-  .form-wrap h2{font-size:1.6rem}
+  .form-wrap h2{font-size:min(13.5vw,3.2rem)}
 
   .info{flex-direction:column;align-items:stretch;text-align:center;gap:14px;padding:22px 18px 16px;border-radius:24px}
   .info>span:first-child{flex-direction:column;gap:.5rem}
@@ -693,7 +692,7 @@ footer img{height:30px;width:auto}
     <div class="card dark scene pad span-12 form-wrap">
       <div style="position:relative;z-index:1">
         <p class="kicker muted">Start a project</p>
-        <h2 id="contact-title" class="display" style="margin-top:1rem">Tell us what<br>you're <span class="g">building.</span></h2>
+        <h2 id="contact-title" class="headline" style="margin-top:1.6rem"><i>Tell us</i> what<br>you’re <b>building<span>.</span></b></h2>
         <div class="rule"></div>
         <p class="muted" style="max-width:22rem">A few sentences is enough. We read every enquiry ourselves.</p>
       </div>
