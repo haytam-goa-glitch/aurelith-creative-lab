@@ -69,3 +69,22 @@ dialog.lb button:hover{background:rgba(217,174,107,.3)}
 
 /* FAQ cards, home and /faq/ */
 .faq h3{font:600 .95rem/1.4 var(--head);letter-spacing:.05em;margin-bottom:.5rem}
+
+/* Gold buttons on dark surfaces: solid light gold, so the dark label stays readable */
+.dark .btn,.nav .btn{background:linear-gradient(140deg,#F8E8C6,#D9AE6B 62%,#C99A54)}
+
+/* Arrow circles on the home project cards (.info>span would make them flex rows) */
+.sel .round{display:grid;gap:0}
+
+/* Closed phone menu takes no space under the logo */
+@media (max-width:900px){.nav{row-gap:0}}
+
+/* Long font names wrap inside their card on phones */
+@media (max-width:640px){.type-spec small{white-space:normal;text-align:right}}
+
+/* Keyboard focus on the form's service options */
+.chip input:focus-visible+span{outline:2px solid var(--citrine);outline-offset:2px}
+
+.privacy{margin-bottom:1.1rem}
+.privacy a{text-decoration:underline}
+.privacy a:hover{color:var(--on-dark)}

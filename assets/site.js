@@ -10,16 +10,24 @@
     document.addEventListener('click', e => { if (nav.classList.contains('open') && !nav.contains(e.target)) set(false); });
   }
 
-  /* Home only: highlight the section in view */
-  const links = nav ? [...nav.querySelectorAll('ul a[href^="#"]')] : [];
-  const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-  if (secs.length > 1 && 'IntersectionObserver' in window) {
-    const mark = id => links.forEach(a => { const on = a.getAttribute('href') === '#' + id; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'); });
-    const io = new IntersectionObserver(es => {
-      const vis = es.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
-      if (vis) mark(vis.target.id);
-    }, { rootMargin: '-35% 0px -55% 0px' });
-    secs.forEach(s => io.observe(s));
+  /* Home only: highlight the section in view. A section runs until the next one starts. */
+  if (document.getElementById('top') && nav) {
+    const link = { top: '#top', services: '#services', work: 'work/', process: '#process', about: '#about', faq: null, contact: '#contact' };
+    const stops = Object.keys(link).map(id => document.getElementById(id)).filter(Boolean);
+    const links = [...nav.querySelectorAll('ul a')];
+    let now, queued = false;
+    const mark = () => {
+      queued = false;
+      const line = innerHeight * .4;
+      const at = stops.filter(s => s.getBoundingClientRect().top <= line).pop() || stops[0];
+      if (at === now) return;
+      now = at;
+      links.forEach(a => { const on = a.getAttribute('href') === link[at.id]; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'); });
+    };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(mark); } };
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+    mark();
   }
 
   /* Looping gems pause when off screen */
