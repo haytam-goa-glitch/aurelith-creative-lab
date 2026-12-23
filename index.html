@@ -151,6 +151,7 @@
 </script>
 <!-- SEO:end -->
 <link rel="icon" href="img/favicon-white.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="img/bg-monolith.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,820&family=Montserrat:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
@@ -489,7 +490,7 @@ footer img{height:30px;width:auto}
 .from-note button{margin-left:auto;flex:none;width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:var(--on-dark);font-size:1.1rem;line-height:1;cursor:pointer}
 .from-note button:hover{background:rgba(255,255,255,.14)}
 </style>
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=20261223">
 </head>
 <body>
 <div class="bg" aria-hidden="true"><svg viewBox="0 0 1400 900" fill="none" stroke="currentColor"><ellipse cx="700" cy="450" rx="680" ry="200" transform="rotate(-12 700 450)"/><ellipse cx="760" cy="420" rx="520" ry="140" transform="rotate(-12 760 420)" stroke-dasharray="3 8"/></svg></div>
@@ -526,7 +527,7 @@ footer img{height:30px;width:auto}
         <p class="kicker" style="color:#5E4214;position:relative;z-index:1">Let's talk</p>
         <h3>Have a project<br>in mind?</h3>
         <span class="round"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
-        <img src="img/gem-citrine.webp" alt="" width="362" height="600">
+        <img src="img/gem-citrine.webp" alt="" fetchpriority="low" width="362" height="600">
       </a>
     </div>
   </section>
@@ -540,7 +541,7 @@ footer img{height:30px;width:auto}
     <a id="citrine" class="card pad svc c-citrine span-7 big" href="#contact">
       <span class="round"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
       <span class="glow" style="width:520px;height:520px;left:-200px;bottom:-220px"></span>
-      <img class="gem" src="img/gem-citrine.webp" alt="" width="362" height="600" style="left:-30px;bottom:-110px;width:230px;rotate:22deg">
+      <img class="gem" src="img/gem-citrine.webp" alt="" width="362" height="600" style="left:-30px;bottom:-110px;width:230px;rotate:22deg" loading="lazy">
       <h3 class="kicker">Citrine · Branding &amp; rebranding</h3>
       <p class="line">Discovers<br>opportunity<b>.</b></p>
       <p class="muted">We find the position your brand can own, then give it an identity and a story people remember.</p>
@@ -549,7 +550,7 @@ footer img{height:30px;width:auto}
     <a id="amethyst" class="card pad svc c-amethyst span-5 big" href="#contact">
       <span class="round"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
       <span class="glow" style="width:460px;height:460px;right:-180px;bottom:-200px"></span>
-      <img class="gem" src="img/gem-amethyst.webp" alt="" width="424" height="600" style="right:-50px;bottom:-100px;width:250px;rotate:-20deg">
+      <img class="gem" src="img/gem-amethyst.webp" alt="" width="424" height="600" style="right:-50px;bottom:-100px;width:250px;rotate:-20deg" loading="lazy">
       <h3 class="kicker">Amethyst · UX/UI &amp; product design</h3>
       <p class="line">Shapes meaningful<br>experiences<b>.</b></p>
       <p class="muted">Websites and apps that people understand the first time they use them.</p>
@@ -558,7 +559,7 @@ footer img{height:30px;width:auto}
     <a id="sapphire" class="card pad svc c-sapphire span-5" href="#contact">
       <span class="round"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
       <span class="glow" style="width:380px;height:380px;right:-150px;bottom:-170px"></span>
-      <img class="gem" src="img/gem-sapphire.webp" alt="" width="424" height="600" style="right:-30px;bottom:-70px;width:200px;rotate:-18deg">
+      <img class="gem" src="img/gem-sapphire.webp" alt="" width="424" height="600" style="right:-30px;bottom:-70px;width:200px;rotate:-18deg" loading="lazy">
       <h3 class="kicker">Sapphire · AI, CRMs &amp; SaaS products</h3>
       <p class="line">Builds intelligent<br>systems<b>.</b></p>
       <p class="muted p-narrow">AI applications, CRMs and SaaS products that take repetitive work off your team and answer questions in seconds.</p>
@@ -567,7 +568,7 @@ footer img{height:30px;width:auto}
     <a id="emerald" class="card pad svc c-emerald span-7" href="#contact">
       <span class="round"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
       <span class="glow" style="width:420px;height:420px;left:-170px;bottom:-190px"></span>
-      <img class="gem" src="img/gem-emerald.webp" alt="" width="426" height="600" style="left:-40px;bottom:-70px;width:250px;rotate:22deg">
+      <img class="gem" src="img/gem-emerald.webp" alt="" width="426" height="600" style="left:-40px;bottom:-70px;width:250px;rotate:22deg" loading="lazy">
       <h3 class="kicker">Emerald · Automation &amp; operations</h3>
       <p class="line" style="text-align:right">Helps businesses<br>grow sustainably<b>.</b></p>
       <p class="muted p-right">We map how work moves through your business, automate the slow steps and connect the tools you already use.</p>
@@ -594,7 +595,7 @@ footer img{height:30px;width:auto}
       <div class="info"><p class="kicker">Character IP · 2026</p><h3>ChikaVerse</h3><span class="round"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span><p class="muted">A true-story channel hosted by Bestie, with four playlists and one face on every thumbnail.</p></div>
     </a>
     <a class="card pad c-gold span-4 sel-all" href="work/">
-      <img class="gem" src="img/gem-citrine.webp" alt="" loading="lazy">
+      <img class="gem" src="img/gem-citrine.webp" alt="" loading="lazy" width="362" height="600">
       <p class="kicker">Our work</p>
       <h3>Six projects,<br>six case studies<b>.</b></h3>
       <p class="muted">Aurelith, GulAi, Couples Financial Vault and these three, each in its own fonts and colours.</p>
@@ -609,7 +610,7 @@ footer img{height:30px;width:auto}
   </div>
   <section class="bento proc" aria-label="The refinement process">
     <article id="unearth" class="card pad stage dark s-unearth span-5 has-gem">
-      <span class="glow" style="width:380px;height:380px;right:-150px;bottom:-170px"></span><img class="pgem" src="img/gem-obsidian.webp" alt="" loading="lazy">
+      <span class="glow" style="width:380px;height:380px;right:-150px;bottom:-170px"></span><img class="pgem" src="img/gem-obsidian.webp" alt="" loading="lazy" width="538" height="655">
       <div class="top"><p class="kicker">Discovery</p><span class="n" aria-hidden="true">01</span></div>
       <h3>Unearth<b>.</b></h3>
       <p class="muted">We dig into your goal, your audience and the raw idea. Every option goes on the table before we judge any of them.</p>
@@ -634,7 +635,7 @@ footer img{height:30px;width:auto}
       <div class="chips"><span>User flows</span><span>Brand system</span><span>Architecture</span></div>
     </article>
     <article id="polish" class="card pad stage c-gold s-polish span-5 has-gem">
-      <img class="pgem" src="img/gem-citrine.webp" alt="" loading="lazy">
+      <img class="pgem" src="img/gem-citrine.webp" alt="" loading="lazy" width="362" height="600">
       <div class="top"><p class="kicker">First version</p><span class="n" aria-hidden="true">05</span></div>
       <h3>Polish<b>.</b></h3>
       <p class="muted">An MVP you can click, hold or launch: a live site, a working app or a complete identity.</p>
@@ -669,10 +670,10 @@ footer img{height:30px;width:auto}
         <a class="btn" href="#contact">Start a project <i><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
       </div>
       <div class="cluster" aria-hidden="true">
-        <img src="img/gem-emerald.webp" alt="" style="left:30%;top:6%;width:20%;rotate:-14deg">
-        <img src="img/gem-amethyst.webp" alt="" style="left:50%;top:30%;width:17%;rotate:16deg;animation-delay:-3s">
-        <img src="img/gem-citrine.webp" alt="" style="left:14%;top:40%;width:14%;rotate:-22deg;animation-delay:-5s">
-        <img src="img/gem-sapphire.webp" alt="" style="left:66%;top:4%;width:12%;rotate:12deg;animation-delay:-2s">
+        <img src="img/gem-emerald.webp" alt="" style="left:30%;top:6%;width:20%;rotate:-14deg" width="426" height="600" loading="lazy">
+        <img src="img/gem-amethyst.webp" alt="" style="left:50%;top:30%;width:17%;rotate:16deg;animation-delay:-3s" width="424" height="600" loading="lazy">
+        <img src="img/gem-citrine.webp" alt="" style="left:14%;top:40%;width:14%;rotate:-22deg;animation-delay:-5s" width="362" height="600" loading="lazy">
+        <img src="img/gem-sapphire.webp" alt="" style="left:66%;top:4%;width:12%;rotate:12deg;animation-delay:-2s" width="424" height="600" loading="lazy">
       </div>
     </div>
   </section>
@@ -713,13 +714,13 @@ footer img{height:30px;width:auto}
             <label class="chip" style="--c:var(--silver)"><input type="checkbox" name="services" value="Not sure yet"><span>Not sure yet</span></label>
           </div>
         </fieldset>
-        <!-- GUESS: budget bands and timelines are placeholders until the studio confirms them -->
         <div class="row">
           <div class="field"><label for="budget">Budget <span class="opt">(optional)</span></label><select id="budget" name="budget"><option value="">Choose a range</option><option>Under $5k</option><option>$5k to $15k</option><option>$15k to $50k</option><option>Over $50k</option></select></div>
           <div class="field"><label for="timeline">Timeline <span class="opt">(optional)</span></label><select id="timeline" name="timeline"><option value="">Choose a timeline</option><option>As soon as possible</option><option>Within 1 to 3 months</option><option>Within 3 to 6 months</option><option>Just exploring</option></select></div>
         </div>
         <div class="field"><label for="message">About the project</label><textarea id="message" name="message" required aria-describedby="message-hint message-err" placeholder="What are you building, and what should change?"></textarea><span class="hint" id="message-hint">Links are welcome.</span><span class="err" id="message-err">Please tell us a little about the project.</span></div>
         <div class="hp" aria-hidden="true"><label for="gotcha">Leave this empty</label><input id="gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+        <p class="hint privacy" id="privacy">We use your details only to reply and talk about your project. The form is delivered by <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener">Formspree</a>. To have your details deleted, email <a class="mail-link" href="mailto:aurelithcreativel@gmail.com">aurelithcreativel@gmail.com</a>.</p>
         <button class="btn" type="submit"><span class="btn-text">Send project</span> <i><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i><span class="spinner" aria-hidden="true"></span></button>
         <p class="status" role="alert"></p>
         </div>
@@ -727,7 +728,7 @@ footer img{height:30px;width:auto}
     </div>
     <div class="card info span-12">
       <span><span class="kicker">Prefer email?</span><a class="mail mail-link" href="mailto:aurelithcreativel@gmail.com">aurelithcreativel@gmail.com</a></span>
-      <span class="muted">We reply within two working days.<!-- GUESS: response time --></span>
+      <span class="muted">We reply within two working days.</span>
       <a class="btn" href="#contact">Start a project <i><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
     </div>
   </section>
@@ -819,6 +820,6 @@ form.addEventListener('submit', async e => {
   });
 })();
 </script>
-<script src="assets/site.js" defer></script>
+<script src="assets/site.js?v=20261223" defer></script>
 </body>
 </html>
