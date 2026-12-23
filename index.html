@@ -253,7 +253,7 @@ section{margin-top:var(--gap)}
 .about h2{font-size:clamp(1.5rem,2.6vw,2.2rem);margin:1rem 0}
 .about p{max-width:34rem}
 .principle{display:flex;flex-direction:column;justify-content:space-between;gap:2.4rem;min-height:220px;padding:24px}
-.principle .n{font:300 2.6rem/1 var(--head);color:rgba(20,20,22,.18)}
+.principle .n{font:300 2.6rem/1 var(--head);color:rgba(20,20,22,.6)}
 .principle h3{font:400 .95rem var(--head);letter-spacing:.05em;margin-bottom:.4rem}
 .principle p{font-size:.92rem}
 .c-gold{background:var(--glass-gold);border-color:rgba(255,240,210,.85)}
@@ -266,10 +266,11 @@ section{margin-top:var(--gap)}
 .svc.dark{color:var(--on-dark)}
 .svc .kicker{color:var(--ink-c);padding-right:60px}
 .svc .line{font:300 clamp(1.25rem,2vw,1.7rem)/1.12 var(--head);letter-spacing:.1em;text-transform:uppercase;margin:.9rem 0 .7rem}
-.svc .line b{font-weight:300;color:var(--c)}
+.svc .line b{font-weight:300;color:var(--ink-c)}
 .svc p{max-width:27rem;font-size:clamp(1rem,1.3vw,1.22rem);line-height:1.5}
 .svc .p-narrow{max-width:min(27rem,62%)}
 .svc .p-right{text-align:right;margin-left:auto}
+.svc .kicker.p-right{align-self:flex-end}
 @media (max-width:640px){.svc .p-narrow{max-width:none}.svc .p-right{text-align:left;margin-left:0}}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:1.4rem;max-width:24rem}
 .chips.right{align-self:flex-end;justify-content:flex-end}
@@ -286,7 +287,7 @@ section{margin-top:var(--gap)}
 .big{min-height:470px}
 
 /* banner on the celestial scene, gems keep floating */
-.banner{display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:380px;background-image:linear-gradient(90deg,rgba(8,8,10,.85),rgba(8,8,10,.35) 55%,rgba(8,8,10,.1)),url(img/bg-celestial.webp)}
+.banner{display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:380px;background-image:linear-gradient(90deg,rgba(8,8,10,.85),rgba(8,8,10,.35) 55%,rgba(8,8,10,.1)),url(img/bg-celestial-clear.webp)}
 .banner h2{font-size:clamp(3rem,5.6vw,5.2rem)}
 .cluster{position:relative;height:100%;min-height:280px}
 .cluster img{position:absolute;filter:drop-shadow(0 20px 24px rgba(0,0,0,.6));animation:bob 8s ease-in-out infinite}
@@ -312,7 +313,7 @@ fieldset{border:0;margin-bottom:1.1rem}legend{margin-bottom:.7rem}
 .chip span::before{content:"";width:8px;height:8px;transform:rotate(45deg);background:var(--c);opacity:.5}
 .chip input:checked+span{border-color:var(--c);background:color-mix(in srgb,var(--c) 18%,transparent)}
 .chip input:checked+span::before{opacity:1}
-.hint{font-size:.86rem;color:#8F8A84}
+.hint{font-size:.86rem;color:#A8A29B}
 .skip{position:fixed;left:16px;top:-60px;z-index:40;padding:.7rem 1rem;border-radius:999px;background:var(--obsidian);color:var(--quartz);font-size:.9rem}
 .skip:focus{top:16px}
 .err{display:none;font-size:.84rem;color:#F0A58E}
@@ -429,9 +430,9 @@ footer img{height:30px;width:auto}
 .stage .kicker{display:flex;align-items:center;gap:.6rem;color:var(--ink-c,var(--ink-2))}
 .stage.dark .kicker{color:var(--c)}
 .stage .kicker::before{content:"";width:9px;height:9px;transform:rotate(45deg);background:var(--c);box-shadow:0 0 12px var(--c);flex:none}
-.stage .n{font:200 2.4rem/1 var(--head);letter-spacing:.04em;color:color-mix(in srgb,var(--c) 70%,transparent)}
+.stage .n{font:200 2.4rem/1 var(--head);letter-spacing:.04em;color:var(--ink-c,var(--c))}
 .stage h3{font:300 clamp(1.3rem,2vw,1.75rem)/1.1 var(--head);letter-spacing:.12em;text-transform:uppercase}
-.stage h3 b{font-weight:300;color:var(--c)}
+.stage h3 b{font-weight:300;color:var(--ink-c,var(--c))}
 .stage p{max-width:34rem}
 .stage .chips{margin-top:auto;padding-top:.4rem}
 .stage .glow{position:absolute;z-index:-1}
@@ -444,17 +445,12 @@ footer img{height:30px;width:auto}
 .s-cut{--c:var(--amethyst);--ink-c:var(--amethyst-ink);background:linear-gradient(150deg,rgba(255,252,247,.7),color-mix(in srgb,var(--amethyst) 20%,rgba(244,238,230,.45)))}
 .s-shape{--c:var(--emerald);--ink-c:var(--emerald-ink);background:linear-gradient(150deg,rgba(255,252,247,.7),color-mix(in srgb,var(--emerald) 20%,rgba(244,238,230,.45)))}
 .s-polish{--c:#A97A36;--ink-c:#6B4A14}
-.s-polish .n{color:rgba(94,66,20,.45)}
 .s-reveal{--c:var(--quartz)}
 .loop{display:inline-flex;align-items:center;gap:.55rem;align-self:flex-start;margin-top:auto;padding:.5rem .9rem .5rem .6rem;border-radius:999px;border:1px solid var(--edge-dark);background:rgba(255,255,255,.06);font:500 .64rem/1 var(--head);letter-spacing:.2em;text-transform:uppercase;color:var(--on-dark);transition:background .25s var(--ease),border-color .25s}
 .loop:hover{background:rgba(217,174,107,.16);border-color:rgba(217,174,107,.5)}
 .loop svg{width:18px;height:18px;color:var(--citrine);transition:transform .5s var(--ease)}
 .loop:hover svg{transform:rotate(-180deg)}
 #cut:target{outline:2px solid var(--amethyst);outline-offset:3px}
-@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
-  .proc .stage{animation:stage-in linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
-}}
-@keyframes stage-in{from{opacity:0;transform:translateY(28px) scale(.98)}to{opacity:1;transform:none}}
 .nav ul a{white-space:nowrap}
 @media (max-width:1180px){.nav ul{gap:2px}.nav ul a{padding:.6rem .8rem;letter-spacing:.16em}}
 @media (max-width:980px){.proc .span-3,.proc .span-4,.proc .span-5{grid-column:span 6}}
@@ -463,7 +459,8 @@ footer img{height:30px;width:auto}
 /* selected work strip */
 .sel{display:flex;flex-direction:column;color:var(--ink);isolation:isolate}
 .sel.dark{color:var(--on-dark)}
-.sel .shot{position:relative;flex:1;min-height:250px;margin:10px 10px 0;border-radius:calc(var(--r) - 8px);overflow:hidden;background:var(--tone,#222)}
+@media (min-width:981px){.sel.span-8 .shot{min-height:400px}.sel.span-8 .shot img{object-position:50% 40%}}
+.sel .shot{position:relative;flex:1;min-height:320px;margin:10px 10px 0;border-radius:calc(var(--r) - 8px);overflow:hidden;background:var(--tone,#222)}
 .sel .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .8s var(--ease)}
 .sel:hover .shot img{transform:scale(1.04)}
 .sel .info{display:grid;grid-template-columns:1fr auto;gap:.35rem 1rem;align-items:start;padding:18px 24px 22px}
@@ -475,14 +472,14 @@ footer img{height:30px;width:auto}
 .sel-all{display:flex;flex-direction:column;gap:.8rem;color:var(--ink)}
 .sel-all .kicker{color:#6B4A14}
 .sel-all h3{font:300 clamp(1.4rem,2.2vw,1.9rem)/1.12 var(--head);letter-spacing:.1em;text-transform:uppercase}
-.sel-all h3 b{font-weight:300;color:#A97A36}
+.sel-all h3 b{font-weight:300;color:#6B4A14}
 .sel-all{min-height:360px}
 .sel-all .gem{position:absolute;z-index:-1;right:-40px;bottom:-90px;width:200px;rotate:24deg;filter:drop-shadow(0 20px 24px rgba(80,50,10,.35));pointer-events:none}
 .sel-all{isolation:isolate}
 .sel-all .btn{margin-top:auto;align-self:flex-start;background:rgba(13,13,15,.88);color:var(--quartz);border-color:rgba(255,255,255,.15)}
 .sel-all .btn i{background:var(--citrine);color:var(--obsidian)}
 @media (prefers-reduced-motion:reduce){.sel .shot img{transition:none}}
-@media (max-width:640px){.sel .info,.sel-all{text-align:left}.sel-all{min-height:0}.sel-all .btn{margin-top:.6rem}.sel .shot{min-height:0;flex:none;aspect-ratio:16/10}.sel-all .gem{width:130px;bottom:-60px}}
+@media (max-width:640px){.sel .info,.sel-all{text-align:left}.sel-all{min-height:0}.sel-all .btn{margin-top:.6rem}.sel .shot{min-height:0;flex:none;aspect-ratio:16/10}.sel-all .gem{width:130px;bottom:-60px}.sel-all .muted{max-width:84%}}
 
 .from-note{display:flex;align-items:center;gap:.7rem;margin-bottom:1rem;padding:.65rem .6rem .65rem 1rem;border-radius:16px;background:rgba(217,174,107,.14);border:1px solid rgba(217,174,107,.4);color:var(--on-dark);font-size:.9rem}
 .from-note[hidden]{display:none}
@@ -491,7 +488,7 @@ footer img{height:30px;width:auto}
 .from-note button{margin-left:auto;flex:none;width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:var(--on-dark);font-size:1.1rem;line-height:1;cursor:pointer}
 .from-note button:hover{background:rgba(255,255,255,.14)}
 </style>
-<link rel="stylesheet" href="assets/site.css?v=20261223">
+<link rel="stylesheet" href="assets/site.css?v=20261223c">
 </head>
 <body>
 <div class="bg" aria-hidden="true"><svg viewBox="0 0 1400 900" fill="none" stroke="currentColor"><ellipse cx="700" cy="450" rx="680" ry="200" transform="rotate(-12 700 450)"/><ellipse cx="760" cy="420" rx="520" ry="140" transform="rotate(-12 760 420)" stroke-dasharray="3 8"/></svg></div>
@@ -570,8 +567,8 @@ footer img{height:30px;width:auto}
       <span class="round"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
       <span class="glow" style="width:420px;height:420px;left:-170px;bottom:-190px"></span>
       <img class="gem" src="img/gem-emerald.webp" alt="" width="426" height="600" style="left:-40px;bottom:-70px;width:250px;rotate:22deg" loading="lazy">
-      <h3 class="kicker">Emerald · Automation &amp; operations</h3>
-      <p class="line" style="text-align:right">Helps businesses<br>grow sustainably<b>.</b></p>
+      <h3 class="kicker p-right">Emerald · Automation &amp; operations</h3>
+      <p class="line p-right">Helps businesses<br>grow sustainably<b>.</b></p>
       <p class="muted p-right">We map how work moves through your business, automate the slow steps and connect the tools you already use.</p>
       <div class="chips right"><span>Process audits</span><span>Workflow automation</span><span>Systems integration</span></div>
     </a>
@@ -654,12 +651,12 @@ footer img{height:30px;width:auto}
   <section id="about" class="bento about" aria-labelledby="about-title">
     <div class="card pad span-6">
       <p class="kicker" style="color:var(--citrine-ink)">About us</p>
-      <h2 id="about-title" class="display">Value, refined<br>under pressure<span style="color:var(--citrine)">.</span></h2>
+      <h2 id="about-title" class="display">Value, refined<br>under pressure<span style="color:var(--citrine-ink)">.</span></h2>
       <p class="muted">Every business holds value it hasn't used yet. A gemstone takes its shape under time and pressure, and a brand can be refined the same way. We bring that value out through AI systems, product design for websites and apps, and brand identity, for businesses across the UAE.</p>
     </div>
     <div class="card span-2 principle"><span class="n">01</span><div><h3>Authenticity over trends</h3><p class="muted">We build on what is true about your business, not on this year's look.</p></div></div>
-    <div class="card span-2 principle dark"><span class="n" style="color:rgba(255,255,255,.2)">02</span><div><h3>Clarity over complexity</h3><p class="muted">Every screen, system and sentence gets easier to understand.</p></div></div>
-    <div class="card span-2 principle c-gold"><span class="n" style="color:rgba(94,66,20,.35)">03</span><div><h3>Partners for the long term</h3><p class="muted">We stay with clients after launch.</p></div></div>
+    <div class="card span-2 principle dark"><span class="n" style="color:rgba(255,255,255,.6)">02</span><div><h3>Clarity over complexity</h3><p class="muted">Every screen, system and sentence gets easier to understand.</p></div></div>
+    <div class="card span-2 principle c-gold"><span class="n" style="color:#6B4A14">03</span><div><h3>Partners for the long term</h3><p class="muted">We stay with clients after launch.</p></div></div>
   </section>
 
   <!-- BANNER -->
@@ -821,6 +818,6 @@ form.addEventListener('submit', async e => {
   });
 })();
 </script>
-<script src="assets/site.js?v=20261223" defer></script>
+<script src="assets/site.js?v=20261223c" defer></script>
 </body>
 </html>

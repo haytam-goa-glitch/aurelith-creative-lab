@@ -81,7 +81,7 @@ footer nav{display:flex;gap:1.2rem}
 footer nav a:hover{color:var(--citrine)}
 
 /* ---------- hub ---------- */
-.w-hero{min-height:0;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;background-image:linear-gradient(90deg,rgba(8,8,10,.94) 0%,rgba(8,8,10,.7) 45%,rgba(8,8,10,.15) 80%),url(../img/bg-celestial.webp);background-size:cover;background-position:center}
+.w-hero{min-height:0;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;background-image:linear-gradient(90deg,rgba(8,8,10,.94) 0%,rgba(8,8,10,.7) 45%,rgba(8,8,10,.15) 80%),url(../img/bg-celestial-clear.webp);background-size:cover;background-position:center}
 .w-hero h1{font-size:clamp(1.9rem,3.8vw,3.3rem)}
 .w-hero h1.headline{font-size:clamp(min(13vw,3.4rem),5vw,4.7rem);line-height:.96}
 .w-hero h1.headline b{display:block;margin-top:-.04em}
@@ -109,10 +109,9 @@ footer nav a:hover{color:var(--citrine)}
 .sec-title p{max-width:28rem}
 
 .proj{display:flex;flex-direction:column;min-height:500px;color:var(--ink);isolation:isolate}
-.proj .shot{position:relative;flex:1;min-height:260px;margin:10px 10px 0;border-radius:calc(var(--r) - 8px);overflow:hidden;background:var(--tone,#222)}
-.proj .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.proj .shot{position:relative;flex:1;min-height:330px;margin:10px 10px 0;border-radius:calc(var(--r) - 8px);overflow:hidden;background:var(--tone,#222)}
+.proj .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--at,50% 40%);transition:transform .8s var(--ease)}
 .proj:hover .shot img{transform:scale(1.04)}
-.proj .shot .tag{position:absolute;left:14px;top:14px;z-index:2;padding:.4rem .8rem;border-radius:999px;font:500 .6rem var(--head);letter-spacing:.24em;text-transform:uppercase;color:var(--on-dark);background:rgba(13,13,15,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18)}
 .proj .info{position:relative;z-index:2;display:grid;grid-template-columns:1fr auto;gap:.4rem 1rem;align-items:start;padding:20px 24px 22px}
 .proj .info .kicker{grid-column:1/-1;color:var(--ink-c,var(--citrine-ink))}
 .proj h3{font:300 clamp(1.25rem,2vw,1.65rem)/1.12 var(--head);letter-spacing:.1em;text-transform:uppercase}
@@ -124,10 +123,10 @@ footer nav a:hover{color:var(--citrine)}
 .proj.dark,.proj.dark .round{color:var(--on-dark)}
 .proj.dark .kicker{color:var(--citrine)}
 
-.banner{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:2rem;min-height:320px;background-image:linear-gradient(90deg,rgba(8,8,10,.9),rgba(8,8,10,.55) 60%,rgba(8,8,10,.2)),url(../img/bg-amber.webp);background-size:cover;background-position:center}
+.banner{display:grid;align-content:center;gap:1.6rem;min-height:320px;background-image:linear-gradient(90deg,rgba(8,8,10,.9),rgba(8,8,10,.55) 60%,rgba(8,8,10,.2)),url(../img/bg-amber.webp);background-size:cover;background-position:center}
 .banner h2{font-size:clamp(1.6rem,3.2vw,2.6rem)}
 .banner h2.headline{font-size:clamp(min(13.5vw,3.2rem),5vw,4.6rem)}
-.banner .cta{display:flex;flex-direction:column;align-items:flex-start;gap:1rem;justify-self:end;position:relative;z-index:1}
+.banner .cta{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.6rem;position:relative;z-index:1}
 
 /* ---------- case study frame ---------- */
 .crumb{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:var(--gap);padding:8px 8px 8px 22px;border-radius:999px}
@@ -221,9 +220,8 @@ dialog.lb button{position:fixed;top:18px;right:18px;width:44px;height:44px;borde
 @media (max-width:980px){
   .span-8,.span-7,.span-6,.span-5,.span-4{grid-column:span 12}
   .span-3{grid-column:span 6}
-  .w-hero,.banner,.p-hero{grid-template-columns:1fr}
-  .w-hero .stones{min-height:220px}
-  .banner .cta{justify-self:start}
+  .w-hero,.p-hero{grid-template-columns:1fr}
+  .w-hero .stones{height:auto;min-height:0;width:min(100%,430px);aspect-ratio:1.45;margin:0 auto}
   .meta{grid-template-columns:repeat(2,1fr)}
   .meta div{border-right:0;border-bottom:1px solid rgba(20,20,22,.1)}
   .meta div:last-child{grid-column:1/-1}
@@ -241,6 +239,7 @@ dialog.lb button{position:fixed;top:18px;right:18px;width:44px;height:44px;borde
   .nav .btn{font-size:0;gap:0;padding:.5rem}
   .span-3{grid-column:span 12}
   .proj{min-height:0}
+  .banner{background-image:linear-gradient(90deg,rgba(8,8,10,.92),rgba(8,8,10,.78)),url(../img/bg-amber.webp)}
   .proj .shot{min-height:220px}
   .w-hero{min-height:0}
   .stats b{font-size:1.5rem}
