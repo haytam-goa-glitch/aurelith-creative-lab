@@ -103,7 +103,7 @@ dialog.lb button:hover{background:rgba(217,174,107,.3)}
 /* Living gems: ray-traced turns of the 3D gems. site.js draws them on a canvas over the still picture,
    which stays in place without JS, with reduced motion or on a data-saving connection. */
 [data-gem]{--g:#FFB23E}
-[data-gem=amethyst]{--g:#A25BFF}[data-gem=sapphire]{--g:#3E86FF}[data-gem=emerald]{--g:#22CC6C}
+[data-gem=amethyst]{--g:#A25BFF}[data-gem=sapphire]{--g:#3E86FF}[data-gem=emerald]{--g:#22CC6C}[data-gem=obsidian]{--g:rgba(255,170,60,.6)}
 [data-gem] img{display:block;position:relative;width:100%;height:auto}
 [data-gem]::before{content:"";position:absolute;inset:-34% -52%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--g) 62%,transparent) 20%,color-mix(in srgb,var(--g) 30%,transparent) 48%,color-mix(in srgb,var(--g) 9%,transparent) 74%,transparent);opacity:.6;transition:opacity .6s}
 .live [data-gem]::before{opacity:1}
@@ -114,9 +114,17 @@ dialog.lb button:hover{background:rgba(217,174,107,.3)}
 @media (prefers-reduced-motion:no-preference){
   .svc .gem,.svc:hover .gem{transform:translate(calc(var(--mx,0)*10px),calc(var(--my,0)*8px + var(--lift,0px)));transition:transform .5s var(--out)}
   .svc:hover{--lift:-10px}
-  .cluster .stone{transform:translate(calc(var(--mx,0)*var(--dp,14)*1px),calc(var(--my,0)*var(--dp,14)*1px));transition:transform .6s var(--out)}
-  .cluster .stone:nth-child(2){--dp:26}.cluster .stone:nth-child(3){--dp:-14}.cluster .stone:nth-child(4){--dp:34}
+  .cluster .stone,.stones .stone{transform:translate(calc(var(--mx,0)*var(--dp,14)*1px),calc(var(--my,0)*var(--dp,14)*1px));transition:transform .6s var(--out)}
+  :is(.cluster,.stones) .stone:nth-child(2){--dp:26}:is(.cluster,.stones) .stone:nth-child(3){--dp:-14}:is(.cluster,.stones) .stone:nth-child(4){--dp:34}
 }
+
+/* Gems that turn on themselves, without reacting to the cursor: site.js plays a full turn over the still picture */
+[data-spin]{pointer-events:none}
+[data-spin]::before{content:"";position:absolute;inset:-22% -34%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,170,50,.5) 20%,rgba(255,170,50,.2) 52%,transparent)}
+[data-spin=obsidian]::before{opacity:.45}
+[data-spin] img{display:block;position:relative;width:100%;height:auto}
+[data-spin] canvas{position:absolute;left:-9%;top:-7.6%;width:118%;height:115.2%}
+[data-spin].turning img{visibility:hidden}
 
 /* Linked pages: pages.js gives the project picture and the case study top the same name */
 @media (prefers-reduced-motion:no-preference){

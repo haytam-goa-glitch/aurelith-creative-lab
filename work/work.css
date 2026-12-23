@@ -88,6 +88,8 @@ footer nav a:hover{color:var(--citrine)}
 .w-hero p.lead{max-width:30rem;margin-bottom:1.6rem}
 .w-hero .stones{position:relative;height:100%;min-height:300px}
 .w-hero .stones img{position:absolute;filter:drop-shadow(0 20px 24px rgba(0,0,0,.6));animation:bob 8s ease-in-out infinite}
+.w-hero .stones .stone{position:absolute;animation:bob 8s ease-in-out infinite}
+.w-hero .stones .stone img{position:relative;filter:none;animation:none}
 @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -12px}}
 .maker{display:flex;flex-direction:column;justify-content:space-between;gap:1.4rem}
 .maker h2{font:300 clamp(1.3rem,2.2vw,1.8rem)/1.15 var(--head);letter-spacing:.08em;text-transform:uppercase;margin:.6rem 0 .5rem}
@@ -216,7 +218,7 @@ dialog.lb img{max-width:100%;max-height:86vh;border-radius:14px;margin:auto}
 dialog.lb p{color:var(--on-dark);text-align:center;font-size:.9rem;margin-top:.6rem}
 dialog.lb button{position:fixed;top:18px;right:18px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(13,13,15,.7);color:#fff;font-size:1.3rem;cursor:pointer}
 
-@media (prefers-reduced-motion:reduce){.w-hero .stones img{animation:none}.proj .shot img,.gallery img{transition:none}}
+@media (prefers-reduced-motion:reduce){.w-hero .stones img,.w-hero .stones .stone{animation:none}.proj .shot img,.gallery img{transition:none}}
 @media (max-width:980px){
   .span-8,.span-7,.span-6,.span-5,.span-4{grid-column:span 12}
   .span-3{grid-column:span 6}

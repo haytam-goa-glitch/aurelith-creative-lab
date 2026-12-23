@@ -247,7 +247,7 @@ section{margin-top:var(--gap)}
 .cta-card{background:var(--glass-gold);display:flex;flex-direction:column;justify-content:space-between;min-height:200px;border-color:rgba(255,240,210,.85)}
 .cta-card h3{font:300 1.5rem/1.15 var(--head);letter-spacing:.06em;text-transform:uppercase;position:relative;z-index:1}
 .cta-card .round{position:relative;z-index:1;color:var(--obsidian)}
-.cta-card img{position:absolute;right:-6%;bottom:-24%;width:40%;transform:rotate(18deg);filter:drop-shadow(0 20px 20px rgba(80,50,10,.35))}
+.cta-card .spin{position:absolute;right:-3%;bottom:-20%;width:38%;rotate:10deg}
 
 /* about */
 .about h2{font-size:clamp(1.5rem,2.6vw,2.2rem);margin:1rem 0}
@@ -369,7 +369,7 @@ footer img{height:30px;width:auto}
 
   .cta-card{min-height:0;gap:1.1rem;padding:22px}
   .cta-card h3{font-size:1.2rem}
-  .cta-card img{width:30%;right:-4%;bottom:-26%}
+  .cta-card .spin{width:30%;right:-1%;bottom:-24%}
 
   .about .pad{padding:24px 22px}
   .about h2{font-size:1.35rem;margin:.8rem 0}
@@ -436,10 +436,10 @@ footer img{height:30px;width:auto}
 .stage p{max-width:34rem}
 .stage .chips{margin-top:auto;padding-top:.4rem}
 .stage .glow{position:absolute;z-index:-1}
-.stage .pgem{position:absolute;z-index:-1;pointer-events:none;filter:drop-shadow(0 24px 30px rgba(0,0,0,.35))}
+.stage .pgem{position:absolute;z-index:-1;pointer-events:none}
 .has-gem .top{max-width:62%}.has-gem h3,.has-gem p,.has-gem .chips{max-width:62%}
-.s-unearth .pgem{width:210px;right:-28px;bottom:-70px;rotate:-18deg}
-.s-polish .pgem{width:190px;right:-20px;bottom:-80px;rotate:22deg;filter:drop-shadow(0 20px 24px rgba(80,50,10,.35))}
+.s-unearth .pgem{width:195px;right:-14px;bottom:-40px;rotate:-8deg}
+.s-polish .pgem{width:185px;right:-4px;bottom:-56px;rotate:12deg}
 .s-unearth{--c:#D9AE6B}
 .s-assess{--c:var(--sapphire);--ink-c:var(--sapphire-ink);background:linear-gradient(150deg,rgba(255,252,247,.7),color-mix(in srgb,var(--sapphire) 18%,rgba(244,238,230,.45)))}
 .s-cut{--c:var(--amethyst);--ink-c:var(--amethyst-ink);background:linear-gradient(150deg,rgba(255,252,247,.7),color-mix(in srgb,var(--amethyst) 20%,rgba(244,238,230,.45)))}
@@ -488,8 +488,8 @@ footer img{height:30px;width:auto}
 .from-note button{margin-left:auto;flex:none;width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:var(--on-dark);font-size:1.1rem;line-height:1;cursor:pointer}
 .from-note button:hover{background:rgba(255,255,255,.14)}
 </style>
-<link rel="stylesheet" href="assets/site.css?v=20261223e">
-<script src="assets/pages.js?v=20261223e"></script>
+<link rel="stylesheet" href="assets/site.css?v=20261223f">
+<script src="assets/pages.js?v=20261223f"></script>
 </head>
 <body>
 <div class="bg" aria-hidden="true"><svg viewBox="0 0 1400 900" fill="none" stroke="currentColor"><ellipse cx="700" cy="450" rx="680" ry="200" transform="rotate(-12 700 450)"/><ellipse cx="760" cy="420" rx="520" ry="140" transform="rotate(-12 760 420)" stroke-dasharray="3 8"/></svg></div>
@@ -526,7 +526,7 @@ footer img{height:30px;width:auto}
         <p class="kicker" style="color:#5E4214;position:relative;z-index:1">Let's talk</p>
         <h3>Have a project<br>in mind?</h3>
         <span class="round"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
-        <img src="img/gems/citrine.webp" alt="" fetchpriority="low" width="600" height="829">
+        <span class="spin" data-spin="citrine" aria-hidden="true"><img src="img/gems/citrine.webp" alt="" fetchpriority="low" width="600" height="829"></span>
       </a>
     </div>
   </section>
@@ -609,7 +609,7 @@ footer img{height:30px;width:auto}
   </div>
   <section class="bento proc" aria-label="The refinement process">
     <article id="unearth" class="card pad stage dark s-unearth span-5 has-gem">
-      <span class="glow" style="width:380px;height:380px;right:-150px;bottom:-170px"></span><img class="pgem" src="img/gem-obsidian.webp" alt="" loading="lazy" width="538" height="655">
+      <span class="glow" style="width:380px;height:380px;right:-150px;bottom:-170px"></span><span class="pgem spin" data-spin="obsidian" aria-hidden="true"><img src="img/gems/obsidian.webp" alt="" loading="lazy" width="600" height="725"></span>
       <div class="top"><p class="kicker">Discovery</p><span class="n" aria-hidden="true">01</span></div>
       <h3>Unearth<b>.</b></h3>
       <p class="muted">We dig into your goal, your audience and the raw idea. Every option goes on the table before we judge any of them.</p>
@@ -634,7 +634,7 @@ footer img{height:30px;width:auto}
       <div class="chips"><span>User flows</span><span>Brand system</span><span>Architecture</span></div>
     </article>
     <article id="polish" class="card pad stage c-gold s-polish span-5 has-gem">
-      <img class="pgem" src="img/gems/citrine.webp" alt="" loading="lazy" width="600" height="829">
+      <span class="pgem spin" data-spin="citrine" aria-hidden="true"><img src="img/gems/citrine.webp" alt="" loading="lazy" width="600" height="829"></span>
       <div class="top"><p class="kicker">First version</p><span class="n" aria-hidden="true">05</span></div>
       <h3>Polish<b>.</b></h3>
       <p class="muted">An MVP you can click, hold or launch: a live site, a working app or a complete identity.</p>
@@ -819,6 +819,6 @@ form.addEventListener('submit', async e => {
   });
 })();
 </script>
-<script src="assets/site.js?v=20261223e" defer></script>
+<script src="assets/site.js?v=20261223f" defer></script>
 </body>
 </html>

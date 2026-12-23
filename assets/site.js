@@ -98,7 +98,7 @@
   const saving = navigator.connection && navigator.connection.saveData;
   if (!('IntersectionObserver' in window) || !window.createImageBitmap || saving || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const touch = !matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const GRID = 5, MID = 12, size = innerWidth <= 640 ? '-s' : '';
+  const GRID = 5, MID = 12;
   const sheets = {};
 
   /* Slow device: gems stop moving on their own and only answer the cursor or the scroll */
@@ -112,7 +112,7 @@
   };
 
   const sheet = (name, still) => sheets[name] || (sheets[name] = (async () => {
-    const im = new Image();
+    const im = new Image(), size = innerWidth <= 640 || still.offsetWidth * devicePixelRatio <= 300 ? '-s' : '';
     im.src = still.src.replace(/\.webp.*$/, `-turn${size}.avif`);
     await im.decode();
     const map = await createImageBitmap(im);
@@ -215,10 +215,10 @@
     };
   };
 
-  const begin = () => document.querySelectorAll('.svc,.banner').forEach((area, n) => {
+  const begin = () => document.querySelectorAll('.svc,.banner,.w-hero').forEach((area, n) => {
     const els = [...area.querySelectorAll('[data-gem]')];
     if (!els.length) return;
-    const stones = els.map((el, i) => stone(el, area, n + i)), box = area.querySelector('.cluster') || area;
+    const stones = els.map((el, i) => stone(el, area, n + i)), box = area.querySelector('.cluster,.stones') || area;
     const set = (x, y) => { box.style.setProperty('--mx', x); box.style.setProperty('--my', y); };
     area.addEventListener('pointermove', e => {
       if (e.pointerType === 'touch') return;
@@ -229,5 +229,87 @@
     });
     area.addEventListener('pointerleave', () => { area.classList.remove('live'); set(0, 0); stones.forEach(s => s.rest()); });
   });
+  document.readyState === 'complete' ? begin() : addEventListener('load', begin);
+})();
+
+/* Turning gems: a full, slow turn of the 3D model on a loop, with no reaction to the cursor.
+   The video holds colour in its top half and transparency in its bottom half, joined here with WebGL,
+   or on a plain canvas where WebGL is off. If the video can't play, the still picture stays. */
+(() => {
+  const saving = navigator.connection && navigator.connection.saveData;
+  if (!('IntersectionObserver' in window) || saving || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const withGL = (cv, gl) => {
+    const part = (type, code) => { const s = gl.createShader(type); gl.shaderSource(s, code); gl.compileShader(s); return s; };
+    const p = gl.createProgram();
+    gl.attachShader(p, part(gl.VERTEX_SHADER, 'attribute vec2 a;varying vec2 u;void main(){u=vec2(a.x+1.,1.-a.y)*.5;gl_Position=vec4(a,0.,1.);}'));
+    gl.attachShader(p, part(gl.FRAGMENT_SHADER, 'precision mediump float;varying vec2 u;uniform sampler2D t;void main(){vec2 c=vec2(u.x,u.y*.5);float a=texture2D(t,c+vec2(0.,.5)).g;gl_FragColor=vec4(min(texture2D(t,c).rgb,vec3(a)),a);}'));
+    gl.bindAttribLocation(p, 0, 'a');
+    gl.linkProgram(p); gl.useProgram(p);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(([k, x]) => gl.texParameteri(gl.TEXTURE_2D, k, x));
+    return v => {
+      gl.viewport(0, 0, cv.width, cv.height);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, v);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+  };
+  const plain = cv => {
+    const c = cv.getContext('2d'), both = document.createElement('canvas'), b = both.getContext('2d', { willReadFrequently: true });
+    return v => {
+      const w = cv.width, h = cv.height;
+      if (both.width !== w) { both.width = w; both.height = h * 2; }
+      b.drawImage(v, 0, 0, w, h * 2);
+      const px = b.getImageData(0, 0, w, h * 2), d = px.data, n = w * h * 4;
+      for (let i = 0; i < n; i += 4) {
+        const a = d[n + i + 1], k = a ? 255 / a : 0;
+        d[i] *= k; d[i + 1] *= k; d[i + 2] *= k; d[i + 3] = a;
+      }
+      c.putImageData(px, 0, 0, 0, 0, w, h);
+    };
+  };
+
+  const play = el => {
+    const still = el.querySelector('img'), cv = document.createElement('canvas'), v = document.createElement('video');
+    const gl = cv.getContext('webgl', { premultipliedAlpha: true, antialias: false }), paint = gl ? withGL(cv, gl) : plain(cv);
+    v.muted = v.loop = v.playsInline = true;
+    v.preload = 'auto';
+    v.src = still.src.replace(/\.webp.*$/, '-spin.mp4');
+
+    let on = false, waiting = false, seen = -1;
+    const next = () => {
+      if (!on || waiting) return;
+      waiting = true;
+      v.requestVideoFrameCallback ? v.requestVideoFrameCallback(draw) : requestAnimationFrame(draw);
+    };
+    const draw = () => {
+      waiting = false;
+      if (v.readyState > 1 && v.currentTime !== seen) {
+        seen = v.currentTime;
+        if (cv.width !== v.videoWidth) { cv.width = v.videoWidth; cv.height = v.videoHeight / 2; }
+        paint(v);
+        if (!cv.parentNode) { el.append(cv); el.classList.add('turning'); }
+      }
+      next();
+    };
+    cv.addEventListener('webglcontextlost', () => { on = false; v.pause(); cv.remove(); el.classList.remove('turning'); });
+    return visible => {
+      on = visible;
+      if (on) { v.play().then(next, () => {}); } else v.pause();
+    };
+  };
+
+  const begin = () => {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      const el = e.target;
+      if (el.spin === undefined) { if (!e.isIntersecting) return; el.spin = play(el); }
+      if (el.spin) el.spin(e.isIntersecting);
+    }), { rootMargin: '100px' });
+    document.querySelectorAll('[data-spin]').forEach(el => io.observe(el));
+  };
   document.readyState === 'complete' ? begin() : addEventListener('load', begin);
 })();
