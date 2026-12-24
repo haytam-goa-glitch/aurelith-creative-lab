@@ -79,33 +79,33 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..820&amp;family=Montserrat:wght@500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&amp;display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Caveat:wght@700&amp;family=Montserrat:wght@400;600;700;800&amp;display=swap">
-<link rel="stylesheet" href="../../assets/home.css?v=20261224a">
-<link rel="stylesheet" href="../../assets/site.css?v=20261224a">
-<link rel="stylesheet" href="../../work/work.css?v=20261224a">
-<script src="../../assets/pages.js?v=20261224a"></script>
+<link rel="stylesheet" href="../../assets/home.css?v=20261224b">
+<link rel="stylesheet" href="../../assets/site.css?v=20261224b">
+<link rel="stylesheet" href="../../work/work.css?v=20261224b">
+<script src="../../assets/pages.js?v=20261224b"></script>
 <style>
 body{--p-glow:#B48B49;--p-hero:radial-gradient(60% 70% at 80% 30%,rgba(180,139,73,.35),transparent 70%),linear-gradient(120deg,#3B2F48,#2E2438);--p-hero-ink:#F4F2EE;
 --p-head:"Bebas Neue",sans-serif;--p-head-w:400;--p-head-ls:.02em;--p-head-tt:uppercase;--p-body:"Montserrat",sans-serif;--p-accent:#B48B49;
 --p-surface:#F4F2EE;--p-text:#2B2B2B;--p-surface-2:#3B2F48;--p-text-2:#F4F2EE;--p-accent-bg:#B48B49;--p-on-accent:#1E1712;--p-r:10px;--p-line:rgba(0,0,0,.06);--p-tile:rgba(255,255,255,.06);
 --p-lbl:700 .75rem/1.5 "Montserrat",sans-serif;--p-quote:"Montserrat",sans-serif}
 .pc{font-size:.95rem}.pc .quote{font-weight:800;text-transform:uppercase;letter-spacing:-.01em}
-.pc.alt .lbl{color:#D3AE6E}
+.pc .lbl{color:#7A5A22}.pc.alt .lbl{color:#D3AE6E}
 .p-hero{background-image:var(--p-hero)}
-.p-hero .wm{width:min(320px,80%);margin-bottom:1.4rem}
+.p-hero .wm{width:min(250px,64%);margin-bottom:2.2rem}
 .p-hero h1{font-size:clamp(2.6rem,6vw,5rem)}
 .p-hero h1 em{font-family:"Caveat",cursive;font-weight:700;text-transform:none;color:#D3AE6E;font-size:1.1em}
 .p-hero .visual img{max-height:520px;border-radius:12px;transform:rotate(3deg);box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
 .pattern{background:#2B2B2B url(../img/heblat/book-27.webp) center/cover;min-height:280px}
 .chars{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
-.char{display:grid;grid-template-columns:1fr;gap:.6rem}
+.char{display:grid;align-content:start;grid-template-columns:1fr;gap:.6rem}
 .char img{border-radius:8px;background:#F4F2EE}
 .isnot{display:grid;gap:12px;margin-top:.6rem}
-.phases{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:1rem}
-.phases div{padding:12px;border-radius:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);font-size:.8rem}
+.phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:1rem}.phases div:last-child{grid-column:span 2}
+.phases div{padding:14px 16px;border-radius:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);font-size:.875rem;line-height:1.45}
 .phases b{display:block;font:400 1.3rem "Bebas Neue",sans-serif;color:#D3AE6E}
 .credit{display:inline-flex;gap:.6rem;align-items:center;margin-top:1.2rem;padding:.5rem 1rem;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font-size:.8rem}
-@media(max-width:980px){.phases{grid-template-columns:repeat(4,1fr)}.chars{grid-template-columns:1fr}}
-@media(max-width:640px){.phases{grid-template-columns:repeat(2,1fr)}.isnot{grid-template-columns:1fr}}
+@media(max-width:980px){.chars{grid-template-columns:1fr}}
+@media(max-width:640px){.phases{grid-template-columns:repeat(2,1fr)}.credit{display:inline-block;border-radius:18px}.isnot{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -115,7 +115,7 @@ body{--p-glow:#B48B49;--p-hero:radial-gradient(60% 70% at 80% 30%,rgba(180,139,7
 <header class="nav" id="nav">
   <a class="logo" href="../../"><img src="../../img/aurelith-logo-horizontal-light.svg" alt="Aurelith Creative Lab, home" width="155" height="34"></a>
   <nav aria-label="Main">
-    <div class="it"><a class="on" href="../../work/" aria-current="page">Work</a><div class="drop w6"><a href="../../work/heblat-nom9/"><img src="../../work/img/heblat/shot-portal-chase.webp" alt="" width="1600" height="900" loading="lazy"><span>Heblat Studio &amp; NOM9</span></a><a href="../../work/crypto-scout/"><img src="../../img/home/crypto-deck.webp" alt="" width="1600" height="900" loading="lazy"><span>Crypto Scout</span></a><a href="../../work/couples-vault/"><img src="../../img/home/vault-deck.webp" alt="" width="1600" height="900" loading="lazy"><span>Couples Financial Vault</span></a><a href="../../work/gulai/"><img src="../../img/home/gulai-deck.webp" alt="" width="1600" height="900" loading="lazy"><span>GulAi</span></a><a href="../../work/chikaverse/"><img src="../../img/home/chika-deck.webp" alt="" width="1600" height="900" loading="lazy"><span>ChikaVerse</span></a><a href="../../work/aurelith/"><img src="../../img/home/bible.webp" alt="" width="1600" height="842" loading="lazy"><span>Aurelith</span></a><a class="all" href="../../work/">See all six case studies</a></div></div>
+    <div class="it"><a class="on" href="../../work/" aria-current="page">Work</a><div class="drop w6"><a href="../../work/heblat-nom9/"><img src="../../work/img/heblat/shot-portal-chase.webp" alt="" width="1600" height="900" loading="lazy"><span>Heblat Studio &amp; NOM9</span></a><a href="../../work/crypto-scout/"><img src="../../work/img/covers/crypto-scout.webp" alt="" width="1600" height="900" loading="lazy"><span>Crypto Scout</span></a><a href="../../work/couples-vault/"><img src="../../work/img/covers/couples-vault.webp" alt="" width="1600" height="900" loading="lazy"><span>Couples Financial Vault</span></a><a href="../../work/gulai/"><img src="../../work/img/covers/gulai.webp" alt="" width="1600" height="900" loading="lazy"><span>GulAi</span></a><a href="../../work/chikaverse/"><img src="../../work/img/covers/chikaverse.webp" alt="" width="1600" height="900" loading="lazy"><span>ChikaVerse</span></a><a href="../../work/aurelith/"><img src="../../work/img/covers/aurelith.webp" alt="" width="1600" height="900" loading="lazy"><span>Aurelith</span></a><a class="all" href="../../work/">See all six case studies</a></div></div>
     <div class="it"><a href="../../#services">Services</a><div class="drop s4"><a href="../../#citrine"><img src="../../img/home/citrine.webp" alt="" width="384" height="516" loading="lazy"><span>Branding &amp; rebranding</span></a><a href="../../#amethyst"><img src="../../img/home/amethyst.webp" alt="" width="448" height="608" loading="lazy"><span>UX/UI &amp; product design</span></a><a href="../../#sapphire"><img src="../../img/home/sapphire.webp" alt="" width="448" height="608" loading="lazy"><span>AI, CRMs &amp; SaaS</span></a><a href="../../#emerald"><img src="../../img/home/emerald.webp" alt="" width="448" height="608" loading="lazy"><span>Automation &amp; operations</span></a></div></div>
     <div class="it"><a href="../../#process">Process</a></div>
     <div class="it"><a href="../../#studio">Studio</a></div>
@@ -129,7 +129,7 @@ body{--p-glow:#B48B49;--p-hero:radial-gradient(60% 70% at 80% 30%,rgba(180,139,7
 <section class="p-hero box" aria-labelledby="h1">
       <div class="crumb"><nav aria-label="Breadcrumb"><a href="../">All work</a><span aria-current="page">Heblat Studio &amp; NOM9</span></nav><div><a href="../aurelith/">Previous</a><a href="../gulai/">Next</a></div></div>
       <div>
-        <img class="wm" src="../img/heblat/heblat-title.webp" alt="Heblat Studio, Brand book and universe bible V1" width="900" height="634">
+        <img class="wm" src="../img/heblat/heblat-wordmark.webp" alt="Heblat Studio" width="900" height="440">
         <h1 id="h1">Where you feel the <em>Chaos</em></h1>
         <p>A creative studio born from chaos, curiosity and emotion. Rooted in Moroccan culture, built to speak to everyone, and launched with its biggest project: NOM9, a 2D animation concept.</p>
         <span class="credit">NOM9 created by <b>Haytam Goayech</b> · produced by Heblat Studio</span>
@@ -190,7 +190,7 @@ body{--p-glow:#B48B49;--p-hero:radial-gradient(60% 70% at 80% 30%,rgba(180,139,7
       <div class="pc alt span-5"><img src="../img/heblat/nom9-logo.webp" alt="NOM9 logo, Nze9 O Mserfe9" style="width:80%;margin:0 auto 1.4rem" width="800" height="355"><span class="lbl">The concept</span><p>A comic-driven 2D animation about two non-human characters whose intelligence and stupidity constantly collide, not as opposites but as forces that live in every person. Humour-driven but not childish, simple in form but layered in meaning, rooted in Moroccan Darija yet readable anywhere.</p><p>The logo swaps the Arabic letter ق for a 9 with two dots, so the mark reads in Arabic and Latin at once.</p><span class="credit">Created by Haytam Goayech · Produced by Heblat Studio</span></div>
       <div class="pc span-7"><span class="lbl">The characters</span><div class="chars">
         <div class="char"><img src="../img/heblat/book-31.webp" alt="Nze9 character sheet" loading="lazy" width="1600" height="899"><h4 style="color:#C2346E">Nze9</h4><p>Sharp intelligence, manipulation and overconfidence. Believes intelligence is power, and the world keeps proving him wrong.</p></div>
-        <div class="char"><img src="../img/heblat/book-33.webp" alt="Mserfe9 character sheet" loading="lazy" width="1600" height="899"><h4 style="color:#3F7FD0">Mserfe9</h4><p>Emotional chaos, innocence and loyalty. Rounded, soft and explosive. He doesn't understand the world, he feels it.</p></div>
+        <div class="char"><img src="../img/heblat/book-33.webp" alt="Mserfe9 character sheet" loading="lazy" width="1600" height="899"><h4 style="color:#2B66B3">Mserfe9</h4><p>Emotional chaos, innocence and loyalty. Rounded, soft and explosive. He doesn't understand the world, he feels it.</p></div>
       </div>
       <p style="margin-top:1rem"><b>Episode 1:</b> Nze9 unveils a "genius invention" to prove his superiority. It starts mirroring them both, and pride turns into an identity crisis: "Me?! Then who am I?!"</p></div>
     </div>
@@ -200,7 +200,7 @@ body{--p-glow:#B48B49;--p-hero:radial-gradient(60% 70% at 80% 30%,rgba(180,139,7
 <section class="chap box">
   <div class="top"><p class="hl"><i>Visuals</i></p><h2>Characters first, worlds second</h2></div>
   <div class="in">
-    <div class="gallery"><figure class="g-12"><a href="../img/heblat/shot-workshop.webp"><img src="../img/heblat/shot-workshop.webp" alt="NOM9: the invention in Nze9's workshop" loading="lazy" width="1600" height="900"></a><figcaption>NOM9: the invention in Nze9's workshop</figcaption></figure><figure class="g-4 contain" style="background-image:url(../img/heblat/nom9-cover.webp)"><a href="../img/heblat/nom9-cover.webp"><img src="../img/heblat/nom9-cover.webp" alt="NOM9 poster" loading="lazy" width="1000" height="1778"></a><figcaption>NOM9 poster</figcaption></figure><figure class="g-4"><a href="../img/heblat/shot-hands-portal.webp"><img src="../img/heblat/shot-hands-portal.webp" alt="NOM9: the portal" loading="lazy" width="1600" height="900"></a><figcaption>NOM9: the portal</figcaption></figure><figure class="g-4"><a href="../img/heblat/shot-portal-chase.webp"><img src="../img/heblat/shot-portal-chase.webp" alt="NOM9: running from the portal" loading="lazy" width="1600" height="900"></a><figcaption>NOM9: running from the portal</figcaption></figure><figure class="g-6"><a href="../img/heblat/shot-xray-heart.webp"><img src="../img/heblat/shot-xray-heart.webp" alt="NOM9: the x-ray heart" loading="lazy" width="1600" height="900"></a><figcaption>NOM9: the x-ray heart</figcaption></figure><figure class="g-6"><a href="../img/heblat/book-35.webp"><img src="../img/heblat/book-35.webp" alt="NOM9 logo system" loading="lazy" width="1600" height="899"></a><figcaption>NOM9 logo system</figcaption></figure><figure class="g-4"><a href="../img/heblat/book-01.webp"><img src="../img/heblat/book-01.webp" alt="Heblat Studio brand book cover" loading="lazy" width="1600" height="899"></a><figcaption>Heblat Studio brand book cover</figcaption></figure><figure class="g-4"><a href="../img/heblat/book-12.webp"><img src="../img/heblat/book-12.webp" alt="Heblat logo versions" loading="lazy" width="1600" height="899"></a><figcaption>Heblat logo versions</figcaption></figure><figure class="g-4"><a href="../img/heblat/book-20.webp"><img src="../img/heblat/book-20.webp" alt="Symbols and patterns" loading="lazy" width="1600" height="899"></a><figcaption>Symbols and patterns</figcaption></figure></div>
+    <div class="gallery"><figure class="g-12"><a href="../img/heblat/shot-workshop.webp"><img src="../img/heblat/shot-workshop.webp" alt="NOM9: the invention in Nze9's workshop" loading="lazy" width="1600" height="900"></a><figcaption>NOM9: the invention in Nze9's workshop</figcaption></figure><figure class="g-4"><a class="contain" style="background-image:url(../img/heblat/nom9-cover.webp)" href="../img/heblat/nom9-cover.webp"><img src="../img/heblat/nom9-cover.webp" alt="NOM9 poster" loading="lazy" width="1000" height="1778"></a><figcaption>NOM9 poster</figcaption></figure><figure class="g-4"><a href="../img/heblat/shot-hands-portal.webp"><img src="../img/heblat/shot-hands-portal.webp" alt="NOM9: the portal" loading="lazy" width="1600" height="900"></a><figcaption>NOM9: the portal</figcaption></figure><figure class="g-4"><a href="../img/heblat/shot-portal-chase.webp"><img src="../img/heblat/shot-portal-chase.webp" alt="NOM9: running from the portal" loading="lazy" width="1600" height="900"></a><figcaption>NOM9: running from the portal</figcaption></figure><figure class="g-6"><a href="../img/heblat/shot-xray-heart.webp"><img src="../img/heblat/shot-xray-heart.webp" alt="NOM9: the x-ray heart" loading="lazy" width="1600" height="900"></a><figcaption>NOM9: the x-ray heart</figcaption></figure><figure class="g-6"><a href="../img/heblat/book-35.webp"><img src="../img/heblat/book-35.webp" alt="NOM9 logo system" loading="lazy" width="1600" height="899"></a><figcaption>NOM9 logo system</figcaption></figure><figure class="g-4"><a href="../img/heblat/book-01.webp"><img src="../img/heblat/book-01.webp" alt="Heblat Studio brand book cover" loading="lazy" width="1600" height="899"></a><figcaption>Heblat Studio brand book cover</figcaption></figure><figure class="g-4"><a href="../img/heblat/book-12.webp"><img src="../img/heblat/book-12.webp" alt="Heblat logo versions" loading="lazy" width="1600" height="899"></a><figcaption>Heblat logo versions</figcaption></figure><figure class="g-4"><a href="../img/heblat/book-20.webp"><img src="../img/heblat/book-20.webp" alt="Symbols and patterns" loading="lazy" width="1600" height="899"></a><figcaption>Symbols and patterns</figcaption></figure></div>
   </div>
 </section>
 
@@ -223,7 +223,7 @@ body{--p-glow:#B48B49;--p-hero:radial-gradient(60% 70% at 80% 30%,rgba(180,139,7
 
 <section class="ch duo nxt box">
   <div class="txt"><p class="hl"><i>Next project</i></p><h2>GulAi</h2><a class="btn glass" href="../gulai/" aria-label="Read the GulAi case study">Case study <i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a></div>
-  <div class="pic"><img data-case="gulai" src="../img/gulai/deck-01.webp" alt="GulAi medicine tracker app case study" width="1600" height="900" loading="lazy"></div>
+  <div class="pic"><img data-case="gulai" src="../../work/img/covers/gulai.webp" alt="GulAi medicine tracker app case study" width="1600" height="900" loading="lazy"></div>
 </section>
 
 <section class="con end box" aria-labelledby="b-title">
@@ -241,7 +241,7 @@ body{--p-glow:#B48B49;--p-hero:radial-gradient(60% 70% at 80% 30%,rgba(180,139,7
 </main>
 </div>
 <dialog class="lb" id="lb" aria-label="Image viewer"><button type="button" aria-label="Close">×</button><img alt=""><p></p></dialog>
-<script src="../../assets/nav.js?v=20261224a" defer></script>
-<script src="../../assets/site.js?v=20261224a" defer></script>
+<script src="../../assets/nav.js?v=20261224b" defer></script>
+<script src="../../assets/site.js?v=20261224b" defer></script>
 </body>
 </html>
