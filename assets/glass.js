@@ -1,7 +1,7 @@
 /* Aurelith glass: panes that lie on a picture bend it near their edges, with a slight colour fringe.
    Each pane is drawn once, and again when its size changes, so scrolling costs nothing. */
 (() => {
-  const SETTINGS = { edge: 30, bend: 62, fringe: .1, blur: 15, text: { form: .29, other: .5 } };
+  const SETTINGS = { edge: 30, bend: 62, fringe: 0, blur: 15, text: { form: .29, other: .5 } };
   /* edge: width of the bent band in px, bend: how far it pulls, fringe: colour split,
      blur: softness of the middle,
      text: how bright the picture stays under words (the rim keeps its full light) */
