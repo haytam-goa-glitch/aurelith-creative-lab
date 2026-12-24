@@ -1,139 +1,68 @@
-/* Aurelith: shared polish layer for every page (home and /work).
-   Browser surfaces, phone menu, feedback states and the one authored
-   entrance: things come into focus the way a stone is refined. */
+/* Aurelith: Our work, case study and FAQ pages. Loads after home.css, which holds the
+   frame (galaxy, boxes, menu, buttons, headlines, size scale) shared with the home page. */
+:root{--gap:16px;--citrine:#D9AE6B;--amethyst:#A08FCB;--sapphire:#809EBA;--emerald:#7CA693;--citrine-ink:#85601F;--head:"Montserrat",sans-serif;--body:"Inter",system-ui,sans-serif}
+::selection{background:rgba(217,174,107,.38);color:inherit}
+.pg h4,.pg figure,.pg blockquote,.pg dt{margin:0}
+.night{background:rgba(20,19,25,.78)}
+.ivory{background:radial-gradient(60% 50% at 90% 10%,#FBF8F4,transparent),var(--ivory);color:var(--ink)}
+.pg main>.box{scroll-margin-top:12px}
 
-:root{--out:cubic-bezier(.16,1,.3,1);--sel:rgba(217,174,107,.38)}
-::selection{background:var(--sel);color:inherit}
-html{scrollbar-color:rgba(133,96,31,.55) transparent;caret-color:#A97A36}
-[id]{scroll-margin-top:96px}
-a{text-underline-offset:.2em}
-.stats b,.nums b,.tl b,.score,.meta dd,.pc .big,.week b,.steps b,.phases b{font-variant-numeric:tabular-nums}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* First box: headline, floating gems, a glass strip at the foot */
+.w-hero{display:flex;flex-direction:column;min-height:min(880px,max(700px,calc(100vh - 28px)));padding:112px var(--pad) 24px;background:radial-gradient(46% 62% at 76% 44%,rgba(217,174,107,.2),transparent),linear-gradient(90deg,rgba(9,9,12,.6),transparent 70%),url(../img/home/sky.webp) 50% 40%/cover,#0B0B0E}
+.w-hero .wrap{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.w-hero .hl{font-size:var(--t1);line-height:.94}.w-hero .lead{margin-top:24px}
+.stones{position:relative;width:100%;max-width:620px;aspect-ratio:1.08;margin:0 auto}
+.stone{position:absolute;animation:bob 8s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -12px}}
+.strip{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:32px;padding:14px 24px;border-radius:26px;background:rgba(255,255,255,.07);border:1px solid rgba(255,236,204,.18);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.strip>b{margin-right:auto;font-weight:600}
+.strip>:is(a,span){display:flex;align-items:center;gap:12px;min-height:44px;padding:0 16px;border-radius:14px;color:#DCD6CE;transition:background .25s}.strip>a{flex:1;justify-content:center}.strip>a:hover{background:rgba(255,255,255,.1);color:#fff}
+.strip>:is(a,span)::before{content:"";flex:none;width:9px;height:9px;rotate:45deg;background:var(--c);box-shadow:0 0 12px var(--c)}
 
-/* Buttons stay still under the pointer. The arrow carries the motion. */
-.btn{transition:box-shadow .25s var(--out),background-color .25s,filter .25s}
-.btn:hover{transform:none}
-.btn i{transition:transform .3s var(--out)}
-.btn:hover i{transform:translateX(3px)}
-.btn:active{filter:brightness(.96)}
-.btn:active i{transform:translateX(1px) scale(.94)}
-.round{transition:transform .35s var(--out),background-color .25s}
-a.card:active .round{transform:rotate(-45deg) scale(.92)}
+/* Our work */
+.coll{padding:96px var(--pad);background:rgba(20,19,25,.78)}
+.projs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 32px;margin-top:56px}
+.proj{display:block;color:#C9C1B7}.proj .shot{display:block;overflow:hidden;border-radius:24px;aspect-ratio:16/9;margin-bottom:24px;outline:1px solid rgba(255,255,255,.16);outline-offset:-1px}
+.proj img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--out)}.proj:hover img{transform:scale(1.03)}
+.proj small{display:block;font-size:14px;color:#D9AE6B}.proj h3{margin-top:6px;font:400 var(--t4)/1.1 "Newsreader",Georgia,serif;letter-spacing:-.02em;color:#fff}
+.proj:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.proj p{margin-top:12px;max-width:36em;text-wrap:pretty}.proj .tags{display:block;margin-top:12px;font-size:14px;color:#A9A198}
+.hand{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;padding:96px var(--pad)}.hand .big{margin-top:0!important}
 
-/* Phone and tablet menu */
-.menu-btn{display:none;align-items:center;gap:.55rem;min-height:44px;padding:0 1rem;border-radius:999px;border:1px solid rgba(244,221,174,.35);background:rgba(255,255,255,.06);color:var(--on-dark,#F1ECE6);font:500 .64rem var(--head);letter-spacing:.22em;text-transform:uppercase;cursor:pointer;margin-left:auto}
-.menu-btn svg{width:14px;height:14px;transition:transform .3s var(--out)}
-.nav.open .menu-btn svg{transform:rotate(45deg)}
-@media (max-width:900px){
-  .nav{flex-wrap:wrap}
-  .menu-btn{display:inline-flex}
-  .nav>ul{display:flex!important;order:9;flex-basis:100%;flex-direction:column;gap:2px;margin:0;padding:0;border:0;border-radius:0;background:none;
-    max-height:0;overflow:hidden;opacity:0;visibility:hidden;transition:max-height .35s var(--out),opacity .2s,visibility 0s .35s,margin .35s var(--out)}
-  .nav.open>ul{max-height:320px;opacity:1;visibility:visible;margin:8px 0 4px;transition:max-height .45s var(--out),opacity .3s,visibility 0s,margin .45s var(--out)}
-  .nav>ul a{padding:.95rem 1rem;font-size:.7rem;border-radius:14px}
-  .nav.open{border-radius:26px}
-}
+/* Questions: heading on one side, answers on the other */
+.ask{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:64px;padding:96px var(--pad);overflow:clip}
+.ask .side{position:sticky;top:120px;align-self:start}.ask .side p{margin-top:20px;max-width:22em;color:#57514A}.night .side p{color:#C9C1B7}
+.qa>div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:32px;padding:26px 0;border-top:1px solid rgba(13,13,15,.16)}.qa>div:last-child{border-bottom:1px solid rgba(13,13,15,.16)}
+.night .qa>div{border-color:rgba(255,255,255,.16)}
+.qa h3{font:400 var(--t5)/1.2 "Newsreader",Georgia,serif;letter-spacing:-.015em;text-wrap:balance}.qa p{color:#3E3933;text-wrap:pretty}.night .qa p{color:#D8D0C6}.qa a{text-decoration:underline;text-underline-offset:4px}
 
-/* Entrance: one moment per page, content stays visible if animation never runs */
-@keyframes rise-clip{from{clip-path:inset(0 -10% 100% -10%);transform:translateY(.35em)}to{clip-path:inset(-20% -10% -20% -10%);transform:none}}
-@keyframes focus-in{from{filter:blur(16px) brightness(.55);opacity:.35;transform:scale(1.04)}to{filter:none;opacity:1;transform:none}}
-@keyframes fade-up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@keyframes sweep{from{background-position:100% 0}to{background-position:0 0}}
+/* Last box on every page: contact line and footer */
+.end .wrap{display:block;padding:120px var(--pad) 96px}.end .lead{margin:24px 0 0}.end .acts{margin-top:32px}.end .way{width:auto}
+
+/* Soft reveal: site.js adds it only to blocks below the fold */
 @keyframes reveal{from{opacity:0;translate:0 26px}to{opacity:1;translate:0 0}}
-@keyframes fade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:no-preference){
-  .hero h1,.w-hero h1,.p-hero h1{animation:rise-clip .9s var(--out) .1s both}
-  /* Gold shimmer: a highlight crosses the italic words once, then rests on the normal gradient */
-  h1.headline i,h2.headline.lit i{background-image:linear-gradient(95deg,#D29A5B 0%,#F3D7B0 40%,#FFFBF0 52%,#D29A5B 66%,#F3D7B0 100%);background-size:250% 100%;animation:sweep 1.9s cubic-bezier(.45,.05,.25,1) .45s both}
-  /* Scroll reveal: site.js adds these only to blocks below the fold, so nothing is hidden without it */
-  .rv{opacity:0}
-  .rv.rv-in{animation:reveal .85s var(--out) var(--rd,0ms) both}
-  .hero .rule,.w-hero .rule{animation:fade-up .7s var(--out) .45s both}
-  .hero p,.hero .btn,.w-hero p,.w-hero .btn,.p-hero p,.p-hero .logo,.p-hero .wm,.p-hero .brand,.p-hero .credit,.p-hero .tags,.p-hero .hash,.p-hero .eyebrow{animation:fade-up .7s var(--out) .5s both}
-  .p-hero .visual,.w-hero .stones,.cta-card img{animation:focus-in 1.2s var(--out) .2s both}
-  .side .bar{animation:fade-up .6s var(--out) both}
-  .side .bar:nth-child(2){animation-delay:.25s}.side .bar:nth-child(3){animation-delay:.3s}.side .bar:nth-child(4){animation-delay:.35s}.side .bar:nth-child(5){animation-delay:.4s}
-  .sticker{animation:fade-up .5s var(--out) 1s both}
+.rv{opacity:0}.rv.rv-in{animation:reveal .85s var(--out) var(--rd,0ms) both}
+.w-hero .hl,.p-hero h1{animation:up .9s var(--out)}
+.stones .stone{transform:translate(calc(var(--mx,0)*var(--dp,14)*1px),calc(var(--my,0)*var(--dp,14)*1px));transition:transform .6s var(--out)!important}
+.stones .stone:nth-child(2){--dp:26}.stones .stone:nth-child(3){--dp:-14}.stones .stone:nth-child(4){--dp:34}
 }
-@media (prefers-reduced-motion:reduce){
-  .hero h1,.w-hero h1,.p-hero h1,.p-hero .visual,.w-hero .stones{animation:fade .4s ease-out both}
-}
-
-/* Floating gems rest when they are off screen */
-.paused img,.paused .stone{animation-play-state:paused!important}
-
-/* Lightbox: opens from the image, closes faster than it opens */
-dialog.lb[open]{animation:lb-in .35s var(--out)}
-dialog.lb[open]::backdrop{animation:fade .3s ease-out}
-dialog.lb.closing{animation:lb-out .16s ease-in forwards}
-dialog.lb.closing::backdrop{animation:fade .16s ease-in reverse forwards}
-@keyframes lb-in{from{opacity:0;transform:scale(.96);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
-@keyframes lb-out{to{opacity:0;transform:scale(.98)}}
-dialog.lb button:hover{background:rgba(217,174,107,.3)}
-@media (prefers-reduced-motion:reduce){dialog.lb[open],dialog.lb.closing{animation-name:fade}}
-
-/* FAQ cards, home and /faq/ */
-.faq h3{font:600 .95rem/1.4 var(--head);letter-spacing:.05em;margin-bottom:.5rem}
-
-/* Gold buttons on dark surfaces: solid light gold, so the dark label stays readable */
-.dark .btn,.nav .btn{background:linear-gradient(140deg,#F8E8C6,#D9AE6B 62%,#C99A54)}
-
-/* Arrow circles on the home project cards (.info>span would make them flex rows) */
-.sel .round{display:grid;gap:0}
-
-/* Closed phone menu takes no space under the logo */
-@media (max-width:900px){.nav{row-gap:0}}
-
-/* Long font names wrap inside their card on phones */
-@media (max-width:640px){.type-spec small{white-space:normal;text-align:right}}
-
-/* Keyboard focus on the form's service options */
-.chip input:focus-visible+span{outline:2px solid var(--citrine);outline-offset:2px}
-
-.privacy{margin-bottom:1.1rem}
-.privacy a{text-decoration:underline}
-.privacy a:hover{color:var(--on-dark)}
-
-/* Menu text and bar: readable over light and dark sections */
-.nav{background:linear-gradient(120deg,rgba(22,22,26,.92),rgba(13,13,15,.88))}
-.nav ul a:not(.on):not(:hover){color:#DCD6CE}
-
 @media print{.rv{opacity:1!important;animation:none!important}}
+.paused .stone{animation-play-state:paused!important}
 
-/* Living gems: ray-traced turns of the 3D gems. site.js draws them on a canvas over the still picture,
-   which stays in place without JS, with reduced motion or on a data-saving connection. */
-[data-gem]{--g:#FFB23E}
-[data-gem=amethyst]{--g:#A25BFF}[data-gem=sapphire]{--g:#3E86FF}[data-gem=emerald]{--g:#22CC6C}[data-gem=obsidian]{--g:rgba(255,170,60,.6)}
-[data-gem] img{display:block;position:relative;width:100%;height:auto}
-[data-gem]::before{content:"";position:absolute;inset:-34% -52%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--g) 62%,transparent) 20%,color-mix(in srgb,var(--g) 30%,transparent) 48%,color-mix(in srgb,var(--g) 9%,transparent) 74%,transparent);opacity:.6;transition:opacity .6s}
-.live [data-gem]::before{opacity:1}
-[data-gem] canvas{position:absolute;left:-25%;top:-15%;width:150%;height:130%}
-[data-gem].turning img{visibility:hidden}
-/* Labels over a moving gem: solid glass instead of a live blur, which would be redrawn on every frame */
-.svc .chips span{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.66)}
-@media (prefers-reduced-motion:no-preference){
-  .svc .gem,.svc:hover .gem{transform:translate(calc(var(--mx,0)*10px),calc(var(--my,0)*8px + var(--lift,0px)));transition:transform .5s var(--out)}
-  .svc:hover{--lift:-10px}
-  .cluster .stone,.stones .stone{transform:translate(calc(var(--mx,0)*var(--dp,14)*1px),calc(var(--my,0)*var(--dp,14)*1px));transition:transform .6s var(--out)}
-  :is(.cluster,.stones) .stone:nth-child(2){--dp:26}:is(.cluster,.stones) .stone:nth-child(3){--dp:-14}:is(.cluster,.stones) .stone:nth-child(4){--dp:34}
+/* Floating gems: site.js draws ray-traced turns on a canvas over the still picture */
+[data-gem]{--g:#FFB23E}[data-gem=amethyst]{--g:#A25BFF}[data-gem=sapphire]{--g:#3E86FF}[data-gem=emerald]{--g:#22CC6C}[data-gem=obsidian]{--g:rgba(255,170,60,.6)}
+[data-gem] img{position:relative;width:100%;height:auto}
+[data-gem]::before{content:"";position:absolute;inset:-34% -52%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--g) 62%,transparent) 20%,color-mix(in srgb,var(--g) 30%,transparent) 48%,color-mix(in srgb,var(--g) 9%,transparent) 74%,transparent);opacity:.5;transition:opacity .6s}
+.live [data-gem]::before{opacity:.85}
+[data-gem] canvas{position:absolute;left:-25%;top:-15%;width:150%;height:130%}[data-gem].turning img{visibility:hidden}
+
+@media (max-width:900px){
+.w-hero{min-height:0;padding:104px var(--pad) 16px}.w-hero .wrap{grid-template-columns:minmax(0,1fr);gap:8px}.stones{max-width:340px}
+.strip{padding:12px 14px;gap:2px 8px;margin-top:16px}.strip>b{width:100%;padding:6px 8px}.strip>span{padding:0 8px}.strip>a{flex:1 1 100%;justify-content:flex-start}
+.coll,.hand,.ask{padding-block:60px}.projs{grid-template-columns:minmax(0,1fr);gap:44px;margin-top:36px}.proj .shot{border-radius:18px;margin-bottom:18px}
+.hand,.ask{grid-template-columns:minmax(0,1fr);gap:32px}.ask .side{position:static}
+.qa>div{grid-template-columns:minmax(0,1fr);gap:10px;padding:22px 0}
+.end .wrap{padding-block:72px 48px}
 }
-
-/* Gems that turn on themselves, without reacting to the cursor: site.js plays a full turn over the still picture */
-[data-spin]{pointer-events:none}
-[data-spin]::before{content:"";position:absolute;inset:-22% -34%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,170,50,.5) 20%,rgba(255,170,50,.2) 52%,transparent)}
-[data-spin=obsidian]::before{opacity:.45}
-[data-spin] img{display:block;position:relative;width:100%;height:auto}
-[data-spin] canvas{position:absolute;left:-9%;top:-7.6%;width:118%;height:115.2%}
-[data-spin].turning img{visibility:hidden}
-
-/* Linked pages: pages.js gives the project picture and the case study top the same name */
-@media (prefers-reduced-motion:no-preference){
-  @view-transition{navigation:auto}
-  .nav{view-transition-name:nav}
-  ::view-transition-group(nav){z-index:2}
-  ::view-transition-group(stone){animation-duration:.75s;animation-timing-function:cubic-bezier(.3,.05,.1,1)}
-  ::view-transition-image-pair(stone){overflow:clip;border-radius:26px}
-  ::view-transition-old(stone),::view-transition-new(stone){height:100%;width:100%;object-fit:cover;object-position:left center;animation-duration:.5s}
-  ::view-transition-old(root),::view-transition-new(root){animation-duration:.4s}
-  .linked .p-hero,.linked .p-hero *:not(i){animation:none!important}
-}
+@media (prefers-reduced-motion:reduce){.stone,.w-hero .hl{animation:none!important}}
