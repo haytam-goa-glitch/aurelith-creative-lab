@@ -6,10 +6,7 @@
   const slug = url => (new URL(url, location.href).pathname.match(/\/work\/([a-z0-9-]+)\/?$/) || [])[1];
   const seen = el => { if (!el) return null; const r = el.getBoundingClientRect(); return r.width && r.bottom > 0 && r.top < innerHeight ? el : null; };
   const picture = to => {
-    const shot = to && document.querySelector(`[data-case="${to}"]`);
-    if (shot) return shot;
-    const card = to && [...document.querySelectorAll('a.proj,a.sel,.next a.card')].find(a => slug(a.href) === to);
-    return card ? card.querySelector('.shot') || card.querySelector('img') : null;
+    return to ? document.querySelector(`[data-case="${to}"]`) : null;
   };
   const hero = () => document.querySelector('.p-hero');
   const name = (el, done) => { el.style.viewTransitionName = 'stone'; done.finally(() => { el.style.viewTransitionName = ''; }); };

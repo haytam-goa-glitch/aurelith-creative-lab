@@ -77,17 +77,19 @@
 <link rel="icon" href="../../img/favicon-white.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../work/work.css?v=20261223f">
-<link rel="stylesheet" href="../../assets/site.css?v=20261223f">
-<script src="../../assets/pages.js?v=20261223g"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..820&amp;family=Montserrat:wght@500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&amp;display=swap">
+<link rel="stylesheet" href="../../assets/home.css?v=20261224a">
+<link rel="stylesheet" href="../../assets/site.css?v=20261224a">
+<link rel="stylesheet" href="../../work/work.css?v=20261224a">
+<script src="../../assets/pages.js?v=20261224a"></script>
 <style>
 @font-face{font-family:Anton;src:url(../fonts/anton-latin-400-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Dela Gothic One";src:url(../fonts/dela-gothic-one-latin-400-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Fraunces;font-style:italic;font-weight:400;src:url(../fonts/fraunces-latin-400-italic.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Fraunces;font-weight:500;src:url(../fonts/fraunces-latin-500-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Bricolage;font-weight:800;src:url(../fonts/bricolage-grotesque-latin-800-normal.woff2) format("woff2");font-display:swap}
-body{--p-hero:radial-gradient(45% 60% at 100% 100%,rgba(255,120,30,.75),transparent 70%),radial-gradient(40% 50% at 0% 0%,rgba(240,40,100,.35),transparent 70%),linear-gradient(150deg,#260868,#0A0219 70%);--p-hero-ink:#FFF1E0;
+body{--p-glow:#F02864;--p-hero:radial-gradient(45% 60% at 100% 100%,rgba(255,120,30,.75),transparent 70%),radial-gradient(40% 50% at 0% 0%,rgba(240,40,100,.35),transparent 70%),linear-gradient(150deg,#260868,#0A0219 70%);--p-hero-ink:#FFF1E0;
 --p-head:"Anton",sans-serif;--p-head-w:400;--p-head-ls:.01em;--p-head-tt:uppercase;--p-body:"Outfit",sans-serif;--p-accent:#FF781E;
 --p-surface:radial-gradient(70% 80% at 100% 100%,rgba(255,120,30,.28),transparent 70%),linear-gradient(150deg,#2A0D6E,#12052E);--p-text:#EADCF5;--p-surface-2:#FFF1E0;--p-text-2:#2A0D3E;
 --p-accent-bg:linear-gradient(120deg,#FF781E,#F02864);--p-on-accent:#FFF1E0;--p-r:24px;--p-line:rgba(255,255,255,.08);--p-tile:rgba(255,255,255,.06);
@@ -98,6 +100,8 @@ body{--p-hero:radial-gradient(45% 60% at 100% 100%,rgba(255,120,30,.75),transpar
 .pc.accent h3{background:none;color:#FFF1E0}
 .pc .quote{font-style:italic}
 .p-hero{grid-template-columns:1.1fr .9fr}
+.p-hero h1{margin-top:14px}
+.p-hero .visual{align-self:center}
 .p-hero .eyebrow{font:italic 400 1.05rem Fraunces;opacity:.9}
 .p-hero h1{font-size:clamp(4rem,10vw,8rem);line-height:.9;background:linear-gradient(180deg,#FFE3BD,#FF8A2E);-webkit-background-clip:text;background-clip:text;color:transparent}
 .p-hero .visual .ring{position:relative;width:min(400px,90%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,#C04BFF,#7A1FD6 70%);box-shadow:0 0 0 10px rgba(255,241,224,.85),0 40px 80px -20px rgba(0,0,0,.6);display:grid;place-items:center;margin:auto}
@@ -125,18 +129,25 @@ body{--p-hero:radial-gradient(45% 60% at 100% 100%,rgba(255,120,30,.75),transpar
 </style>
 </head>
 <body>
+<div class="sky" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
-<div class="bg" aria-hidden="true"><svg viewBox="0 0 1400 900" fill="none" stroke="currentColor"><ellipse cx="700" cy="450" rx="680" ry="200" transform="rotate(-12 700 450)"/><ellipse cx="760" cy="420" rx="520" ry="140" transform="rotate(-12 760 420)" stroke-dasharray="3 8"/></svg></div>
-<div class="shell">
-  <nav class="nav" aria-label="Main">
-    <a href="../../"><img src="../../img/aurelith-logo-horizontal-light.svg" alt="Aurelith Creative Lab, home" width="155" height="34"></a>
-    <ul id="menu"><li><a href="../../">Home</a></li><li><a href="../../#services">Services</a></li><li><a class="on" href="../../work/" aria-current="page">Our work</a></li><li><a href="../../#process">Process</a></li><li><a href="../../#about">About us</a></li><li><a href="../../#contact">Contact</a></li></ul>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 1v12M1 7h12"/></svg></button>
-    <a class="btn" href="../../#contact">Start a project <i><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
+<div class="pg">
+<header class="nav" id="nav">
+  <a class="logo" href="../../"><img src="../../img/aurelith-logo-horizontal-light.svg" alt="Aurelith Creative Lab, home" width="155" height="34"></a>
+  <nav aria-label="Main">
+    <div class="it"><a class="on" href="../../work/" aria-current="page">Work</a><div class="drop w6"><a href="../../work/heblat-nom9/"><img src="../../work/img/heblat/shot-portal-chase.webp" alt="" width="1600" height="900" loading="lazy"><span>Heblat Studio &amp; NOM9</span></a><a href="../../work/crypto-scout/"><img src="../../img/home/crypto-deck.webp" alt="" width="1600" height="900" loading="lazy"><span>Crypto Scout</span></a><a href="../../work/couples-vault/"><img src="../../img/home/vault-deck.webp" alt="" width="1600" height="900" loading="lazy"><span>Couples Financial Vault</span></a><a href="../../work/gulai/"><img src="../../img/home/gulai-deck.webp" alt="" width="1600" height="900" loading="lazy"><span>GulAi</span></a><a href="../../work/chikaverse/"><img src="../../img/home/chika-deck.webp" alt="" width="1600" height="900" loading="lazy"><span>ChikaVerse</span></a><a href="../../work/aurelith/"><img src="../../img/home/bible.webp" alt="" width="1600" height="842" loading="lazy"><span>Aurelith</span></a><a class="all" href="../../work/">See all six case studies</a></div></div>
+    <div class="it"><a href="../../#services">Services</a><div class="drop s4"><a href="../../#citrine"><img src="../../img/home/citrine.webp" alt="" width="384" height="516" loading="lazy"><span>Branding &amp; rebranding</span></a><a href="../../#amethyst"><img src="../../img/home/amethyst.webp" alt="" width="448" height="608" loading="lazy"><span>UX/UI &amp; product design</span></a><a href="../../#sapphire"><img src="../../img/home/sapphire.webp" alt="" width="448" height="608" loading="lazy"><span>AI, CRMs &amp; SaaS</span></a><a href="../../#emerald"><img src="../../img/home/emerald.webp" alt="" width="448" height="608" loading="lazy"><span>Automation &amp; operations</span></a></div></div>
+    <div class="it"><a href="../../#process">Process</a></div>
+    <div class="it"><a href="../../#studio">Studio</a></div>
+    <div class="it"><a href="../../faq/">FAQ</a></div>
+    <span class="bar" aria-hidden="true"></span>
   </nav>
-  <main id="main">
-    <div class="card crumb"><ol><li><a href="../../">Home</a></li><li><a href="../">Our work</a></li><li aria-current="page">ChikaVerse</li></ol><div class="pn"><a href="../couples-vault/"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 8H3M7 4L3 8l4 4"/></svg> Previous</a><a href="../aurelith/">Next <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div></div>
-    <section class="p-hero" aria-labelledby="h1">
+  <a class="btn" href="../../#contact">Start a project <i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
+  <details class="menu"><summary>Menu</summary><div><a class="on" href="../../work/" aria-current="page">Work</a><a href="../../#services">Services</a><a href="../../#process">Process</a><a href="../../#studio">Studio</a><a href="../../faq/">FAQ</a><a class="btn" href="../../#contact">Start a project <i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a></div></details>
+</header>
+<main id="main">
+<section class="p-hero box" aria-labelledby="h1">
+      <div class="crumb"><nav aria-label="Breadcrumb"><a href="../">All work</a><span aria-current="page">ChikaVerse</span></nav><div><a href="../couples-vault/">Previous</a><a href="../aurelith/">Next</a></div></div>
       <div>
         <p class="eyebrow">a true story universe ✦ hosted by Bestie</p>
         <h1 id="h1">Chika<br>Verse</h1>
@@ -144,29 +155,48 @@ body{--p-hero:radial-gradient(45% 60% at 100% 100%,rgba(255,120,30,.75),transpar
         <div class="hash"><span>#chikaddicted</span><span>#chikaverse</span></div>
       </div>
       <div class="visual"><div class="ring"><img src="../img/chika/b_smirk.webp" alt="Bestie, the ChikaVerse host" width="330" height="330"></div><span class="sticker" aria-hidden="true">AY NAKO!</span></div>
-    </section>
-    <dl class="card meta" style="margin-top:var(--gap)"><div><dt>Client</dt><dd>ChikaVerse</dd></div><div><dt>Type</dt><dd>Story channel and character IP</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Led by</dt><dd>Haytam Goayech, art director, project manager and voice of Bestie</dd></div><div><dt>Disciplines</dt><dd>Strategy, vision, branding, visuals, marketing</dd></div></dl>
-    <div class="chapter" style="--c:#F02864"><span class="d"></span><div><p class="kicker">The brief</p><h2>The stories are the tea</h2></div><span class="line"></span></div>
+</section>
+
+<dl class="meta box"><div><dt>Client</dt><dd>ChikaVerse</dd></div><div><dt>Type</dt><dd>Story channel and character IP</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Led by</dt><dd>Haytam Goayech, art director, project manager and voice of Bestie</dd></div><div><dt>Disciplines</dt><dd>Strategy, vision, branding, visuals, marketing</dd></div></dl>
+
+<section class="chap box">
+  <div class="top"><p class="hl"><i>The brief</i></p><h2>The stories are the tea</h2></div>
+  <div class="in">
     <div class="bento">
       <div class="pc span-7"><span class="lbl">the gap</span><h3>Faceless narrators all sound the same</h3><p>Short-form feeds are full of true stories told by faceless narrators. They're interchangeable, so nobody follows the channel. They just watch the clip and move on.</p></div>
       <div class="pc alt span-5"><span class="lbl">the big idea</span><p class="quote" style="font-size:clamp(1.4rem,2.4vw,2rem)">The stories are the tea. Bestie is the reason you stay.</p></div>
     </div>
-    <div class="chapter" style="--c:var(--amethyst)"><span class="d"></span><div><p class="kicker">Strategy</p><h2>One host, four worlds</h2></div><span class="line"></span></div>
+  </div>
+</section>
+
+<section class="chap box">
+  <div class="top"><p class="hl"><i>Strategy</i></p><h2>One host, four worlds</h2></div>
+  <div class="in">
     <div class="lists">
       <div class="pl" style="background:linear-gradient(160deg,#3B1475,#FF6A1E)"><img src="../img/chika/logo_cu.webp" alt="Chika Unscripted logo" width="900" height="450"><h4>Wild real-life stories</h4><p>Lively gossip, big reactions, full Taglish Bestie. 1950s cartoon look.</p><q>Team A or Team B?</q></div>
       <div class="pl" style="background:linear-gradient(160deg,#2A0B0B,#7A1414)"><img src="../img/chika/logo_ec.webp" alt="Exhibit Chika logo" width="900" height="673"><h4>Historical true crime</h4><p>Cold cases told dark, low and respectful. Victims are never the joke.</p><q>Who did it?</q></div>
       <div class="pl" style="background:linear-gradient(160deg,#3A2A22,#5A1414)"><img src="../img/chika/logo_at.webp" alt="The Ancestral Tea logo" width="900" height="600"><h4>Myth vs. history</h4><p>Legends and archaeology, told by weathered marble statues in crimson and gold.</p><q>Real or myth?</q></div>
       <div class="pl" style="background:linear-gradient(160deg,#0F2A0A,#3E7A00)"><img src="../img/chika/logo_wid.webp" alt="What If Department logo" width="900" height="300"><h4>History's mysteries</h4><p>Bestie opens a case file on every theory and tests them one by one.</p><q>Which theory do you believe?</q></div>
     </div>
-    <div class="bento" style="margin-top:var(--gap)">
+    <div class="bento">
       <div class="pc span-12"><span class="lbl">built for watch-through</span><h3>Anatomy of an episode</h3><p>60 to 140 seconds, vertical 9:16, captions burned in from the first word.</p><div class="tl"><div><b>0–3s</b><strong>The hook</strong>The strangest true fact first.</div><div><b>by 8s</b><strong>The promise</strong>"By the end, you'll know…"</div><div><b>15–20s</b><strong>Open loops</strong>A new question, closed later.</div><div><b>10s</b><strong>Bestie reacts</strong>"Ay nako." At least every 10 seconds.</div><div><b>70–85%</b><strong>The twist</strong>Paid off late, wrapped fast.</div><div><b>End</b><strong>Verdict + loop</strong>One either/or question.</div></div></div>
     </div>
-    <div class="chapter" style="--c:var(--sapphire)"><span class="d"></span><div><p class="kicker">Vision</p><h2>Bestie is the IP</h2></div><span class="line"></span></div>
+  </div>
+</section>
+
+<section class="chap box">
+  <div class="top"><p class="hl"><i>Vision</i></p><h2>Bestie is the IP</h2></div>
+  <div class="in">
     <div class="bento">
       <div class="pc accent span-4"><span class="lbl">why it lasts</span><p class="quote" style="font-size:clamp(1.3rem,2.2vw,1.8rem)">The character is the product. A loved, protected character turns viewers into followers, and followers into an audience brands pay for.</p></div>
       <div class="pc span-8"><span class="lbl">what comes next</span><div class="trio" style="grid-template-columns:repeat(2,1fr)"><div><h4 style="color:#FF8A2E">1 · Build</h4><p>Episodes 3 to 6 set up in all four playlists, 3 to 5 posts a week.</p></div><div><h4 style="color:#FF8A2E">2 · Earn</h4><p>Episodes over one minute for Creator Rewards, then brand deals and TikTok Shop.</p></div><div><h4 style="color:#FF8A2E">3 · Expand</h4><p>Viewer stories, Filipino folklore nights, multi-part series.</p></div><div><h4 style="color:#FF8A2E">4 · Own</h4><p>Bestie merch, story books and licensing.</p></div></div></div>
     </div>
-    <div class="chapter" style="--c:var(--citrine)"><span class="d"></span><div><p class="kicker">Branding</p><h2>Bestie Glow</h2></div><span class="line"></span></div>
+  </div>
+</section>
+
+<section class="chap box">
+  <div class="top"><p class="hl"><i>Branding</i></p><h2>Bestie Glow</h2></div>
+  <div class="in">
     <div class="bento">
       <div class="pc span-6"><span class="lbl">meet your host</span><h3>Bestie is waiting…</h3><p>A 3D, Filipino-influenced storyteller who talks to you like a friend over merienda. She gasps, takes sides and gives her verdict, with a light Taglish flavour. Her voice is Haytam Goayech's own, never an AI voice, and her face is locked: the same in every frame.</p>
         <div class="faces"><img src="../img/chika/b_smile.webp" alt="Bestie smiling" width="562" height="582"><img src="../img/chika/b_wink.webp" alt="Bestie winking" width="561" height="582"><img src="../img/chika/b_shocked.webp" alt="Bestie shocked" width="409" height="465"><img src="../img/chika/b_smirk.webp" alt="Bestie smirking" width="562" height="582"><img src="../img/chika/b_bigsmile.webp" alt="Bestie with a big smile" width="561" height="582"><img src="../img/chika/b_surprised.webp" alt="Bestie surprised" width="409" height="465"></div></div>
@@ -174,31 +204,56 @@ body{--p-hero:radial-gradient(45% 60% at 100% 100%,rgba(255,120,30,.75),transpar
         <div class="swatches"><div><i style="--s:#0A0219"></i><span><b>Midnight</b>#0A0219</span></div><div><i style="--s:#260868"></i><span><b>Deep violet</b>#260868</span></div><div><i style="--s:#FF781E"></i><span><b>Bestie orange</b>#FF781E</span></div><div><i style="--s:#F02864"></i><span><b>Magenta</b>#F02864</span></div><div><i style="--s:#FFF1E0"></i><span><b>Cream paper</b>#FFF1E0</span></div></div>
         <div class="type-spec"><div><span style="font:400 1.8rem Anton">ANTON · HERO WORDS</span></div><div><span style="font:italic 400 1.3rem Fraunces">Fraunces · is waiting…</span></div><div><span style="font:400 1.1rem 'Dela Gothic One'">DELA GOTHIC · STAMPS</span></div><div><span style="font:800 1rem Bricolage">Bricolage · captions <span style="color:#F02864">pop</span></span></div></div></div>
     </div>
-    <div class="chapter" style="--c:var(--emerald)"><span class="d"></span><div><p class="kicker">Visuals</p><h2>8 episodes. One face.</h2></div><span class="line"></span></div>
-    <div class="pc" style="margin-bottom:var(--gap)"><span class="lbl">the feed so far · thumbnails by Haytam Goayech</span><div class="thumbs" style="margin-top:.8rem">
+  </div>
+</section>
+
+<section class="chap box">
+  <div class="top"><p class="hl"><i>Visuals</i></p><h2>8 episodes. One face.</h2></div>
+  <div class="in">
+    <div class="pc"><span class="lbl">the feed so far · thumbnails by Haytam Goayech</span><div class="thumbs" style="margin-top:.8rem">
       <img src="../img/chika/th_cu1.webp" alt="Love or Mama? thumbnail" loading="lazy" width="507" height="900"><img src="../img/chika/th_cu2.webp" alt="The Carrot Wore It thumbnail" loading="lazy" width="507" height="900"><img src="../img/chika/th_ec1.webp" alt="The Minister's Secret thumbnail" loading="lazy" width="507" height="900"><img src="../img/chika/th_ec2.webp" alt="The Gum That Caught Him thumbnail" loading="lazy" width="507" height="900"><img src="../img/chika/th_at1.webp" alt="Odysseus: King or Myth? thumbnail" loading="lazy" width="507" height="900"><img src="../img/chika/th_at2.webp" alt="Sun + Rain = A Wedding? thumbnail" loading="lazy" width="507" height="900"><img src="../img/chika/th_wid1.webp" alt="Dancing Plague thumbnail" loading="lazy" width="507" height="900"><img src="../img/chika/th_wid2.webp" alt="Who Sent Wow? thumbnail" loading="lazy" width="507" height="900"></div>
       <p style="margin-top:1rem">One formula: Bestie's 3D face in the middle, two props either side, a huge two-line title in the playlist's colours, the logo below.</p></div>
     <div class="gallery"><figure class="g-6"><a href="../img/chika/deck-01.webp"><img src="../img/chika/deck-01.webp" alt="Pitch deck cover" loading="lazy" width="1600" height="900"></a><figcaption>Pitch deck cover</figcaption></figure><figure class="g-6"><a href="../img/chika/deck-04.webp"><img src="../img/chika/deck-04.webp" alt="The four playlists" loading="lazy" width="1600" height="900"></a><figcaption>The four playlists</figcaption></figure><figure class="g-4 contain" style="background-image:url(../img/chika/sheet_cu.webp)"><a href="../img/chika/sheet_cu.webp"><img src="../img/chika/sheet_cu.webp" alt="Chika Unscripted character sheet" loading="lazy" width="1100" height="904"></a><figcaption>Chika Unscripted character sheet</figcaption></figure><figure class="g-4 contain" style="background-image:url(../img/chika/board_ec.webp)"><a href="../img/chika/board_ec.webp"><img src="../img/chika/board_ec.webp" alt="Exhibit Chika story board" loading="lazy" width="1100" height="1375"></a><figcaption>Exhibit Chika story board</figcaption></figure><figure class="g-4 contain" style="background-image:url(../img/chika/fox.webp)"><a href="../img/chika/fox.webp"><img src="../img/chika/fox.webp" alt="Ancestral Tea marble statue" loading="lazy" width="600" height="900"></a><figcaption>Ancestral Tea marble statue</figcaption></figure><figure class="g-6"><a href="../img/chika/bg_wid_night.webp"><img src="../img/chika/bg_wid_night.webp" alt="What If Department woodcut street" loading="lazy" width="1400" height="800"></a><figcaption>What If Department woodcut street</figcaption></figure><figure class="g-6"><a href="../img/chika/deck-12.webp"><img src="../img/chika/deck-12.webp" alt="Bestie Glow identity" loading="lazy" width="1600" height="900"></a><figcaption>Bestie Glow identity</figcaption></figure></div>
-    <div class="chapter" style="--c:#F4DDAE"><span class="d"></span><div><p class="kicker">Marketing</p><h2>Made for the scroll</h2></div><span class="line"></span></div>
+  </div>
+</section>
+
+<section class="chap box">
+  <div class="top"><p class="hl"><i>Marketing</i></p><h2>Made for the scroll</h2></div>
+  <div class="in">
     <div class="bento">
       <div class="pc span-4"><span class="lbl">platforms</span><ul><li>TikTok, the home base</li><li>Instagram Reels</li><li>YouTube Shorts</li><li>Facebook, for the big Filipino audience</li></ul></div>
       <div class="pc span-4"><span class="lbl">rhythm</span><ul><li>Posted at 5 PM Dubai time</li><li>A 30 to 45 second teaser for every episode</li><li>Search-first captions with one comment question</li><li>Every post ends in #chikaverse</li></ul></div>
       <div class="pc alt span-4"><span class="lbl">gossip with a conscience</span><h3>True means true</h3><p>Public-domain newspapers, well-reported stories, history and folklore. Never another creator's video, never mocking victims or private people. The AI-generated label is always on.</p></div>
     </div>
-    <div class="chapter" style="--c:var(--citrine)"><span class="d"></span><div><p class="kicker">Result</p><h2>A character built to become an IP</h2></div><span class="line"></span></div>
-    <section class="card dark pad" aria-labelledby="del-title">
-      <p class="kicker g">What Aurelith delivered</p>
-      <h2 id="del-title" class="display" style="font-size:clamp(1.4rem,2.6vw,2.1rem);margin-top:.6rem">A complete content universe</h2>
-      <div class="delivered"><div><b>Strategy</b><p>Host, four playlists, episode formula</p></div><div><b>Vision</b><p>Build, earn, expand, own</p></div><div><b>Branding</b><p>Bestie Glow palette, type, logos</p></div><div><b>Visuals</b><p>Bestie, thumbnails, sheets, boards</p></div><div><b>Marketing</b><p>Platforms, rhythm, standards</p></div></div>
-    </section>
-    <div class="next">
-      <a class="card" href="../aurelith/"><img src="../img/aurelith/bible-01-cover.webp" alt="Aurelith brand bible cover" loading="lazy" width="1600" height="842"><div><p class="kicker g-ink">Next project</p><h3>Aurelith Creative Lab</h3></div><span class="round"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a>
-      <a class="card c-gold" href="../../#contact"><div><p class="kicker">Your turn</p><h3>Start a project with Aurelith</h3></div><span class="round"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a>
-    </div>
-  </main>
-  <footer><img src="../../img/aurelith-logo-horizontal-light.svg" alt="Aurelith Creative Lab" width="137" height="30"><nav aria-label="Footer"><a href="../../">Home</a><a href="../../work/">Our work</a><a href="../../faq/">FAQ</a><a href="../../#contact">Contact</a></nav><span>© 2026 Aurelith Creative Lab · Refining what's next.</span></footer>
+  </div>
+</section>
+
+<section class="chap res ivory box">
+  <div class="top"><p class="hl ink"><i>Result</i></p><h2>A character built to become an IP</h2></div>
+  <div class="given"><div><p>What Aurelith delivered</p><h3>A complete content universe</h3></div><dl><div><dt>Strategy</dt><dd>Host, four playlists, episode formula</dd></div><div><dt>Vision</dt><dd>Build, earn, expand, own</dd></div><div><dt>Branding</dt><dd>Bestie Glow palette, type, logos</dd></div><div><dt>Visuals</dt><dd>Bestie, thumbnails, sheets, boards</dd></div><div><dt>Marketing</dt><dd>Platforms, rhythm, standards</dd></div></dl></div>
+</section>
+
+<section class="ch duo nxt box">
+  <div class="txt"><p class="hl"><i>Next project</i></p><h2>Aurelith Creative Lab</h2><a class="btn glass" href="../aurelith/" aria-label="Read the Aurelith Creative Lab case study">Case study <i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a></div>
+  <div class="pic"><img data-case="aurelith" src="../img/aurelith/bible-01-cover.webp" alt="Aurelith brand bible cover" width="1600" height="842" loading="lazy"></div>
+</section>
+
+<section class="con end box" aria-labelledby="b-title">
+  <div class="wrap">
+    <h2 id="b-title" class="hl"><i>Bring us</i> the<br>rough <b>stone<span>.</span></b></h2>
+    <p class="lead">Tell us what you are building, and we will help you shape it.</p>
+    <div class="acts"><a class="btn" href="../../#contact">Start a project <i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a><a class="way" href="mailto:aurelithcreativel@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6.500L21 7"/></svg><span><b>Email</b>aurelithcreativel@gmail.com</span></a></div>
+  </div>
+  <footer>
+    <img src="../../img/aurelith-logo-horizontal-light.svg" alt="Aurelith Creative Lab" width="155" height="34">
+    <nav aria-label="Footer"><a href="../../">Home</a><a href="../../work/">All work</a><a href="../../faq/">FAQ</a><a href="../../#contact">Contact</a></nav>
+    <span>© 2026 Aurelith Creative Lab</span>
+  </footer>
+</section>
+</main>
 </div>
 <dialog class="lb" id="lb" aria-label="Image viewer"><button type="button" aria-label="Close">×</button><img alt=""><p></p></dialog>
-<script src="../../assets/site.js?v=20261223f" defer></script>
+<script src="../../assets/nav.js?v=20261224a" defer></script>
+<script src="../../assets/site.js?v=20261224a" defer></script>
 </body>
 </html>
