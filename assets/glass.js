@@ -1,8 +1,9 @@
 /* Aurelith glass: panes that lie on a picture bend it near their edges, with a slight colour fringe.
    Each pane is drawn once, and again when its size changes, so scrolling costs nothing. */
 (() => {
-  const SETTINGS = { edge: 30, bend: 62, fringe: .1, text: { form: .29, other: .5 } };
+  const SETTINGS = { edge: 30, bend: 62, fringe: .1, blur: 15, text: { form: .29, other: .5 } };
   /* edge: width of the bent band in px, bend: how far it pulls, fringe: colour split,
+     blur: softness of the middle,
      text: how bright the picture stays under words (the rim keeps its full light) */
   const pictures = {};
   const load = url => pictures[url] || (pictures[url] = (async () => { const im = new Image(); im.src = url; await im.decode(); return im; })());
@@ -21,7 +22,7 @@
   const smooth = s => {
     const n = s.d.length, row = s.w * 4;
     let a = Float32Array.from(s.d), b = new Float32Array(n);
-    for (let pass = 0; pass < 3; pass++) {
+    for (let pass = 0; pass < 4; pass++) {
       for (let y = 0; y < s.h; y++) for (let x = 0; x < row; x++) { const i = y * row + x; b[i] = ((x > 3 ? a[i - 4] : a[i]) + a[i] * 2 + (x < row - 4 ? a[i + 4] : a[i])) / 4; }
       for (let y = 0; y < s.h; y++) for (let x = 0; x < row; x++) { const i = y * row + x; a[i] = ((y ? b[i - row] : b[i]) + b[i] * 2 + (y < s.h - 1 ? b[i + row] : b[i])) / 4; }
     }
@@ -39,7 +40,7 @@
     let im; try { im = await load(url[1]); } catch { return; }
     const r = el.getBoundingClientRect(), b = box.getBoundingClientRect(), W = Math.round(r.width), H = Math.round(r.height);
     if (!W || !H) return;
-    const dim = SETTINGS.text[el.localName] || SETTINGS.text.other, soft = smooth(behind(im, box, r, b, 9)), clear = behind(im, box, r, b, 2.5);
+    const dim = SETTINGS.text[el.localName] || SETTINGS.text.other, soft = smooth(behind(im, box, r, b, SETTINGS.blur)), clear = smooth(behind(im, box, r, b, 4));
     let cv = el.querySelector(':scope>canvas.bend');
     if (!cv) { cv = document.createElement('canvas'); cv.className = 'bend'; cv.setAttribute('aria-hidden', 'true'); }
     cv.width = W; cv.height = H;
