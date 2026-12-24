@@ -27,11 +27,12 @@
 .drop{--line:var(--rim-soft)}.menu>div{--line:var(--rim-soft)}
 .menu summary{position:relative;border:0;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.16));box-shadow:var(--depth)}
 
-/* Palette glow in the galaxy at the very top and bottom of the page. It lies behind every box, never on one */
-.pg{position:relative;isolation:isolate;overflow:clip;padding-block:34px 58px}
-.pg::before,.pg::after{content:"";position:absolute;z-index:-1;left:0;right:0;height:560px;pointer-events:none;
-background:radial-gradient(40% 100% at 3% 0,rgba(217,174,107,.9),rgba(217,174,107,.3) 45%,transparent 78%),radial-gradient(36% 74% at 36% 0,rgba(136,117,180,.9),rgba(136,117,180,.35) 45%,transparent 80%),radial-gradient(36% 74% at 67% 0,rgba(128,158,186,.85),rgba(128,158,186,.32) 45%,transparent 80%),radial-gradient(40% 100% at 98% 0,rgba(124,166,147,.9),rgba(124,166,147,.3) 45%,transparent 78%);filter:saturate(1.6)}
-.pg::before{top:0}.pg::after{bottom:0;transform:scaleY(-1)}
+/* Palette glow in two corners of the galaxy: top left by the header, bottom right by the footer. It lies behind every box, and the rest stays dark */
+.pg{position:relative;isolation:isolate;overflow:clip;padding-block:24px 30px}
+.pg::before,.pg::after{content:"";position:absolute;z-index:-1;width:min(560px,72vw);height:min(460px,72vw);pointer-events:none;
+background:radial-gradient(100% 100% at 0 0,rgba(217,174,107,.95),rgba(200,150,120,.75) 18%,rgba(136,117,180,.62) 40%,rgba(128,158,186,.32) 64%,rgba(128,158,186,.1) 82%,transparent);filter:saturate(1.6)}
+.pg::before{top:0;left:0}
+.pg::after{bottom:0;right:0;transform:rotate(180deg);background:radial-gradient(100% 100% at 0 0,rgba(217,174,107,.95),rgba(170,170,125,.72) 18%,rgba(124,166,147,.62) 40%,rgba(128,158,186,.32) 64%,rgba(128,158,186,.1) 82%,transparent)}
 
 /* Panes that lie on a picture */
 .proof,.strip,.way,form{position:relative;isolation:isolate;border:0;box-shadow:var(--depth)}
@@ -63,7 +64,7 @@ form :is(input:not([type=checkbox]),select,textarea){background-color:rgba(8,8,1
 :is(.hash span,.tags span,.credit){position:relative;border-color:transparent}
 
 @media (max-width:900px){
-.pg{gap:14px;padding:22px 8px 40px}.pg::before,.pg::after{height:420px}.rim{padding:6px;border-radius:32px}
+.pg{gap:14px;padding:16px 8px 22px}.rim{padding:6px;border-radius:32px}
 .nav{width:calc(100% - 40px);margin:18px auto -94px}
 .hero{background:linear-gradient(180deg,rgba(9,9,12,.5) 55%,rgba(9,9,12,.55)),url(../img/home/hero.webp) 74% 0/cover}
 }
