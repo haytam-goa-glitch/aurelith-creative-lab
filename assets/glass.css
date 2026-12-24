@@ -57,8 +57,36 @@ form :is(input:not([type=checkbox]),select,textarea){background-color:rgba(8,8,1
 .gallery a,.proj .shot{outline:0;--line:var(--rim-soft)}.proj .shot{position:relative}
 :is(.hash span,.tags span,.credit){position:relative;border-color:transparent}
 
+/* Lit edges: every box and button glows in the palette colours at its upper left and lower right only.
+   --lc and --ly are how far the light runs from the corner, across and down, --lg how far it spreads outside, --lr the corner radius */
+:root{
+--rim:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.14) min(38%,110px),rgba(255,255,255,.1) 50%,rgba(255,255,255,.14) max(62%,calc(100% - 110px)),rgba(255,255,255,.3));--rim-soft:linear-gradient(rgba(255,255,255,.17),rgba(255,255,255,.17));
+--lit-a:#B9A2F2;--lit-b:#F0BE74;--lit-c:#8CC4F5;--lit-d:#7FD8B4}
+:is(.rim,.nav,.drop,.proof,.strip,.way,form,.btn,.pc,.stage article,.menu summary,.menu>div)::before,
+:is(.chip span,.gallery a,.proj .shot,.hash span,.tags span,.credit)::after{background:
+radial-gradient(var(--lc) var(--ly,var(--lc)) at 0 0,var(--lit-w,#fff),var(--lit-a) 16%,var(--lit-b) 52%,transparent),
+radial-gradient(var(--lc) var(--ly,var(--lc)) at 100% 100%,var(--lit-w,#fff),var(--lit-c) 16%,var(--lit-d) 52%,transparent),var(--line,var(--rim))}
+.rim{--lc:min(520px,80vw);--lg:26px;--lr:43px;--rw:1.8px}
+.nav,.drop,.proof,.strip,form,.stage article,.menu>div{--lc:300px;--lg:22px;--lr:26px;--rw:1.6px}
+.nav{--lc:240px;--lr:99px}form{--lr:28px}.stage article{--lr:32px}
+.way{--lc:150px;--lg:18px;--lr:20px;--rw:1.5px}
+.btn,.menu summary{--lc:92px;--lg:16px;--lr:99px;--rw:1.6px}
+.btn i{--rw:1.2px}
+.pc,.gallery a,.proj .shot{--lc:220px;--rw:1.6px}.chip span,.hash span,.tags span,.credit{--lc:62px}
+.btn{--line:linear-gradient(180deg,rgba(255,250,236,.75),rgba(255,244,220,.2) 50%,rgba(255,250,236,.6))}
+/* On low boxes the light stops before the other corner on the same side */
+.nav,.way,.btn,.menu summary,.chip span,.hash span,.tags span,.credit{--ly:80%}.proof,.strip{--ly:86%}
+/* Deeper tones where the card is light */
+.pc,.stage article{--lit-a:#8E74CE;--lit-b:#E0A44E;--lit-c:#5E9FD6;--lit-d:#55B08C;--rw:2px}.pc{--lit-w:#8E74CE}
+.pg{overflow:clip}
+.stage article{--line:linear-gradient(rgba(120,92,48,.2),rgba(120,92,48,.2))}
+:is(.rim,.nav,.drop,.proof,.strip,.way,form,.btn,.stage article,.menu summary,.menu>div)::after{content:"";position:absolute;inset:calc(var(--lg)*-1);padding:var(--lg);border-radius:calc(var(--lr) + var(--lg));pointer-events:none;filter:blur(calc(var(--lg)*.36)) saturate(1.5);
+background:radial-gradient(calc(var(--lc)*.8) calc(var(--ly,var(--lc))*.85) at 0 0,var(--lit-a),var(--lit-b) 46%,transparent) content-box,radial-gradient(calc(var(--lc)*.8) calc(var(--ly,var(--lc))*.85) at 100% 100%,var(--lit-c),var(--lit-d) 46%,transparent) content-box;
+-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.stage article::after,.btn.dk::after{opacity:.75}
+
 @media (max-width:900px){
-.pg{gap:14px;padding:8px}.rim{padding:6px;border-radius:32px}
+.pg{gap:14px;padding:8px}.rim{padding:6px;border-radius:32px;--lr:32px;--lc:300px;--lg:18px}
 .nav{width:calc(100% - 40px);margin:18px auto -94px}
 .hero{background:linear-gradient(180deg,rgba(9,9,12,.5) 55%,rgba(9,9,12,.55)),url(../img/home/hero.webp) 74% 0/cover}
 }
