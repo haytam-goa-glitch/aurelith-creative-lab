@@ -48,6 +48,16 @@
    }
   },
   {
+   "@type": "VideoObject",
+   "@id": "https://aurelithcreativelab.com/work/heblat-nom9/#ai-film",
+   "name": "They Were Here Before Us (Kano Hna 9bel Mena)",
+   "description": "A 44-second AI-generated video by Heblat Studio that places the NOM9 characters Nze9 and Mserfe9 in human history.",
+   "thumbnailUrl": "https://aurelithcreativelab.com/work/img/heblat/ai-poster.webp",
+   "contentUrl": "https://aurelithcreativelab.com/work/img/heblat/they-were-here-before-us.mp4",
+   "uploadDate": "2026-12-26",
+   "duration": "PT44S"
+  },
+  {
    "@type": "BreadcrumbList",
    "itemListElement": [
     {
@@ -104,8 +114,17 @@ body{--p-glow:#B48B49;--p-hero:radial-gradient(60% 70% at 80% 30%,rgba(180,139,7
 .phases div{padding:14px 16px;border-radius:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);font-size:.875rem;line-height:1.45}
 .phases b{display:block;font:400 1.3rem "Bebas Neue",sans-serif;color:#D3AE6E}
 .credit{display:inline-flex;gap:.6rem;align-items:center;margin-top:1.2rem;padding:.5rem 1rem;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font-size:.8rem}
-@media(max-width:980px){.chars{grid-template-columns:1fr}}
-@media(max-width:640px){.phases{grid-template-columns:repeat(2,1fr)}.credit{display:inline-block;border-radius:18px}.isnot{grid-template-columns:1fr}}
+.film{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--gap)}
+.reel{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#111}
+.reel video{display:block;width:100%;height:100%;object-fit:cover}
+.reel button{position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:center;border:0;background:linear-gradient(0deg,rgba(9,9,12,.4),transparent 45%);color:#1E1712;cursor:pointer}
+.reel button[hidden]{display:none}
+.reel svg{width:84px;height:84px;padding:22px;border-radius:50%;background:#E0B874;box-shadow:0 14px 34px -10px rgba(0,0,0,.7);transition:transform .3s var(--out)}
+.reel button:hover svg{transform:scale(1.07)}.reel button:focus-visible{outline:3px solid #E0B874;outline-offset:-6px}
+.reel{align-self:start}.side{display:grid;grid-template-rows:1fr auto;gap:var(--gap)}.side .pc{display:grid;align-content:center;justify-items:start}
+.eras{grid-template-columns:repeat(4,minmax(0,1fr))}.eras a{aspect-ratio:9/16}
+@media(max-width:980px){.chars,.film{grid-template-columns:minmax(0,1fr)}.reel{width:100%;max-width:460px;margin:0 auto}}
+@media(max-width:640px){.eras{grid-template-columns:repeat(2,minmax(0,1fr))}.phases{grid-template-columns:repeat(2,1fr)}.credit{display:inline-block;border-radius:18px}.isnot{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="../../assets/glass.css?v=20261224c">
 </head>
@@ -198,6 +217,19 @@ body{--p-glow:#B48B49;--p-hero:radial-gradient(60% 70% at 80% 30%,rgba(180,139,7
   </div>
 </section></div>
 
+<div class="rim"><section class="chap box" id="ai-film">
+  <div class="top"><p class="hl"><i>AI-generated video</i></p><h2>They Were Here Before Us</h2></div>
+  <div class="in">
+    <div class="film">
+      <div class="reel"><video src="../img/heblat/they-were-here-before-us.mp4" poster="../img/heblat/ai-poster.webp" width="1080" height="1920" preload="none" playsinline controls aria-label="They Were Here Before Us, an AI-generated video by Heblat Studio"></video><button type="button" hidden aria-label="Play They Were Here Before Us, 44 seconds, with sound"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div>
+      <div class="side">
+        <div class="pc alt"><span class="lbl">Kano Hna 9bel Mena</span><h3>What if Nze9 and Mserfe9 were always here?</h3><p>A 44-second vertical film, generated with AI, that slips the two NOM9 characters into human history: a cave wall, a Renaissance notebook, an ancient monument and a classified file.</p><p>Each era has its own material and light, and the characters stay recognisable in all of them.</p><span class="credit">Produced by Heblat Studio · 44 seconds, with sound</span></div>
+        <div class="gallery eras"><figure><a href="../img/heblat/ai-cave.webp"><img src="../img/heblat/ai-cave.webp" alt="AI-generated scene: Nze9 as a cave painting" loading="lazy" width="1080" height="1920"></a><figcaption>Cave painting</figcaption></figure><figure><a href="../img/heblat/ai-notebook.webp"><img src="../img/heblat/ai-notebook.webp" alt="AI-generated scene: Mserfe9 drawn in a Renaissance notebook" loading="lazy" width="1080" height="1920"></a><figcaption>Renaissance notebook</figcaption></figure><figure><a href="../img/heblat/ai-stone.webp"><img src="../img/heblat/ai-stone.webp" alt="AI-generated scene: Mserfe9 as a giant stone head" loading="lazy" width="1080" height="1920"></a><figcaption>Ancient monument</figcaption></figure><figure><a href="../img/heblat/ai-file.webp"><img src="../img/heblat/ai-file.webp" alt="AI-generated scene: Nze9 in a classified file" loading="lazy" width="1080" height="1920"></a><figcaption>Classified file</figcaption></figure></div>
+      </div>
+    </div>
+  </div>
+</section></div>
+
 <div class="rim"><section class="chap box">
   <div class="top"><p class="hl"><i>Visuals</i></p><h2>Characters first, worlds second</h2></div>
   <div class="in">
@@ -242,6 +274,14 @@ body{--p-glow:#B48B49;--p-hero:radial-gradient(60% 70% at 80% 30%,rgba(180,139,7
 </main>
 </div>
 <dialog class="lb" id="lb" aria-label="Image viewer"><button type="button" aria-label="Close">×</button><img alt=""><p></p></dialog>
+<script>
+/* AI film: one large play button first, then the browser's own controls */
+(() => {
+  const v = document.querySelector('.reel video'), b = document.querySelector('.reel button');
+  v.controls = false; b.hidden = false;
+  b.addEventListener('click', () => { b.hidden = true; v.controls = true; v.focus(); v.play().catch(() => {}); });
+})();
+</script>
 <script src="../../assets/nav.js?v=20261224c" defer></script>
 <script src="../../assets/site.js?v=20261224c" defer></script>
 <script src="../../assets/glass.js?v=20261224c" defer></script>
