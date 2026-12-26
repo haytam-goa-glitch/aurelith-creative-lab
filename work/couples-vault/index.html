@@ -48,6 +48,16 @@
    }
   },
   {
+   "@type": "VideoObject",
+   "@id": "https://aurelithcreativelab.com/work/couples-vault/#film",
+   "name": "Couples Financial Vault: one vault, built for two",
+   "description": "A 42-second product film of Couples Financial Vault, the private money app for two: the monthly dashboard, shared payments, fair shares, savings goals and four locks.",
+   "thumbnailUrl": "https://aurelithcreativelab.com/work/img/vault/film-poster.webp",
+   "contentUrl": "https://aurelithcreativelab.com/work/img/vault/couples-vault-film.mp4",
+   "uploadDate": "2026-12-26",
+   "duration": "PT42S"
+  },
+  {
    "@type": "BreadcrumbList",
    "itemListElement": [
     {
@@ -104,6 +114,14 @@ body{--p-glow:#5B6BFF;--p-hero:radial-gradient(50% 60% at 80% 30%,rgba(139,92,24
 .week{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:1rem}
 .week div{padding:14px;border-radius:16px;background:rgba(255,255,255,.65);border:1px solid #fff;font-size:.85rem}
 .week b{display:block;font:700 1.5rem Manrope;color:#3A5BFF}
+.reel{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#3E57F0}
+.reel video{display:block;width:100%;height:100%;object-fit:cover}
+.reel button{position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:center;border:0;background:linear-gradient(0deg,rgba(20,26,90,.35),transparent 45%);color:#2A1C00;cursor:pointer}
+.reel button[hidden]{display:none}
+.reel svg{width:84px;height:84px;padding:22px;border-radius:50%;background:#F0A91B;box-shadow:0 14px 34px -10px rgba(10,14,60,.7);transition:transform .3s var(--out)}
+.reel button:hover svg{transform:scale(1.07)}.reel button:focus-visible{outline:3px solid #FFD27A;outline-offset:-6px}
+.reel-note{margin-top:12px;font:400 14px/1.4 var(--body);color:#B9B1A7}
+@media(max-width:640px){.reel svg{width:60px;height:60px;padding:15px}}
 @media(max-width:980px){.week{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.couple{grid-template-columns:1fr}}
 </style>
@@ -139,6 +157,14 @@ body{--p-glow:#5B6BFF;--p-hero:radial-gradient(50% 60% at 80% 30%,rgba(139,92,24
 </section></div>
 
 <div class="rim"><dl class="meta box"><div><dt>Client</dt><dd>Couples Financial Vault</dd></div><div><dt>Type</dt><dd>Private web app for couples</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Led by</dt><dd>Haytam Goayech, art director and project manager</dd></div><div><dt>Disciplines</dt><dd>Strategy, vision, branding, visuals, marketing</dd></div></dl></div>
+
+<div class="rim"><section class="chap box" id="film">
+  <div class="top"><p class="hl"><i>Product film</i></p><h2>One vault, built for two</h2></div>
+  <div class="in">
+    <div class="reel"><video src="../img/vault/couples-vault-film.mp4" poster="../img/vault/film-poster.webp" width="1920" height="1080" preload="none" playsinline controls aria-label="Couples Financial Vault product film"></video><button type="button" hidden aria-label="Play the Couples Financial Vault film, 42 seconds, with sound"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div>
+    <p class="reel-note">42 seconds, with sound. The couple and all figures are sample data.</p>
+  </div>
+</section></div>
 
 <div class="rim"><section class="chap box">
   <div class="top"><p class="hl"><i>The brief</i></p><h2>A shared life, an unclear view</h2></div>
@@ -225,6 +251,14 @@ body{--p-glow:#5B6BFF;--p-hero:radial-gradient(50% 60% at 80% 30%,rgba(139,92,24
 </main>
 </div>
 <dialog class="lb" id="lb" aria-label="Image viewer"><button type="button" aria-label="Close">×</button><img alt=""><p></p></dialog>
+<script>
+/* Product film: one large play button first, then the browser's own controls */
+(() => {
+  const v = document.querySelector('.reel video'), b = document.querySelector('.reel button');
+  v.controls = false; b.hidden = false;
+  b.addEventListener('click', () => { b.hidden = true; v.controls = true; v.focus(); v.play().catch(() => {}); });
+})();
+</script>
 <script src="../../assets/nav.js?v=20261224c" defer></script>
 <script src="../../assets/site.js?v=20261224c" defer></script>
 <script src="../../assets/glass.js?v=20261224c" defer></script>
