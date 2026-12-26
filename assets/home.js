@@ -133,6 +133,34 @@ if (!calm) {
   $$('[data-spin]').forEach(el => seen.observe(el));
 }
 
+/* Case previews: load the loop when its picture comes near, play it only on screen. A click opens the case study. */
+if (!calm && !navigator.connection?.saveData) {
+  const icon = d => `<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="${d}"/></svg>`;
+  const stop = icon('M3 2h4v12H3zM9 2h4v12H9z'), play = icon('M4 2l10 6-10 6z');
+  $$('[data-loop]').forEach(el => {
+    let v, held = false;
+    const build = () => {
+      const a = document.createElement('a'), b = document.createElement('button');
+      v = document.createElement('video');
+      v.muted = v.loop = v.playsInline = true; v.src = el.dataset.loop;
+      a.className = 'loop'; a.href = el.dataset.href; a.tabIndex = -1; a.setAttribute('aria-hidden', 'true'); a.append(v);
+      b.className = 'hold'; b.type = 'button'; b.innerHTML = stop; b.setAttribute('aria-label', 'Pause the preview');
+      b.addEventListener('click', () => {
+        held = !held;
+        if (held) v.pause(); else v.play().catch(() => {});
+        b.innerHTML = held ? play : stop; b.setAttribute('aria-label', held ? 'Play the preview' : 'Pause the preview');
+      });
+      v.addEventListener('playing', () => el.classList.add('live'), { once: true });
+      el.append(a, b);
+    };
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !v) build();
+      if (!v || held) return;
+      if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
+    }, { rootMargin: '100px' }).observe(el);
+  });
+}
+
 /* From raw stone to ready: the six points light one after another, gathering speed and then slowing to a stop */
 if (!calm) {
   const proc = document.getElementById('process'), ol = proc.querySelector('ol'), steps = $$('li', ol), LAST = 4200;
