@@ -48,6 +48,16 @@
    }
   },
   {
+   "@type": "VideoObject",
+   "@id": "https://aurelithcreativelab.com/work/gulai/#demo",
+   "name": "GulAi product demo",
+   "description": "A 46-second demo of GulAi, a mobile medicine tracker for daily doses, guided by Gula, the ancient goddess of healing.",
+   "thumbnailUrl": "https://aurelithcreativelab.com/work/img/gulai/demo-poster.webp",
+   "contentUrl": "https://aurelithcreativelab.com/work/img/gulai/gulai-demo.mp4",
+   "uploadDate": "2026-12-27",
+   "duration": "PT46S"
+  },
+  {
    "@type": "BreadcrumbList",
    "itemListElement": [
     {
@@ -107,8 +117,14 @@ body{--p-glow:#4FD1C5;--p-hero:radial-gradient(50% 70% at 78% 40%,rgba(79,209,19
 .lore .src{font-size:.8rem;margin-top:1rem;color:#BFE9EC}.src a{text-decoration:underline;text-underline-offset:3px}
 .phones{grid-template-columns:repeat(5,minmax(0,1fr))}.gallery.phones a{aspect-ratio:399/836;border-radius:0;background:none;outline:0;box-shadow:none;overflow:visible}.phones a:focus-visible{outline:2px solid #4FD1C5!important;outline-offset:6px;border-radius:24px}.gallery.phones a::after{content:none}.gallery.phones img{object-fit:contain}
 .note{margin-top:20px;font-size:14px;color:#B9B1A7}
+.reel{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#0F3B3E}
+.reel video{display:block;width:100%;height:100%;object-fit:cover}
+.reel button{position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:center;border:0;background:linear-gradient(0deg,rgba(11,47,50,.4),transparent 45%);color:#0F3B3E;cursor:pointer}
+.reel button[hidden]{display:none}
+.reel svg{width:84px;height:84px;padding:22px;border-radius:50%;background:linear-gradient(140deg,#A8F0D6,#4FD1C5);box-shadow:0 14px 34px -10px rgba(0,0,0,.7);transition:transform .3s var(--out)}
+.reel button:hover svg{transform:scale(1.07)}.reel button:focus-visible{outline:3px solid #A8F0D6;outline-offset:-6px}
 @media(max-width:980px){.phones{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:640px){.steps,.lore{grid-template-columns:1fr}.bento>.lore>img{order:2;max-width:280px}.pairs>div{grid-template-columns:1fr}.phones{grid-template-columns:repeat(2,minmax(0,1fr))}.phones figure:last-child{grid-column:1/-1;width:calc(50% - 6px);margin-inline:auto}.p-hero>div:not(.visual,.crumb){padding-bottom:0}}
+@media(max-width:640px){.reel svg{width:48px;height:48px;padding:13px}.steps,.lore{grid-template-columns:1fr}.bento>.lore>img{order:2;max-width:280px}.pairs>div{grid-template-columns:1fr}.phones{grid-template-columns:repeat(2,minmax(0,1fr))}.phones figure:last-child{grid-column:1/-1;width:calc(50% - 6px);margin-inline:auto}.p-hero>div:not(.visual,.crumb){padding-bottom:0}}
 </style>
 <link rel="stylesheet" href="../../assets/glass.css?v=20261224c">
 </head>
@@ -142,6 +158,13 @@ body{--p-glow:#4FD1C5;--p-hero:radial-gradient(50% 70% at 78% 40%,rgba(79,209,19
 </section></div>
 
 <div class="rim"><dl class="meta box"><div><dt>Client</dt><dd>GulAi</dd></div><div><dt>Type</dt><dd>Mobile medicine tracker with an AI guide</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Led by</dt><dd>Haytam Goayech, art director and project manager</dd></div><div><dt>Disciplines</dt><dd>Strategy, vision, branding, visuals, marketing</dd></div></dl></div>
+
+<div class="rim"><section class="chap box" id="demo">
+  <div class="top"><p class="hl"><i>Demo video</i></p><h2>See GulAi in 46 seconds</h2></div>
+  <div class="in">
+    <div class="reel"><video src="../img/gulai/gulai-demo.mp4" poster="../img/gulai/demo-poster.webp" width="1920" height="1080" preload="none" playsinline controls aria-label="GulAi product demo, 46 seconds, music and on-screen text"></video><button type="button" hidden aria-label="Play the GulAi demo, 46 seconds, with sound"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div>
+  </div>
+</section></div>
 
 <div class="rim"><section class="chap box">
   <div class="top"><p class="hl"><i>The brief</i></p><h2>A daily dose, without the guesswork</h2></div>
@@ -249,6 +272,14 @@ body{--p-glow:#4FD1C5;--p-hero:radial-gradient(50% 70% at 78% 40%,rgba(79,209,19
 </main>
 </div>
 <dialog class="lb" id="lb" aria-label="Image viewer"><button type="button" aria-label="Close">×</button><img alt=""><p></p></dialog>
+<script>
+/* Demo video: one large play button first, then the browser's own controls */
+(() => {
+  const v = document.querySelector('.reel video'), b = document.querySelector('.reel button');
+  v.controls = false; b.hidden = false;
+  b.addEventListener('click', () => { b.hidden = true; v.controls = true; v.focus(); v.play().catch(() => {}); });
+})();
+</script>
 <script src="../../assets/nav.js?v=20261224c" defer></script>
 <script src="../../assets/site.js?v=20261224c" defer></script>
 <script src="../../assets/glass.js?v=20261224c" defer></script>
