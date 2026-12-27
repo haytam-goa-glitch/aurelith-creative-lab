@@ -48,6 +48,16 @@
    }
   },
   {
+   "@type": "VideoObject",
+   "@id": "https://aurelithcreativelab.com/work/aurelith/#film",
+   "name": "Aurelith: four gems, four disciplines",
+   "description": "A 46-second film about Aurelith Creative Lab: the idea behind its four gems and four disciplines, with Crypto Scout, Couples Financial Vault and ChikaVerse.",
+   "thumbnailUrl": "https://aurelithcreativelab.com/work/img/aurelith/film-poster.webp",
+   "contentUrl": "https://aurelithcreativelab.com/work/img/aurelith/aurelith-film.mp4",
+   "uploadDate": "2026-12-27",
+   "duration": "PT46S"
+  },
+  {
    "@type": "BreadcrumbList",
    "itemListElement": [
     {
@@ -95,7 +105,13 @@ body{--p-glow:#D9AE6B;--p-hero:radial-gradient(60% 80% at 85% 30%,rgba(217,174,1
 .gemrow img{height:86px;width:auto;margin:0 auto .5rem;filter:drop-shadow(0 10px 14px rgba(0,0,0,.5))}
 .gemrow b{display:block;font:500 .75rem var(--head);letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
 .gemrow span{font-size:.82rem;color:#B9B3AC}
-@media(max-width:640px){.gemrow{grid-template-columns:repeat(2,1fr)}}
+.reel{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#0D0D0F}
+.reel video{display:block;width:100%;height:100%;object-fit:cover}
+.reel button{position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:center;border:0;background:linear-gradient(0deg,rgba(13,13,15,.4),transparent 45%);color:#1A1206;cursor:pointer}
+.reel button[hidden]{display:none}
+.reel svg{width:84px;height:84px;padding:22px;border-radius:50%;background:var(--p-accent-bg);box-shadow:0 14px 34px -10px rgba(0,0,0,.7);transition:transform .3s var(--out)}
+.reel button:hover svg{transform:scale(1.07)}.reel button:focus-visible{outline:3px solid #F4DDAE;outline-offset:-6px}
+@media(max-width:640px){.reel svg{width:60px;height:60px;padding:16px}.gemrow{grid-template-columns:repeat(2,1fr)}}
 </style>
 <link rel="stylesheet" href="../../assets/glass.css?v=20261224c">
 </head>
@@ -129,6 +145,13 @@ body{--p-glow:#D9AE6B;--p-hero:radial-gradient(60% 80% at 85% 30%,rgba(217,174,1
 </section></div>
 
 <div class="rim"><dl class="meta box"><div><dt>Client</dt><dd>Aurelith Creative Lab</dd></div><div><dt>Type</dt><dd>Studio launch, brand and web</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Led by</dt><dd>Haytam Goayech, art director and project manager</dd></div><div><dt>Disciplines</dt><dd>Strategy, vision, branding, visuals, marketing</dd></div></dl></div>
+
+<div class="rim"><section class="chap box" id="film">
+  <div class="top"><p class="hl"><i>Brand film</i></p><h2>Four gems, four disciplines</h2></div>
+  <div class="in">
+    <div class="reel"><video src="../img/aurelith/aurelith-film.mp4" poster="../img/aurelith/film-poster.webp" width="1920" height="1080" preload="none" playsinline controls aria-label="Aurelith brand film, 46 seconds, music and on-screen text"></video><button type="button" hidden aria-label="Play the Aurelith film, 46 seconds, with sound"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div>
+  </div>
+</section></div>
 
 <div class="rim"><section class="chap box">
   <div class="top"><p class="hl"><i>The brief</i></p><h2>An abstract offer, made tangible</h2></div>
@@ -223,6 +246,14 @@ body{--p-glow:#D9AE6B;--p-hero:radial-gradient(60% 80% at 85% 30%,rgba(217,174,1
 </main>
 </div>
 <dialog class="lb" id="lb" aria-label="Image viewer"><button type="button" aria-label="Close">×</button><img alt=""><p></p></dialog>
+<script>
+/* Brand film: one large play button first, then the browser's own controls */
+(() => {
+  const v = document.querySelector('.reel video'), b = document.querySelector('.reel button');
+  v.controls = false; b.hidden = false;
+  b.addEventListener('click', () => { b.hidden = true; v.controls = true; v.focus(); v.play().catch(() => {}); });
+})();
+</script>
 <script src="../../assets/nav.js?v=20261224c" defer></script>
 <script src="../../assets/site.js?v=20261224c" defer></script>
 <script src="../../assets/glass.js?v=20261224c" defer></script>
