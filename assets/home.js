@@ -93,8 +93,8 @@ form.addEventListener('submit', async e => {
 
 /* Rotating 3D gems: the video holds colour on top and transparency below, joined with WebGL.
    Returns a function that paints the current video frame on the canvas, or null without WebGL. */
-const joined = (cv, v, keep = false) => {
-  const gl = cv.getContext('webgl', { premultipliedAlpha: true, antialias: false, preserveDrawingBuffer: keep });
+const joined = (cv, v) => {
+  const gl = cv.getContext('webgl', { premultipliedAlpha: true, antialias: false });
   if (!gl) return null;
   const part = (t, c) => { const s = gl.createShader(t); gl.shaderSource(s, c); gl.compileShader(s); return s; };
   const p = gl.createProgram();
@@ -214,13 +214,26 @@ if (!calm) {
   const dust = Array.from({ length: 70 }, () => ({ x: rnd(), y: rnd(), z: .4 + rnd() ** 2 * 1.6, a: rnd() * 6.3 }));
   const sparks = Array.from({ length: 46 }, () => ({ a: rnd() * 6.283, r: .5 + rnd() * .75, z: .6 + rnd() * 1.6, o: rnd() }));
 
-  /* The finished gem turns at the end */
-  let turn = null;
-  const loadTurn = () => {
-    const g = document.createElement('canvas'), v = document.createElement('video'), paint = joined(g, v, true);
-    turn = { g, v, ok: false, draw() { if (paint && v.readyState > 1) try { paint(); this.ok = true; } catch { this.ok = false; } } };
-    v.muted = v.loop = v.playsInline = true;
-    if (paint) v.src = 'img/gems/citrine-spin.mp4';
+  /* The finished gem turns at the end, on a layer of its own above the stone.
+     TURN is the video's frame measured in gem sizes, from the gem's top left corner at the first frame. */
+  const TURN = { x: -.1, y: -.02, w: 1.2, h: 1.04 };
+  const layer = document.createElement('canvas'), film = document.createElement('video'), paintTurn = joined(layer, film);
+  let turnOn = 0, painted = -1, box = '';
+  layer.className = 'turn'; layer.setAttribute('aria-hidden', 'true'); cv.after(layer);
+  film.muted = film.loop = film.playsInline = true; film.preload = 'auto';
+  const turnGem = (g, d, x, y, w, h) => {
+    if (!paintTurn) return;
+    if (g > .5 && !film.src) film.src = `img/process/citrine-turn-60${small ? '-s' : ''}.mp4`;
+    const want = g > 5.02;
+    if (want && film.paused && film.readyState > 2) film.play().catch(() => {});
+    if (want && film.readyState > 1 && film.currentTime !== painted) { painted = film.currentTime; try { paintTurn(); } catch { painted = -1; } }
+    turnOn = clamp(turnOn + (want && painted >= 0 ? d : -d) / 260);
+    if (!want && !turnOn && !film.paused) { film.pause(); film.currentTime = 0; painted = -1; }
+    layer.style.opacity = turnOn;
+    if (!turnOn) return;
+    const size = `${w * TURN.w}px ${h * TURN.h}px`;
+    if (size !== box) { box = size; [layer.style.width, layer.style.height] = size.split(' '); }
+    layer.style.transform = `translate3d(${x + w * TURN.x}px,${y + h * TURN.y}px,0)`;
   };
 
   let W = 0, H = 0, k = 1, small = false, at = 0, now = 0, on = false, step = -1;
@@ -228,7 +241,15 @@ if (!calm) {
   const glow = (x, y, r, col, o) => { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${col},${o})`); g.addColorStop(1, `rgba(${col},0)`); c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2); };
   const dot = (x, y, r) => { c.beginPath(); c.arc(x, y, r, 0, 6.3); c.fill(); };
 
-  const draw = g => {
+  /* Light rays are drawn once and then only turned */
+  const rays = document.createElement('canvas');
+  const drawRays = () => {
+    const R = 700, q = rays.getContext('2d'); rays.width = rays.height = R * 2; q.translate(R, R); q.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 12; i++) { const r = R * (.95 + .25 * Math.sin(i * 2.4)) / 1.2, w = .045 + .03 * Math.sin(i * 1.7), f = q.createRadialGradient(0, 0, R * .167, 0, 0, r); f.addColorStop(0, 'rgba(255,214,140,.05)'); f.addColorStop(1, 'rgba(255,214,140,0)'); q.fillStyle = f; q.rotate(Math.PI / 6); q.beginPath(); q.moveTo(0, 0); q.arc(0, 0, r, -w, w); q.fill(); }
+  };
+  drawRays();
+
+  const draw = (g, d) => {
     const t = now / 1000, up = io(span(g, -.25, .75)), scan = span(g, 1.05, 1.75), meas = span(g, 1, 1.15) * (1 - span(g, 1.95, 2.15)), brk = span(g, 2.05, 2.85), facet = span(g, 3.02, 3.75), fin = io(span(g, 4.05, 4.8)), show = out(span(g, 5.02, 5.55));
     c.setTransform(k, 0, 0, k, 0, 0); c.clearRect(0, 0, W, H);
     const size = (small ? Math.min(H * .41, W * .92) : Math.min(H * .7, W * .46)) * (1 + .1 * show), s = size / 725, cx = W * (small ? .5 : .56), cy = H * (small ? .42 : .53);
@@ -238,21 +259,19 @@ if (!calm) {
     glow(cx, cy, size * (.75 + .35 * show), '240,169,62', .07 + .1 * up + .1 * Math.sin(Math.PI * brk) + .12 * fin + .06 * show);
     if (show > 0) {
       c.save(); c.translate(cx, cy); c.rotate(t * .05); c.globalCompositeOperation = 'lighter';
-      for (let i = 0; i < 12; i++) { const r = size * (.95 + .25 * Math.sin(i * 2.4)) * show, w = .045 + .03 * Math.sin(i * 1.7), g2 = c.createRadialGradient(0, 0, size * .2, 0, 0, r); g2.addColorStop(0, `rgba(255,214,140,${.05 * show})`); g2.addColorStop(1, 'rgba(255,214,140,0)'); c.fillStyle = g2; c.rotate(Math.PI / 6); c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, r, -w, w); c.fill(); }
+      const r = size * 1.2 * show; c.globalAlpha = show; c.drawImage(rays, -r, -r, r * 2, r * 2);
       c.restore();
     }
 
     c.save(); c.translate(cx - 300 * s, cy - 362 * s + lift); c.scale(s, s);
     /* the gem inside, first dull and later polished */
     if (brk > 0) {
-      const spinIn = turn?.ok ? span(g, 5.05, 5.35) : 0;
       c.globalAlpha = span(brk, 0, .2);
       if (fin < 1) c.drawImage(dull, G.x, G.y, G.w, G.h);
       if (fin > 0) {
         const edge = G.y + G.h * 1.35 - fin * G.h * 1.75;
         c.save(); c.beginPath(); c.moveTo(-60, edge + 130); c.lineTo(660, edge - 130); c.lineTo(660, 900); c.lineTo(-60, 900); c.clip();
-        c.globalAlpha = 1 - spinIn ** 3; c.drawImage(gem, G.x, G.y, G.w, G.h);
-        if (spinIn) { c.globalAlpha = spinIn; const f = G.w / 341; c.drawImage(turn.g, G.x - 21 * f, G.y - 30 * f, 384 * f, 516 * f * (G.h / 464 / f)); }
+        if (turnOn < 1) c.drawImage(gem, G.x, G.y, G.w, G.h);
         c.restore();
         if (fin < 1) { c.save(); c.globalCompositeOperation = 'lighter'; c.strokeStyle = 'rgba(255,226,170,.85)'; c.shadowColor = '#F0A93E'; c.shadowBlur = 30; c.lineWidth = 3; c.beginPath(); c.moveTo(20, edge + 102); c.lineTo(580, edge - 102); c.stroke(); c.restore(); }
       }
@@ -280,6 +299,8 @@ if (!calm) {
     }
     if (brk < .5) { c.globalCompositeOperation = 'lighter'; c.globalAlpha = (.12 + .12 * Math.sin(t * 1.7)) * up + .9 * span(g, 1.8, 2.1) * (1 - span(brk, .1, .5)); c.drawImage(cracks, 0, 0, 600, 725); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; }
     c.restore();
+
+    turnGem(g, d, cx + (G.x - 300) * s, cy + (G.y - 362) * s + lift, G.w * s, G.h * s);
 
     /* the ground the stone is lifted from */
     const ground = 1 - io(span(g, .55, 1.15));
@@ -328,18 +349,16 @@ if (!calm) {
     at += (goal() - at) * (1 - Math.exp(-d / 110));
     const i = Math.min(N - 1, Math.floor(at + .02));
     if (i !== step) { step = i; says.forEach((li, j) => { li.classList.toggle('on', j === i); li.classList.toggle('past', j < i); }); tabs.forEach((b, j) => { b.className = j === i ? 'on' : j < i ? 'done' : ''; if (j === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); }); }
-    if (at > 3 && !turn) loadTurn();
-    if (turn) { if (at > 4.9) { if (turn.v.paused) turn.v.play().catch(() => {}); turn.draw(); } else if (!turn.v.paused) turn.v.pause(); }
-    draw(at);
+    draw(at, d);
   };
   addEventListener('resize', size); size();
-  const ready = () => { const was = on; on = seen; if (on && !was) { size(); at = goal(); requestAnimationFrame(frame); } if (!on) turn?.v.pause(); };
+  const ready = () => { const was = on; on = seen; if (on && !was) { size(); at = goal(); requestAnimationFrame(frame); } if (!on) film.pause(); };
   let seen = false, loaded = false;
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (loaded) ready(); }).observe(stage);
   new IntersectionObserver(([e], me) => {
     if (!e.isIntersecting) return;
     me.disconnect();
-    [raw.src, cracks.src, dull.src, gem.src] = ['img/gems/obsidian.webp', 'img/process/cracks.webp', 'img/process/citrine-dull.webp', 'img/gems/citrine.webp'];
+    [raw.src, cracks.src, dull.src, gem.src] = ['img/gems/obsidian.webp', 'img/process/cracks.webp', 'img/process/citrine-dull.webp', 'img/process/citrine.webp'];
     Promise.all([raw, cracks, dull, gem].map(i => i.decode())).then(() => { loaded = true; ready(); }, () => cut.classList.remove('live'));
   }, { rootMargin: '1600px' }).observe(stage);
 }

@@ -169,12 +169,13 @@ footer{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-cont
 
 /* From raw stone to ready: one stone is cut into a gem while the visitor scrolls. Without script or with reduced motion it is a plain list. */
 .cut{background:#0B0B0E;padding:104px var(--pad) 72px}
-.cut .stone{display:none}
+.cut :is(.stone,.turn){display:none}
 .cut .says{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px;margin-top:56px}
 .cut h3{font:400 var(--t3)/1.05 "Newsreader",Georgia,serif;letter-spacing:-.025em}
 .cut .says p{margin-top:12px;font-size:18px;color:#D8D0C6;text-wrap:pretty}.cut .says .get{color:#EEE8E1;font-size:16px}
 .cut.live{padding:0;overflow:clip;height:calc(var(--steps,6)*64vh + 100vh)}
 .cut.live .cstage{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:linear-gradient(rgba(11,11,14,.45),rgba(11,11,14,.6)),url(../img/home/sky.webp) 50% 50%/cover}
+.cut.live .turn{display:block;position:absolute;left:0;top:0;opacity:0;pointer-events:none;will-change:transform}
 .cut.live .stone{display:block;position:absolute;inset:0;width:100%;height:100%}
 .cut.live .hl{position:absolute;white-space:nowrap;top:124px;left:var(--pad)}
 .cut.live .says{position:absolute;left:var(--pad);bottom:72px;width:min(350px,29vw);margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:0;align-items:end}
