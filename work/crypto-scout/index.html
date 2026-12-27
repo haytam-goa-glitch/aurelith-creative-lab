@@ -87,17 +87,17 @@
 <link rel="icon" href="../../img/favicon-white.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..820&amp;family=Montserrat:wght@500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&amp;display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&amp;family=Geist+Mono:wght@400&amp;display=swap">
-<link rel="stylesheet" href="../../assets/home.css?v=20261224c">
-<link rel="stylesheet" href="../../assets/site.css?v=20261224c">
-<link rel="stylesheet" href="../../work/work.css?v=20261224c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,820&amp;family=Montserrat:wght@400..800&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300&amp;family=Geist+Mono:wght@300..400&amp;display=swap">
+<link rel="stylesheet" href="../../assets/home.css?v=20261227f">
+<link rel="stylesheet" href="../../assets/site.css?v=20261227f">
+<link rel="stylesheet" href="../../work/work.css?v=20261227f">
 <script src="../../assets/pages.js?v=20261224c"></script>
 <style>
 body{--p-glow:#5B6AFF;--p-hero:radial-gradient(50% 70% at 20% 0%,rgba(91,106,255,.35),transparent 70%),radial-gradient(40% 60% at 100% 100%,rgba(140,80,220,.25),transparent 70%),linear-gradient(160deg,#121733,#0C0F1E 60%);--p-hero-ink:#E6EBFF;
---p-head:"Geist",sans-serif;--p-head-w:300;--p-head-ls:-.02em;--p-body:"Geist",sans-serif;--p-accent:#7FB8FF;
+--p-head:"Geist",sans-serif;--p-head-w:300;--p-head-ls:-.02em;--p-accent:#7FB8FF;
 --p-surface:linear-gradient(160deg,#151A36,#0E1124);--p-text:#C9D1EE;--p-surface-2:#0B0D1A;--p-text-2:#C9D1EE;--p-accent-bg:linear-gradient(120deg,#4560F0,#7452F5);--p-on-accent:#fff;
---p-r:16px;--p-line:rgba(130,150,255,.16);--p-tile:rgba(255,255,255,.03);--p-lbl:400 .75rem/1.5 "Geist Mono",monospace;--p-lbl-ls:.24em;--p-shadow:0 24px 50px -28px rgba(5,8,30,.9)}
+--p-r:16px;--p-line:rgba(130,150,255,.16);--p-tile:rgba(255,255,255,.03);--p-shadow:0 24px 50px -28px rgba(5,8,30,.9)}
 .pc h3,.pc h4{color:#F1F4FF}
 .pc .lbl{color:#8EC9FF}
 .pc.accent .lbl{color:#fff}
@@ -107,15 +107,15 @@ body{--p-glow:#5B6AFF;--p-hero:radial-gradient(50% 70% at 20% 0%,rgba(91,106,255
 .p-hero h1{font-size:clamp(2.6rem,5.4vw,4.6rem)}
 .p-hero .visual img{filter:brightness(1.2);-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 78%,transparent),linear-gradient(transparent,#000 9%,#000 84%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 9%,#000 78%,transparent),linear-gradient(transparent,#000 9%,#000 84%,transparent);mask-composite:intersect;width:100%;height:auto;max-height:none}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:1.4rem}
-.tags span{font:400 .75rem "Geist Mono",monospace;padding:.4rem .8rem;border-radius:999px;border:1px solid rgba(130,150,255,.3);background:rgba(79,107,255,.12)}
+.tags span{font:500 .75rem var(--body);padding:.4rem .8rem;border-radius:999px;border:1px solid rgba(130,150,255,.3);background:rgba(79,107,255,.12)}
 .weights{display:grid;gap:12px;margin-top:1rem}
 .weights div{display:grid;grid-template-columns:110px 1fr 44px;align-items:center;gap:12px;font-size:.88rem}
 .weights i{height:6px;border-radius:6px;background:linear-gradient(90deg,#38E1C6,#7FB8FF);width:var(--w)}
-.weights span:last-child{font-family:"Geist Mono";text-align:right}
+.weights span:last-child{font-variant-numeric:tabular-nums;text-align:right}
 .score{display:grid;place-items:center;width:120px;height:120px;border-radius:50%;margin:0 auto 1rem;border:6px solid rgba(56,225,198,.25);border-top-color:#38E1C6;border-right-color:#38E1C6;font:300 2.8rem Geist;color:#fff}
 .mono{font-family:"Geist Mono",monospace}
 .cmp{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:.8rem}
-.cmp th{font:400 .75rem "Geist Mono";letter-spacing:.08em;text-transform:uppercase;text-align:left;color:#8EC9FF;padding:.6rem .4rem;border-bottom:1px solid rgba(130,150,255,.2)}
+.cmp th{font:600 .75rem var(--body);letter-spacing:.08em;text-transform:uppercase;text-align:left;color:#8EC9FF;padding:.6rem .4rem;border-bottom:1px solid rgba(130,150,255,.2)}
 .cmp td{padding:.7rem .4rem;border-bottom:1px solid rgba(130,150,255,.1);vertical-align:top}
 .cmp td:first-child{color:#F1F4FF}.cmp td:last-child{color:#BFF5EA}
 .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:1rem}
@@ -196,7 +196,7 @@ body{--p-glow:#5B6AFF;--p-hero:radial-gradient(50% 70% at 20% 0%,rgba(91,106,255
   <div class="in">
     <div class="bento">
       <div class="pc accent span-4"><span class="lbl">The promise</span><p class="quote" style="font-weight:300">Hours of tab-switching, replaced by one ranked list with the reasoning attached.</p></div>
-      <div class="pc span-8"><span class="lbl">Running nonstop</span><h3>Five kinds of evidence, around the clock</h3><p>Market, safety, token data, wallets and social attention, from DexScreener, GoPlus, RugCheck, Jupiter, Helius and X, plus candles built in-house.</p><div class="nums"><div><b>~350</b><span class="mono">pipeline jobs / hour</span></div><div><b>24/7</b><span class="mono">scanning and scoring</span></div><div><b>4</b><span class="mono">weighted factors</span></div></div><p style="margin-top:1rem"><b>Next:</b> RugCheck and Jupiter evidence inside the score, Reddit and more social sources, holder-cluster checks, more Telegram recipients.</p></div>
+      <div class="pc span-8"><span class="lbl">Running nonstop</span><h3>Five kinds of evidence, around the clock</h3><p>Market, safety, token data, wallets and social attention, from DexScreener, GoPlus, RugCheck, Jupiter, Helius and X, plus candles built in-house.</p><div class="nums"><div><b>~350</b><span>pipeline jobs / hour</span></div><div><b>24/7</b><span>scanning and scoring</span></div><div><b>4</b><span>weighted factors</span></div></div><p style="margin-top:1rem"><b>Next:</b> RugCheck and Jupiter evidence inside the score, Reddit and more social sources, holder-cluster checks, more Telegram recipients.</p></div>
     </div>
   </div>
 </section></div>
