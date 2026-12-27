@@ -216,7 +216,7 @@ if (!calm) {
 
   /* The finished gem turns at the end, on a layer of its own above the stone.
      TURN is the video's frame measured in gem sizes, from the gem's top left corner at the first frame. */
-  const TURN = { x: -.1, y: -.02, w: 1.2, h: 1.04 };
+  const TURN = { x: -.0128, y: -.0104, w: 1.0273, h: 1.0382 };
   const layer = document.createElement('canvas'), film = document.createElement('video'), paintTurn = joined(layer, film);
   let turnOn = 0, painted = -1, box = '';
   layer.className = 'turn'; layer.setAttribute('aria-hidden', 'true'); cv.after(layer);
