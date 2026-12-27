@@ -131,7 +131,7 @@ footer{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-cont
 .duo{min-height:0}.duo .txt{padding:46px var(--pad)}.duo .mark{margin-bottom:28px;height:40px}.duo .ring{height:56px}
 .cry .txt{padding-bottom:16px}.cry .pic{height:auto;min-height:360px}.cry .pic img{top:0;left:12px;width:108%}
 .vau .pic{height:clamp(350px,62vw,560px)}.vau .pic img,.vau .pic .loop{-webkit-mask:linear-gradient(#000 90%,transparent);mask:linear-gradient(#000 90%,transparent)}.vau .txt{padding-top:16px}
-.more{grid-template-columns:minmax(0,1fr);gap:14px;padding-block:32px}.more a{display:flex;gap:18px;align-items:center}.more img{width:128px;flex:none;border-radius:14px}.more span{margin:0}.por{aspect-ratio:5/4!important}
+.more{grid-template-columns:minmax(0,1fr);gap:14px;padding-block:32px}.more a{display:flex;gap:18px;align-items:center}.more img{width:128px;flex:none;border-radius:14px}.more span{margin:0}
 .serv,.stu{padding-block:60px 28px}.pick{margin-top:32px;gap:24px}.pick label{min-height:68px;flex:none}.serv{padding-inline:16px}
 .stage article{padding:26px 20px;grid-template-columns:minmax(0,1fr)}.gem{width:52%;margin:0 auto}
 .proc{padding:60px var(--pad) 60vw}.proc ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 20px;margin-top:36px}.proc ol::before,.proc ol::after{display:none}.proc li{padding-top:20px;border-top:1px solid rgba(243,215,176,.4)}
@@ -154,9 +154,8 @@ footer{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-cont
 .lead,.way span,.proc li p,.ch p,.stage p{text-wrap:pretty}.con .lead{max-width:24em;text-wrap:balance}
 @media (max-width:900px){.hero{padding-top:104px}.con{background:linear-gradient(0deg,#0D0D0F 6%,rgba(11,10,12,.86) 40%,rgba(11,10,12,.8)),url(../img/home/contact.webp) 88% 0/cover}.way{font-size:15px;padding-inline:16px}.menu .btn{padding:7px 7px 7px 20px}.pick label{min-height:64px;font-size:22px}}
 
-/* The studio box holds a turning obsidian until the portrait is ready */
-.por{aspect-ratio:4/5;background:radial-gradient(60% 50% at 50% 52%,rgba(217,174,107,.34),transparent),#0D0D0F;overflow:hidden}.por .gem{--g:transparent;width:72%}
-.por .gem canvas{inset:auto;left:-9%;top:-7.6%;width:118%;height:115.2%}
+/* The studio box holds the founder portrait, never wider than half its pixels so it stays sharp */
+.por{aspect-ratio:4/5;width:100%;max-width:543px;background:#0D0D0F;overflow:hidden}.por img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
 #about{position:absolute;top:0}
 .skip{position:fixed;left:16px;top:-60px;z-index:40;padding:.7rem 1rem;border-radius:99px;background:#0D0D0F;color:#EEE8E1;font:400 15px/1.4 "Inter",sans-serif}.skip:focus{top:16px}
 /* Jumps stop clear of the floating menu */
