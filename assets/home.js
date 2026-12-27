@@ -323,7 +323,7 @@ if (!calm) {
       c.strokeRect(l, top, r - l, bot - top); c.beginPath(); c.arc(cx, cy, size * .47, -1.57, -1.57 + 6.283 * scan); c.stroke(); c.beginPath(); c.arc(cx, cy + size * .12, size * .28, 1.57, 1.57 + 6.283 * scan); c.stroke(); c.setLineDash([]);
       c.fillStyle = '#F3D7B0'; for (const [x, z] of [[l, top], [r, top], [l, bot], [r, bot]]) c.fillRect(x - 3, z - 3, 6, 6);
       if (scan < 1) { const b = c.createLinearGradient(0, y - 70, 0, y); b.addColorStop(0, 'rgba(240,169,62,0)'); b.addColorStop(1, 'rgba(240,169,62,.22)'); c.fillStyle = b; c.fillRect(l, Math.max(top, y - 70), r - l, Math.min(70, y - top)); c.strokeStyle = '#FFE2AE'; c.shadowColor = '#F0A93E'; c.shadowBlur = 16; c.lineWidth = 2; c.beginPath(); c.moveTo(l - 12, y); c.lineTo(r + 12, y); c.stroke(); c.shadowBlur = 0; }
-      c.font = `500 ${small ? 14 : 16}px Inter,sans-serif`; c.textBaseline = 'middle'; c.lineWidth = 1;
+      c.font = `500 ${small ? 14 : 16}px Montserrat,sans-serif`; c.textBaseline = 'middle'; c.lineWidth = 1;
       [['Idea', .22, 1], ['Market', .5, -1], ['Resources', .8, 1]].forEach(([word, u, side]) => {
         const q = out(span(io(scan), u, u + .16)); if (!q) return;
         const ly = top + (bot - top) * u, x0 = cx + side * size * .14, wide = c.measureText(word).width + 28, edgeX = side > 0 ? Math.min(r + (small ? -wide * .5 : 18), W - wide - 8) : Math.max(l - (small ? -wide * .5 : 18), wide + 8);

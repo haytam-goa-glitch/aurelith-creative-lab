@@ -1,10 +1,10 @@
 /* Aurelith case studies. The frame comes from assets/home.css and assets/site.css.
-   Each page sets its project's own colours and fonts as --p-* on body. */
+   Each page sets its project's own colours and title font as --p-* on body; text and labels stay in the site's font. */
 .bento,.gallery{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap)}
 .span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-7{grid-column:span 7}.span-6{grid-column:span 6}.span-5{grid-column:span 5}.span-4{grid-column:span 4}.span-3{grid-column:span 3}
 
 /* First box in the project's own colours */
-.p-hero{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;gap:24px 40px;align-items:center;min-height:min(880px,max(720px,calc(100vh - 28px)));padding:104px var(--pad) 48px;background:var(--p-hero);color:var(--p-hero-ink);font-family:var(--p-body)}
+.p-hero{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;gap:24px 40px;align-items:center;min-height:min(880px,max(720px,calc(100vh - 28px)));padding:104px var(--pad) 48px;background:var(--p-hero);color:var(--p-hero-ink);font-family:var(--body)}
 .p-hero .logo{max-height:70px;width:auto;margin-bottom:24px}
 .p-hero h1{font-family:var(--p-head);font-weight:var(--p-head-w,700);letter-spacing:var(--p-head-ls,0);line-height:1.02;text-transform:var(--p-head-tt,none);font-size:clamp(2.2rem,5vw,4.6rem);text-wrap:balance}
 .p-hero h1.hl{font-family:"Newsreader",Georgia,serif;font-weight:400;letter-spacing:-.035em;text-transform:none;margin-top:16px;font-size:var(--t1);line-height:.94}
@@ -27,19 +27,19 @@
 .chap.ivory{background:radial-gradient(60% 50% at 90% 10%,#FBF8F4,transparent),var(--ivory)}.ivory h2{color:var(--ink)}
 .given{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px}
 .given p{color:#57514A}.given h3{margin-top:8px;max-width:15em;font:400 var(--t5)/1.25 "Newsreader",Georgia,serif;letter-spacing:-.015em}
-.given dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:24px;padding:16px 0;border-top:1px solid rgba(13,13,15,.16)}.given dt{font-weight:600}.given dd{color:#3E3933}
+.given dl>div{display:grid;grid-template-columns:minmax(5.7em,1fr) minmax(0,3fr);gap:24px;padding:16px 0;border-top:1px solid rgba(13,13,15,.16)}.given dt{font-weight:600}.given dd{color:#3E3933}
 
 /* Next project */
 .nxt{min-height:460px;background:rgba(20,19,25,.82)}.nxt .txt{padding-block:56px}.nxt .txt h2{margin-top:12px}.nxt .btn{margin-top:28px}
 .nxt .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
 /* Project-owned cards */
-.pc{position:relative;border-radius:var(--p-r,22px);overflow:hidden;padding:clamp(22px,2.6vw,34px);background:var(--p-surface);color:var(--p-text);font-family:var(--p-body);border:1px solid var(--p-line,transparent);box-shadow:var(--p-shadow,0 20px 40px -28px rgba(0,0,0,.4))}
+.pc{position:relative;border-radius:var(--p-r,22px);overflow:hidden;padding:clamp(22px,2.6vw,34px);background:var(--p-surface);color:var(--p-text);font-family:var(--body);border:1px solid var(--p-line,transparent);box-shadow:var(--p-shadow,0 20px 40px -28px rgba(0,0,0,.4))}
 .pc.alt{background:var(--p-surface-2);color:var(--p-text-2)}
 .pc.accent{background:var(--p-accent-bg);color:var(--p-on-accent)}
 .pc h3{font-family:var(--p-head);font-weight:var(--p-head-w,700);letter-spacing:var(--p-head-ls,0);text-transform:var(--p-head-tt,none);font-size:clamp(1.3rem,2.1vw,1.8rem);line-height:1.1;margin-bottom:.8rem}
 .pc h4{font-family:var(--p-head);font-weight:var(--p-head-w,700);text-transform:var(--p-head-tt,none);letter-spacing:var(--p-head-ls,0);font-size:1.08rem;margin-bottom:.35rem}
-.pc .lbl{font:var(--p-lbl,600 .75rem/1.5 var(--p-body));letter-spacing:var(--p-lbl-ls,.18em);text-transform:uppercase;color:var(--p-accent);display:block;margin-bottom:.6rem}
+.pc .lbl{font:600 .75rem/1.5 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--p-accent);display:block;margin-bottom:.6rem}
 .pc.accent .lbl{color:inherit}
 .pc p+p{margin-top:.7rem}
 .pc ul{list-style:none;display:grid;gap:.55rem;margin-top:.8rem}
@@ -81,7 +81,7 @@ dialog.lb{font-family:var(--body);border:0;padding:0;background:transparent;max-
 dialog.lb::backdrop{background:rgba(8,8,10,.86);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 dialog.lb img{max-width:100%;max-height:86vh;border-radius:14px;margin:auto}
 dialog.lb p{color:#F1ECE6;text-align:center;font-size:.9rem;margin-top:.6rem}
-dialog.lb button{position:fixed;top:18px;right:18px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(13,13,15,.7);color:#fff;font-size:1.3rem;cursor:pointer}
+dialog.lb button{font-family:inherit;position:fixed;top:18px;right:18px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(13,13,15,.7);color:#fff;font-size:1.3rem;cursor:pointer}
 
 dialog.lb[open]{animation:lb-in .35s var(--out)}
 dialog.lb[open]::backdrop{animation:fade .3s ease-out}

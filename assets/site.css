@@ -1,6 +1,6 @@
 /* Aurelith: Our work, case study and FAQ pages. Loads after home.css, which holds the
    frame (galaxy, boxes, menu, buttons, headlines, size scale) shared with the home page. */
-:root{--gap:16px;--citrine:#D9AE6B;--amethyst:#A08FCB;--sapphire:#809EBA;--emerald:#7CA693;--citrine-ink:#85601F;--head:"Montserrat",sans-serif;--body:"Inter",system-ui,sans-serif}
+:root{--gap:16px;--citrine:#D9AE6B;--amethyst:#A08FCB;--sapphire:#809EBA;--emerald:#7CA693;--citrine-ink:#85601F}
 ::selection{background:rgba(217,174,107,.38);color:inherit}
 .pg h4,.pg figure,.pg blockquote,.pg dt{margin:0}
 .night{background:rgba(20,19,25,.78)}

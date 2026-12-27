@@ -77,11 +77,10 @@
 <link rel="icon" href="../../img/favicon-white.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..820&amp;family=Montserrat:wght@500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&amp;display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&amp;display=swap">
-<link rel="stylesheet" href="../../assets/home.css?v=20261224c">
-<link rel="stylesheet" href="../../assets/site.css?v=20261224c">
-<link rel="stylesheet" href="../../work/work.css?v=20261224c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,820&amp;family=Montserrat:wght@400..800&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="../../assets/home.css?v=20261227f">
+<link rel="stylesheet" href="../../assets/site.css?v=20261227f">
+<link rel="stylesheet" href="../../work/work.css?v=20261227f">
 <script src="../../assets/pages.js?v=20261224c"></script>
 <style>
 @font-face{font-family:Anton;src:url(../fonts/anton-latin-400-normal.woff2) format("woff2");font-display:swap}
@@ -90,10 +89,10 @@
 @font-face{font-family:Fraunces;font-weight:500;src:url(../fonts/fraunces-latin-500-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Bricolage;font-weight:800;src:url(../fonts/bricolage-grotesque-latin-800-normal.woff2) format("woff2");font-display:swap}
 body{--p-glow:#F02864;--p-hero:radial-gradient(45% 60% at 100% 100%,rgba(255,120,30,.75),transparent 70%),radial-gradient(40% 50% at 0% 0%,rgba(240,40,100,.35),transparent 70%),linear-gradient(150deg,#260868,#0A0219 70%);--p-hero-ink:#FFF1E0;
---p-head:"Anton",sans-serif;--p-head-w:400;--p-head-ls:.01em;--p-head-tt:uppercase;--p-body:"Outfit",sans-serif;--p-accent:#FF781E;
+--p-head:"Anton",sans-serif;--p-head-w:400;--p-head-ls:.01em;--p-head-tt:uppercase;--p-accent:#FF781E;
 --p-surface:radial-gradient(70% 80% at 100% 100%,rgba(255,120,30,.28),transparent 70%),linear-gradient(150deg,#2A0D6E,#12052E);--p-text:#EADCF5;--p-surface-2:#FFF1E0;--p-text-2:#2A0D3E;
 --p-accent-bg:linear-gradient(120deg,#FF842E,#F6467A);--p-on-accent:#25083A;--p-r:24px;--p-line:rgba(255,255,255,.08);--p-tile:rgba(255,255,255,.06);
---p-lbl:400 .78rem/1.4 "Dela Gothic One",sans-serif;--p-lbl-ls:.06em;--p-quote:"Fraunces",serif}
+--p-quote:"Fraunces",serif}
 .pc{font-size:.95rem}
 .pc h3{background:linear-gradient(180deg,#FFD9A8,#FF8A2E);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:clamp(1.6rem,2.8vw,2.4rem)}
 .pc.alt h3{background:none;color:#2A0D3E}.pc.alt .lbl{color:#C4164C}
@@ -102,20 +101,20 @@ body{--p-glow:#F02864;--p-hero:radial-gradient(45% 60% at 100% 100%,rgba(255,120
 .p-hero{grid-template-columns:1.1fr .9fr}
 .p-hero h1{margin-top:14px}
 .p-hero .visual{align-self:center}
-.p-hero .eyebrow{font:italic 400 1.05rem Fraunces;opacity:.9}
+.p-hero .eyebrow{font:500 1rem var(--body);opacity:.9}
 .p-hero h1{font-size:clamp(4rem,10vw,8rem);line-height:.9;background:linear-gradient(180deg,#FFE3BD,#FF8A2E);-webkit-background-clip:text;background-clip:text;color:transparent}
 .p-hero .visual .ring{position:relative;width:min(400px,90%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,#C04BFF,#7A1FD6 70%);box-shadow:0 0 0 10px rgba(255,241,224,.85),0 40px 80px -20px rgba(0,0,0,.6);display:grid;place-items:center;margin:auto}
 .p-hero .visual .ring img{width:82%;max-height:none;filter:drop-shadow(0 20px 20px rgba(0,0,0,.35))}
 .p-hero .sticker{position:absolute;right:4%;bottom:10%;transform:rotate(-8deg);padding:.5rem 1rem;border-radius:10px;background:#FFD84D;color:#2A0D3E;font:400 1.1rem "Dela Gothic One";box-shadow:0 8px 0 #E0A800}
 .hash{display:flex;gap:8px;margin-top:1.4rem;flex-wrap:wrap}
-.hash span{padding:.4rem .9rem;border-radius:999px;font:800 .8rem Bricolage;background:#FF781E;color:#2A0D3E}
+.hash span{padding:.4rem .9rem;border-radius:999px;font:700 .8rem var(--body);background:#FF781E;color:#2A0D3E}
 .hash span+span{background:#FFF1E0}
 .lists{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap)}
 .pl{border-radius:22px;padding:18px;color:#FFF1E0;min-height:260px;display:flex;flex-direction:column;gap:.6rem}
 .pl img{height:110px;width:auto;object-fit:contain;margin:0 auto .4rem}
 .pl h4{font:400 1.05rem Anton;letter-spacing:.02em;text-transform:uppercase}
 .pl p{font-size:.875rem}
-.pl q{margin-top:auto;font:italic 400 1rem Fraunces}
+.pl q{margin-top:auto;font:600 .9rem/1.4 var(--body)}
 .faces{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 14px;margin-top:1.2rem}
 .faces img{width:100%;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
 .thumbs{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
@@ -123,7 +122,7 @@ body{--p-glow:#F02864;--p-hero:radial-gradient(45% 60% at 100% 100%,rgba(255,120
 .tl{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:1rem}
 .tl div{border-top:3px solid #FF781E;padding-top:.6rem;font-size:.84rem}
 .tl b{display:block;font:400 1.3rem Anton;color:#FF8A2E}
-.tl strong{display:block;font:800 .75rem Bricolage;letter-spacing:.04em;text-transform:uppercase;color:#FFF1E0;margin-bottom:.2rem}
+.tl strong{display:block;font:700 .75rem var(--body);letter-spacing:.04em;text-transform:uppercase;color:#FFF1E0;margin-bottom:.2rem}
 @media(max-width:980px){.p-hero{grid-template-columns:1fr}.lists{grid-template-columns:repeat(2,1fr)}.thumbs{grid-template-columns:repeat(4,1fr)}.tl{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:640px){.faces{grid-template-columns:repeat(3,1fr)}.tl{grid-template-columns:repeat(2,1fr)}}
 </style>
