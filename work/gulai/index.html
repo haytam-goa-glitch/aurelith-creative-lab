@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GulAi · Health app design case study · Aurelith</title>
-<meta name="description" content="GulAi medicine tracker and AI health assistant: product strategy, identity and pitch deck by Aurelith Creative Lab.">
+<meta name="description" content="GulAi, a mobile medicine tracker guided by Gula, the ancient goddess of healing: strategy, identity and pitch deck by Aurelith Creative Lab.">
 <meta name="theme-color" content="#0D0D0F">
 <!-- SEO:start -->
 <link rel="canonical" href="https://aurelithcreativelab.com/work/gulai/">
@@ -15,13 +15,13 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://aurelithcreativelab.com/work/gulai/">
 <meta property="og:title" content="GulAi · Health app design case study · Aurelith">
-<meta property="og:description" content="GulAi medicine tracker and AI health assistant: product strategy, identity and pitch deck by Aurelith Creative Lab.">
+<meta property="og:description" content="GulAi, a mobile medicine tracker guided by Gula, the ancient goddess of healing: strategy, identity and pitch deck by Aurelith Creative Lab.">
 <meta property="og:image" content="https://aurelithcreativelab.com/img/og/gulai.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="GulAi · Health app design case study · Aurelith">
-<meta name="twitter:description" content="GulAi medicine tracker and AI health assistant: product strategy, identity and pitch deck by Aurelith Creative Lab.">
+<meta name="twitter:description" content="GulAi, a mobile medicine tracker guided by Gula, the ancient goddess of healing: strategy, identity and pitch deck by Aurelith Creative Lab.">
 <meta name="twitter:image" content="https://aurelithcreativelab.com/img/og/gulai.jpg">
 <script type="application/ld+json">
 {
@@ -33,7 +33,7 @@
    "url": "https://aurelithcreativelab.com/work/gulai/",
    "name": "GulAi",
    "headline": "GulAi · Health app design case study · Aurelith",
-   "description": "GulAi medicine tracker and AI health assistant: product strategy, identity and pitch deck by Aurelith Creative Lab.",
+   "description": "GulAi, a mobile medicine tracker guided by Gula, the ancient goddess of healing: strategy, identity and pitch deck by Aurelith Creative Lab.",
    "image": "https://aurelithcreativelab.com/img/og/gulai.jpg",
    "genre": "Product design",
    "creator": {
@@ -93,14 +93,22 @@ body{--p-glow:#4FD1C5;--p-hero:radial-gradient(50% 70% at 78% 40%,rgba(79,209,19
 .p-hero .brand{display:flex;align-items:center;gap:12px;margin-bottom:1.6rem;font:600 2rem Poppins;color:#1D6F73}
 .p-hero .brand img{height:56px;width:auto}
 .p-hero .rule2{width:40px;height:3px;border-radius:3px;background:#4FD1C5;margin-top:1.2rem}
-.p-hero .visual img{position:relative;filter:drop-shadow(0 34px 34px rgba(29,111,115,.32))}
-.p-hero .visual::before{content:"";position:absolute;left:50%;top:50%;width:min(400px,86%);aspect-ratio:1;border-radius:50%;translate:-50% -50%;background:linear-gradient(160deg,rgba(168,240,212,.75),rgba(79,209,197,.55) 55%,rgba(110,205,240,.6))}
+.p-hero .visual img{position:relative;max-height:680px}
+.p-hero{padding-bottom:0}.p-hero>div:not(.visual,.crumb){padding-bottom:48px}.p-hero .visual{place-items:end center}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:1rem}
 .steps div{padding:18px;border-radius:16px;background:#F3FCFE;border:1px solid #D9F1F3}
 .steps b{display:block;font:600 1.6rem Poppins;color:#1D6F73}
 .pill{display:inline-block;margin:.25rem .2rem 0 0;padding:.35rem .9rem;border-radius:999px;border:1px solid #BFE9EC;color:#1D6F73;font-size:.8rem}
 .pill.on{background:#1D6F73;color:#fff;border-color:#1D6F73}
-@media(max-width:640px){.steps{grid-template-columns:1fr}}
+.lore{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:0 40px;align-items:end;padding-bottom:0;background:linear-gradient(140deg,#1D6F73,#0F4549);color:#EAFBFF}
+.bento>.lore{display:grid}
+.bento>.lore>img{width:100%;max-width:400px;max-height:none;height:auto;margin:auto auto 0}.lore>div{align-self:center;padding-bottom:34px}.lore .lbl{color:#A8F0D6}.lore h3{font-size:clamp(1.8rem,3.4vw,2.8rem)}
+.lore .pairs{display:grid;gap:0;margin-top:1.6rem}.pairs>div{display:grid;grid-template-columns:1fr 1fr;gap:8px 28px;padding:14px 0;border-top:1px solid rgba(234,251,255,.25)}.pairs dt{color:#BFE9EC}.pairs dd{font-weight:600}
+.lore .src{font-size:.8rem;margin-top:1rem;color:#BFE9EC}.src a{text-decoration:underline;text-underline-offset:3px}
+.phones{grid-template-columns:repeat(5,minmax(0,1fr))}.gallery.phones a{aspect-ratio:399/836;border-radius:0;background:none;outline:0;box-shadow:none;overflow:visible}.phones a:focus-visible{outline:2px solid #4FD1C5!important;outline-offset:6px;border-radius:24px}.gallery.phones a::after{content:none}.gallery.phones img{object-fit:contain}
+.note{margin-top:20px;font-size:14px;color:#B9B1A7}
+@media(max-width:980px){.phones{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.steps,.lore{grid-template-columns:1fr}.bento>.lore>img{order:2;max-width:280px}.pairs>div{grid-template-columns:1fr}.phones{grid-template-columns:repeat(2,minmax(0,1fr))}.phones figure:last-child{grid-column:1/-1;width:calc(50% - 6px);margin-inline:auto}.p-hero>div:not(.visual,.crumb){padding-bottom:0}}
 </style>
 <link rel="stylesheet" href="../../assets/glass.css?v=20261224c">
 </head>
@@ -128,21 +136,32 @@ body{--p-glow:#4FD1C5;--p-hero:radial-gradient(50% 70% at 78% 40%,rgba(79,209,19
         <div class="brand"><img src="../img/gulai/drop.webp" alt="" width="200" height="284">GulAi</div>
         <h1 id="h1">Smart Care.<br><em>Every Time.</em></h1>
         <div class="rule2"></div>
-        <p>An intelligent medication companion with an AI health assistant, built to help people take the right medicine at the right time.</p>
+        <p>A mobile medicine tracker for your daily doses, guided by Gula, the ancient goddess of healing.</p>
       </div>
-      <div class="visual"><img src="../img/gulai/phone-cut.webp" alt="GulAi home screen on a phone" width="797" height="1422"></div>
+      <div class="visual"><img src="../img/gulai/gula.webp" alt="Illustration of Gula, goddess of healing, holding the GulAi drop, with her dog beside her" width="1204" height="1400"></div>
 </section></div>
 
-<div class="rim"><dl class="meta box"><div><dt>Client</dt><dd>GulAi</dd></div><div><dt>Type</dt><dd>Medicine tracker and AI health app</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Led by</dt><dd>Haytam Goayech, art director and project manager</dd></div><div><dt>Disciplines</dt><dd>Strategy, vision, branding, visuals, marketing</dd></div></dl></div>
+<div class="rim"><dl class="meta box"><div><dt>Client</dt><dd>GulAi</dd></div><div><dt>Type</dt><dd>Mobile medicine tracker with an AI guide</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Led by</dt><dd>Haytam Goayech, art director and project manager</dd></div><div><dt>Disciplines</dt><dd>Strategy, vision, branding, visuals, marketing</dd></div></dl></div>
 
 <div class="rim"><section class="chap box">
-  <div class="top"><p class="hl"><i>The brief</i></p><h2>Medicines are easy to forget</h2></div>
+  <div class="top"><p class="hl"><i>The brief</i></p><h2>A daily dose, without the guesswork</h2></div>
   <div class="in">
     <div class="bento">
-      <div class="pc span-12"><span class="lbl">The problem</span><h3>Easy to forget, hard to understand</h3><div class="trio">
-        <div><h4>Missed and doubled doses</h4><p>Busy days and shifting schedules make it easy to skip a dose, or take one twice.</p></div>
-        <div><h4>Questions with no one to ask</h4><p>What is this pill for? Can I take it with food? The questions come after the pharmacy closes.</p></div>
-        <div><h4>No view of the whole picture</h4><p>Notes, boxes and paper leaflets are scattered, so nobody sees how the routine is going.</p></div></div></div>
+      <div class="pc span-12"><span class="lbl">The problem</span><h3>A daily routine leaves small questions behind</h3><div class="trio">
+        <div><h4>“Did I already take it?”</h4><p>One dose looks like the next, and yesterday looks like today.</p></div>
+        <div><h4>“Was it before or after food?”</h4><p>Each medicine comes with its own time and its own instructions.</p></div>
+        <div><h4>“How did my week go?”</h4><p>Without a record, a routine is only a feeling.</p></div></div></div>
+    </div>
+  </div>
+</section></div>
+
+<div class="rim"><section class="chap box">
+  <div class="top"><p class="hl"><i>The guide</i></p><h2>Meet Gula, the hero of the app</h2></div>
+  <div class="in">
+    <div class="bento">
+      <div class="pc lore span-12"><img src="../img/gulai/gula-portrait.webp" alt="Gula with the GulAi drop glowing above her hands" width="792" height="1100" loading="lazy"><div><span class="lbl">The lore of GulAi</span><h3>An ancient healer, now a daily guide</h3><p>In Sumerian and Babylonian antiquity, Gula was the Azugallatu, the Great Physician, honoured as the patroness of healing remedies and restorative health. She gave the app its name, and in GulAi she is the assistant who guides you as you track your medicine.</p>
+        <dl class="pairs"><div><dt>The Great Physician, asked for help with healing</dt><dd>Ask Gula, a companion one tap away</dd></div><div><dt>A dog sits at her feet in ancient carvings</dt><dd>Reminders that stay by you, with a gentle prompt after 30 minutes</dd></div><div><dt>Patroness of remedies and restorative health</dt><dd>Plain explanations of terms, timing and the art of steady routine</dd></div></dl>
+        <p class="src">History: <a href="https://oracc.museum.upenn.edu/amgg/listofdeities/gulaninkarrak/index.html" rel="noopener" target="_blank">Oracc, Gula/Ninkarrak</a>. The pairing with app features is our storytelling.</p></div></div>
     </div>
   </div>
 </section></div>
@@ -151,10 +170,10 @@ body{--p-glow:#4FD1C5;--p-hero:radial-gradient(50% 70% at 78% 40%,rgba(79,209,19
   <div class="top"><p class="hl"><i>Strategy</i></p><h2>Track, remind, understand, ask</h2></div>
   <div class="in">
     <div class="bento">
-      <div class="pc span-8"><span class="lbl">The product idea</span><h3>One calm place for every medicine</h3><p>GulAi keeps every medicine, dose and schedule in one place, reminds people at the right moment, and adds an AI assistant they can ask about their medicines and health.</p>
-        <p><span class="pill">Track</span><span class="pill">Remind</span><span class="pill">Understand</span><span class="pill on">Ask the AI</span></p>
-        <div class="steps"><div><b>01</b>Add your medicines and GulAi builds the daily plan.</div><div><b>02</b>Get gentle reminders and mark each dose.</div><div><b>03</b>See weekly progress and ask anything.</div></div></div>
-      <div class="pc alt span-4"><span class="lbl">Trust built in</span><h3>A guide, not a doctor</h3><p>The assistant explains medicines, talks through everyday problems and shares health advice in plain words. It guides and never diagnoses, and private data stays encrypted.</p><ul><li>Smart, AI-powered reminders</li><li>Medication tracking in one place</li><li>Visual health insights</li><li>Secure and private by design</li></ul></div>
+      <div class="pc span-8"><span class="lbl">The product idea</span><h3>The whole day, dose by dose</h3><p>GulAi keeps every medicine, dose and time in one plan. It shows what is taken and what comes next, sends the reminders, and lets people ask Gula about any of it.</p>
+        <p><span class="pill">Track</span><span class="pill">Remind</span><span class="pill">Understand</span><span class="pill on">Ask Gula</span></p>
+        <div class="steps"><div><b>01</b>Add each medicine with its dose, its times and its food instructions.</div><div><b>02</b>Follow the day on one timeline, with a second prompt if a dose is still pending.</div><div><b>03</b>See the week as a percentage, and ask Gula for the summary.</div></div></div>
+      <div class="pc alt span-4"><span class="lbl">Clear limits</span><h3>She guides. Your clinician decides.</h3><p>Every chat carries the same note: general information only, always follow your prescribing clinician.</p><ul><li>Reviews your recorded schedule</li><li>Explains timing and terminology</li><li>Measures consistency, not how well a treatment works</li><li>Can hide medicine names on the lock screen</li></ul></div>
     </div>
   </div>
 </section></div>
@@ -169,10 +188,10 @@ body{--p-glow:#4FD1C5;--p-hero:radial-gradient(50% 70% at 78% 40%,rgba(79,209,19
 </section></div>
 
 <div class="rim"><section class="chap box">
-  <div class="top"><p class="hl"><i>Branding</i></p><h2>Fresh, calm and trustworthy</h2></div>
+  <div class="top"><p class="hl"><i>Branding</i></p><h2>Fresh, calm and unmistakably Gula</h2></div>
   <div class="in">
     <div class="bento">
-      <div class="pc span-4" style="text-align:center"><span class="lbl">The drop mark</span><img src="../img/gulai/drop.webp" alt="GulAi drop mark" style="width:44%;margin:1rem auto" width="200" height="284"><p>Care, water and growth in one shape: a drop that holds a leaf.</p></div>
+      <div class="pc span-4" style="text-align:center"><span class="lbl">The drop mark</span><img src="../img/gulai/drop.webp" alt="GulAi drop mark" style="width:44%;margin:1rem auto" width="200" height="284"><p>Water and a leaf in one shape. Gula carries it in her hands.</p></div>
       <div class="pc span-8"><span class="lbl">Aurora Mint palette</span>
         <div class="swatches"><div><i style="--s:#A8F0D6"></i><span><b>Soft Mint</b>#A8F0D6</span></div><div><i style="--s:#4FD1C5"></i><span><b>Aqua Teal</b>#4FD1C5</span></div><div><i style="--s:#6DDCFF"></i><span><b>Sky Cyan</b>#6DDCFF</span></div><div><i style="--s:#EAFBFF"></i><span><b>Clean Ice</b>#EAFBFF</span></div><div><i style="--s:#1D6F73"></i><span><b>Deep Calm Teal</b>#1D6F73</span></div></div>
         <div class="type-spec"><div><span style="font:600 1.8rem Poppins;color:#1D6F73">Aa Poppins</span><small>Clean, modern and friendly</small></div><div><span style="font:400 1rem Poppins">Highly readable for a health-tech experience.</span><small>Poppins Regular</small></div></div></div>
@@ -181,25 +200,33 @@ body{--p-glow:#4FD1C5;--p-hero:radial-gradient(50% 70% at 78% 40%,rgba(79,209,19
 </section></div>
 
 <div class="rim"><section class="chap box">
-  <div class="top"><p class="hl"><i>Visuals</i></p><h2>Identity, product and deck</h2></div>
+  <div class="top"><p class="hl"><i>The app</i></p><h2>Five screens, one calm routine</h2></div>
   <div class="in">
-    <div class="gallery"><figure class="g-6"><a class="contain" style="background-image:url(../img/gulai/identity-sheet.webp)" href="../img/gulai/identity-sheet.webp"><img src="../img/gulai/identity-sheet.webp" alt="GulAi identity sheet" loading="lazy" width="1054" height="1492"></a><figcaption>GulAi identity sheet</figcaption></figure><figure class="g-6"><a href="../img/gulai/deck-01.webp"><img src="../img/gulai/deck-01.webp" alt="Pitch deck cover" loading="lazy" width="1600" height="900"></a><figcaption>Pitch deck cover</figcaption></figure><figure class="g-6"><a href="../img/gulai/deck-06.webp"><img src="../img/gulai/deck-06.webp" alt="The AI assistant" loading="lazy" width="1600" height="900"></a><figcaption>The AI assistant</figcaption></figure><figure class="g-6"><a href="../img/gulai/deck-07.webp"><img src="../img/gulai/deck-07.webp" alt="One glance tells you where you stand" loading="lazy" width="1600" height="900"></a><figcaption>One glance tells you where you stand</figcaption></figure><figure class="g-4"><a href="../img/gulai/deck-05.webp"><img src="../img/gulai/deck-05.webp" alt="Key features" loading="lazy" width="1600" height="900"></a><figcaption>Key features</figcaption></figure><figure class="g-4"><a href="../img/gulai/deck-09.webp"><img src="../img/gulai/deck-09.webp" alt="Visual identity" loading="lazy" width="1600" height="900"></a><figcaption>Visual identity</figcaption></figure><figure class="g-4"><a href="../img/gulai/deck-10.webp"><img src="../img/gulai/deck-10.webp" alt="Mission close" loading="lazy" width="1600" height="900"></a><figcaption>Mission close</figcaption></figure></div>
+    <div class="gallery phones"><figure class="p"><a href="../img/gulai/app-timeline.webp"><img src="../img/gulai/app-timeline.webp" alt="Today, dose by dose" loading="lazy" width="798" height="1672"></a><figcaption>Today, dose by dose</figcaption></figure><figure class="p"><a href="../img/gulai/app-ask-gula.webp"><img src="../img/gulai/app-ask-gula.webp" alt="Ask Gula" loading="lazy" width="798" height="1672"></a><figcaption>Ask Gula</figcaption></figure><figure class="p"><a href="../img/gulai/app-medications.webp"><img src="../img/gulai/app-medications.webp" alt="Courses and supply" loading="lazy" width="798" height="1672"></a><figcaption>Courses and supply</figcaption></figure><figure class="p"><a href="../img/gulai/app-insights.webp"><img src="../img/gulai/app-insights.webp" alt="The week at a glance" loading="lazy" width="798" height="1672"></a><figcaption>The week at a glance</figcaption></figure><figure class="p"><a href="../img/gulai/app-profile.webp"><img src="../img/gulai/app-profile.webp" alt="Gula’s lore and reminders" loading="lazy" width="798" height="1672"></a><figcaption>Gula’s lore and reminders</figcaption></figure></div>
+    <p class="note">Elena is a made-up user, and all medicines and figures are sample data.</p>
   </div>
 </section></div>
 
 <div class="rim"><section class="chap box">
-  <div class="top"><p class="hl"><i>Marketing</i></p><h2>A story told in ten slides</h2></div>
+  <div class="top"><p class="hl"><i>Visuals</i></p><h2>Identity, character and deck</h2></div>
+  <div class="in">
+    <div class="gallery"><figure class="g-6"><a href="../img/gulai/deck-cover.webp"><img src="../img/gulai/deck-cover.webp" alt="Pitch deck cover" loading="lazy" width="1600" height="900"></a><figcaption>Pitch deck cover</figcaption></figure><figure class="g-6"><a href="../img/gulai/deck-meet-gula.webp"><img src="../img/gulai/deck-meet-gula.webp" alt="Meet Gula" loading="lazy" width="1600" height="900"></a><figcaption>Meet Gula</figcaption></figure><figure class="g-6"><a href="../img/gulai/deck-then-now.webp"><img src="../img/gulai/deck-then-now.webp" alt="From ancient healer to daily guide" loading="lazy" width="1600" height="900"></a><figcaption>From ancient healer to daily guide</figcaption></figure><figure class="g-6"><a href="../img/gulai/deck-ask-gula.webp"><img src="../img/gulai/deck-ask-gula.webp" alt="What Gula can do" loading="lazy" width="1600" height="900"></a><figcaption>What Gula can do</figcaption></figure><figure class="g-4"><a href="../img/gulai/deck-a-day.webp"><img src="../img/gulai/deck-a-day.webp" alt="A Sunday with Elena" loading="lazy" width="1600" height="900"></a><figcaption>A Sunday with Elena</figcaption></figure><figure class="g-4"><a href="../img/gulai/deck-limits.webp"><img src="../img/gulai/deck-limits.webp" alt="She guides, your clinician decides" loading="lazy" width="1600" height="900"></a><figcaption>She guides, your clinician decides</figcaption></figure><figure class="g-4"><a class="contain" style="background-image:url(../img/gulai/identity-sheet.webp)" href="../img/gulai/identity-sheet.webp"><img src="../img/gulai/identity-sheet.webp" alt="GulAi identity sheet" loading="lazy" width="1054" height="1492"></a><figcaption>GulAi identity sheet</figcaption></figure></div>
+  </div>
+</section></div>
+
+<div class="rim"><section class="chap box">
+  <div class="top"><p class="hl"><i>Marketing</i></p><h2>A tracker with a story to tell</h2></div>
   <div class="in">
     <div class="bento">
-      <div class="pc span-6"><span class="lbl">Narrative</span><h3>It starts with a missed dose</h3><p>The ten slides cover the problem, the companion, three simple steps, the AI assistant and who it is for, and end on the mission. Every slide carries the tagline.</p></div>
-      <div class="pc alt span-6"><span class="lbl">Positioning</span><h3>Smart care, every time</h3><p>Built for anyone who lives with a daily dose: people on long-term treatment, families caring for a parent or child, and the health-curious who want better habits.</p></div>
+      <div class="pc span-6"><span class="lbl">Narrative</span><h3>It starts with a small question</h3><p>The thirteen slides open on “Did I already take it?”, introduce Gula and her lore, follow one Sunday with Elena through the app, and end on the mission.</p></div>
+      <div class="pc alt span-6"><span class="lbl">Positioning</span><h3>Ancient care, modern precision</h3><p>Many apps can list a dose and ring a bell. GulAi has a guide with a name, a history and a voice, so the product is easy to tell apart.</p></div>
     </div>
   </div>
 </section></div>
 
 <div class="rim"><section class="chap res ivory box">
   <div class="top"><p class="hl ink"><i>Result</i></p><h2>GulAi, ready to launch</h2></div>
-  <div class="given"><div><p>What Aurelith delivered</p><h3>Identity and story, ready for launch</h3></div><dl><div><dt>Strategy</dt><dd>Product idea, features, trust rules</dd></div><div><dt>Vision</dt><dd>Mission and tagline</dd></div><div><dt>Branding</dt><dd>Drop mark, Aurora Mint, Poppins</dd></div><div><dt>Visuals</dt><dd>Identity sheet, app screens, deck</dd></div><div><dt>Marketing</dt><dd>Pitch narrative and positioning</dd></div></dl></div>
+  <div class="given"><div><p>What Aurelith delivered</p><h3>Identity and story, ready for launch</h3></div><dl><div><dt>Strategy</dt><dd>Product idea, features, clear limits</dd></div><div><dt>Vision</dt><dd>Mission and tagline</dd></div><div><dt>Branding</dt><dd>Gula, the drop mark, Aurora Mint, Poppins</dd></div><div><dt>Visuals</dt><dd>Gula illustration, app screens, deck</dd></div><div><dt>Marketing</dt><dd>Pitch narrative and positioning</dd></div></dl></div>
 </section></div>
 
 <div class="rim"><section class="ch duo nxt box">

@@ -26,5 +26,5 @@ The Refinement Process: Unearth (discovery), Assess (strategy), Cut (experiments
 - [Heblat Studio & NOM9](https://aurelithcreativelab.com/work/heblat-nom9/): brand book and universe bible for a Moroccan animation studio and its flagship 2D series.
 - [Crypto Scout](https://aurelithcreativelab.com/work/crypto-scout/): product strategy, brand and UI for a Solana token research desk with explainable, risk-first scoring.
 - [ChikaVerse](https://aurelithcreativelab.com/work/chikaverse/): character IP, content system and visual language for a true-story channel hosted by Bestie.
-- [GulAi](https://aurelithcreativelab.com/work/gulai/): identity and product strategy for a medicine tracker with an AI health assistant.
+- [GulAi](https://aurelithcreativelab.com/work/gulai/): identity and product strategy for a mobile medicine tracker guided by Gula, the ancient goddess of healing, as its AI assistant.
 - [Couples Financial Vault](https://aurelithcreativelab.com/work/couples-vault/): brand, product and storytelling for a private money app for couples.
