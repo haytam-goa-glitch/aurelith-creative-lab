@@ -41,10 +41,7 @@ a{color:inherit;text-decoration:none}a:hover{color:inherit}
 .hero .hl{font-size:clamp(70px,11.4vw,168px);line-height:.86}
 .lead{font-size:19px;max-width:29em;color:#D8D0C6}
 .hero .lead{margin-top:28px}.acts{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:26px}
-.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:56px;padding:12px;gap:8px;border-radius:26px;background:rgba(255,255,255,.07);border:1px solid rgba(255,236,204,.18);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
-.proof a{display:flex;align-items:center;gap:16px;padding:6px;border-radius:16px;transition:background .25s}.proof a:hover{background:rgba(255,255,255,.08)}
-.proof img{width:116px;height:68px;object-fit:cover;border-radius:12px;flex:none}
-.proof span,.more span{font-size:14px;line-height:1.45;color:#C9C1B7}.proof b,.more b{display:block;font-weight:600;font-size:16px;color:#fff}
+.more span{font-size:14px;line-height:1.45;color:#C9C1B7}.more b{display:block;font-weight:600;font-size:16px;color:#fff}
 .ch{position:relative}.ch h2{font:400 clamp(38px,4.7vw,68px)/1 "Newsreader",Georgia,serif;letter-spacing:-.03em;color:#fff;text-wrap:balance}
 .ch p{margin:22px 0 14px;max-width:33em;color:#E4E1EA}
 .nom{min-height:900px;display:flex;align-items:flex-end;overflow:hidden}
@@ -118,8 +115,7 @@ footer{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-cont
 .pg{padding:14px;gap:26px}.box{border-radius:26px;outline-offset:6px;box-shadow:0 0 0 6px rgba(238,226,208,.13)}
 .nav{height:62px;width:calc(100% - 28px);margin:12px auto -100px;top:8px;padding:0 8px 0 18px;justify-content:space-between}.nav>.btn{display:none}.logo img{height:30px}
 .hero{min-height:760px;padding-bottom:16px;background:linear-gradient(180deg,rgba(9,9,12,.5) 55%,rgba(9,9,12,.75)),url(../img/home/hero.webp) 74% 0/cover}
-.proof,.nom .wrap,.duo,.pick,.stu,.con .wrap{grid-template-columns:minmax(0,1fr)}
-.proof{margin-top:32px;gap:2px}.proof img{width:84px;height:52px}
+.nom .wrap,.duo,.pick,.stu,.con .wrap{grid-template-columns:minmax(0,1fr)}
 .nom{min-height:740px}.full{object-position:24% 0;height:70%}.nom .shade{height:78%;background:linear-gradient(0deg,#120818 42%,transparent)}.nom .wrap{gap:20px;padding-bottom:36px}.marks{gap:18px}.marks img:first-child{flex-basis:101px}.marks img:last-child{flex-basis:190px}
 .duo{min-height:0}.duo .txt{padding:46px var(--pad)}.duo .mark{margin-bottom:28px;height:40px}.duo .ring{height:56px}
 .cry .txt{padding-bottom:16px}.cry .pic{height:auto;min-height:360px}.cry .pic img{top:0;left:12px;width:108%}
@@ -140,7 +136,7 @@ footer{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-cont
 .it>a{font-size:15px}.more span{font-size:14px}.more b{line-height:1.5}
 .btn{min-height:44px;padding:7px 7px 7px 20px;gap:12px;letter-spacing:.14em}.btn i{width:28px;height:28px}.btn svg{width:14px;height:14px}
 .stage .btn{padding-left:18px;gap:10px;letter-spacing:.08em}
-.pick label{min-height:80px}.hero .lead{margin-top:24px}.hero{padding-top:112px}.hero>.wrap{margin-block:auto}.hero .proof{margin-top:32px}.big{margin:24px 0 32px!important;max-width:26em}
+.pick label{min-height:80px}.hero .lead{margin-top:24px}.hero{padding-top:112px}.hero>.wrap{margin-block:auto}.big{margin:24px 0 32px!important;max-width:26em}
 .privacy a,.hint a{display:inline-block;padding:4px 0}
 @media (min-width:1121px){.nav>.btn{min-height:42px;padding-block:6px}.nav{height:66px}}
 .lead,.way span,.ch p,.stage p{text-wrap:pretty}.con .lead{max-width:24em;text-wrap:balance}
