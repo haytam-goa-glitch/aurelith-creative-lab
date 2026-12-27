@@ -88,13 +88,6 @@ a{color:inherit;text-decoration:none}a:hover{color:inherit}
 .stage h3{font:400 38px/1.04 "Newsreader",Georgia,serif;letter-spacing:-.025em}.stage p{margin:16px 0 18px;color:#2E2A26}
 .stage li{padding:9px 0;border-top:1px solid rgba(13,13,15,.14);font-size:16px}.stage .btn{margin-top:20px}
 .pick:not(:has(input:checked)) .p1,.pick:has(#n1:checked) .p1,.pick:has(#n2:checked) .p2,.pick:has(#n3:checked) .p3,.pick:has(#n4:checked) .p4{display:grid}
-.proc{background:#0D0D0F;padding:104px var(--pad) min(33vw,540px)}
-.scene{position:absolute;left:0;right:0;bottom:0;aspect-ratio:1672/941;background:url(../img/home/scene.webp) 0 0/100% 100%;-webkit-mask:linear-gradient(transparent 12%,rgba(0,0,0,.05) 22%,rgba(0,0,0,.2) 32%,rgba(0,0,0,.6) 45%,rgba(0,0,0,.9) 56%,#000 66%);mask:linear-gradient(transparent 12%,rgba(0,0,0,.05) 22%,rgba(0,0,0,.2) 32%,rgba(0,0,0,.6) 45%,rgba(0,0,0,.9) 56%,#000 66%);z-index:-1}
-.proc ol{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px;margin-top:64px}
-.proc ol::before,.proc ol::after{content:"";position:absolute;top:0;left:0;right:0;height:2px;border-radius:2px;background:rgba(255,255,255,.14)}.proc ol::after{background:linear-gradient(90deg,#8A6A3C,#F3D7B0 70%,#fff);transform-origin:0 0;transform:scaleX(var(--p,1));box-shadow:0 0 12px rgba(240,169,62,.7)}
-.proc li{padding-top:26px;position:relative;z-index:1;transition:opacity .9s var(--io),translate .9s var(--io)}.proc li::before{content:"";position:absolute;top:-6px;left:0;width:14px;height:14px;rotate:45deg;background:#F3D7B0;box-shadow:0 0 18px 3px rgba(240,169,62,.8);transition:background .7s var(--io),box-shadow .7s var(--io),scale .7s var(--io)}
-.wait li:not(.lit){opacity:.22}.wait li:not(.lit)::before{background:#4A443C;box-shadow:none;scale:.7}
-.proc h3{font:400 30px/1.1 "Newsreader",Georgia,serif;letter-spacing:-.02em}.proc li p{margin-top:10px;font-size:15px;color:#CFC7BC}
 .stu{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:80px;align-items:center;padding:120px var(--pad);background:var(--ivory);color:var(--ink)}
 .por{display:grid;place-items:center;border-radius:32px;background:linear-gradient(160deg,#DCCFBC,#BBA27B);color:#3A2C14;font-size:16px}
 .big{font:400 clamp(24px,2.3vw,32px)/1.25 "Newsreader",Georgia,serif;letter-spacing:-.015em;margin:32px 0 40px!important;max-width:22em;text-wrap:balance}
@@ -134,7 +127,6 @@ footer{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-cont
 .more{grid-template-columns:minmax(0,1fr);gap:14px;padding-block:32px}.more a{display:flex;gap:18px;align-items:center}.more img{width:128px;flex:none;border-radius:14px}.more span{margin:0}
 .serv,.stu{padding-block:60px 28px}.pick{margin-top:32px;gap:24px}.pick label{min-height:68px;flex:none}.serv{padding-inline:16px}
 .stage article{padding:26px 20px;grid-template-columns:minmax(0,1fr)}.gem{width:52%;margin:0 auto}
-.proc{padding:60px var(--pad) 60vw}.proc ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 20px;margin-top:36px}.proc ol::before,.proc ol::after{display:none}.proc li{padding-top:20px;border-top:1px solid rgba(243,215,176,.4)}
 .stu{gap:36px}.stu dl>div{grid-template-columns:minmax(0,1fr);gap:4px}
 .con .wrap{padding-block:60px 40px;gap:30px}
 }
@@ -143,15 +135,15 @@ footer{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-cont
 
 .pg{--t1:clamp(60px,7.4vw,112px);--t2:clamp(40px,4.2vw,60px);--t3:clamp(32px,3.1vw,44px);--t4:clamp(26px,2.3vw,32px);--t5:24px;font-size:16px}
 .hero .hl{font-size:var(--t1);line-height:.92}.hl{font-size:var(--t2);line-height:1}.ch h2{font-size:var(--t3);line-height:1.06}
-.stage h3{font-size:var(--t4)}.pick label,.proc h3,.big{font-size:var(--t5)}
-.lead,.more b{font-size:18px}.proc li p,.pick legend,.it>a,.chip span,.way,footer,.lnk{font-size:16px}
+.stage h3{font-size:var(--t4)}.pick label,.big{font-size:var(--t5)}
+.lead,.more b{font-size:18px}.pick legend,.it>a,.chip span,.way,footer,.lnk{font-size:16px}
 .it>a{font-size:15px}.more span{font-size:14px}.more b{line-height:1.5}
 .btn{min-height:44px;padding:7px 7px 7px 20px;gap:12px;letter-spacing:.14em}.btn i{width:28px;height:28px}.btn svg{width:14px;height:14px}
 .stage .btn{padding-left:18px;gap:10px;letter-spacing:.08em}
 .pick label{min-height:80px}.hero .lead{margin-top:24px}.hero{padding-top:112px}.hero>.wrap{margin-block:auto}.hero .proof{margin-top:32px}.big{margin:24px 0 32px!important;max-width:26em}
 .privacy a,.hint a{display:inline-block;padding:4px 0}
 @media (min-width:1121px){.nav>.btn{min-height:42px;padding-block:6px}.nav{height:66px}}
-.lead,.way span,.proc li p,.ch p,.stage p{text-wrap:pretty}.con .lead{max-width:24em;text-wrap:balance}
+.lead,.way span,.ch p,.stage p{text-wrap:pretty}.con .lead{max-width:24em;text-wrap:balance}
 @media (max-width:900px){.hero{padding-top:104px}.con{background:linear-gradient(0deg,#0D0D0F 6%,rgba(11,10,12,.86) 40%,rgba(11,10,12,.8)),url(../img/home/contact.webp) 88% 0/cover}.way{font-size:15px;padding-inline:16px}.menu .btn{padding:7px 7px 7px 20px}.pick label{min-height:64px;font-size:22px}}
 
 /* The studio box holds the founder portrait, never wider than half its pixels so it stays sharp */
@@ -177,4 +169,35 @@ footer{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-cont
 ::view-transition-image-pair(stone){overflow:clip;border-radius:26px}
 ::view-transition-old(stone),::view-transition-new(stone){height:100%;width:100%;object-fit:cover;object-position:left center;animation-duration:.5s}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.4s}
+}
+
+/* From raw stone to ready: one stone is cut into a gem while the visitor scrolls. Without script or with reduced motion it is a plain list. */
+.cut{background:#0B0B0E;padding:104px var(--pad) 72px}
+.cut .stone{display:none}
+.cut .says{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px;margin-top:56px}
+.cut h3{font:400 var(--t3)/1.05 "Newsreader",Georgia,serif;letter-spacing:-.025em}
+.cut .says p{margin-top:12px;font-size:18px;color:#D8D0C6;text-wrap:pretty}.cut .says .get{color:#EEE8E1;font-size:16px}
+.cut.live{padding:0;overflow:clip;height:calc(var(--steps,6)*64vh + 100vh)}
+.cut.live .cstage{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:linear-gradient(rgba(11,11,14,.45),rgba(11,11,14,.6)),url(../img/home/sky.webp) 50% 50%/cover}
+.cut.live .stone{display:block;position:absolute;inset:0;width:100%;height:100%}
+.cut.live .hl{position:absolute;white-space:nowrap;top:124px;left:var(--pad)}
+.cut.live .says{position:absolute;left:var(--pad);bottom:72px;width:min(350px,29vw);margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:0;align-items:end}
+.cut.live .says li{grid-area:1/1;opacity:0;translate:0 26px;transition:opacity .3s,translate .6s var(--out)}
+.cut.live .says li.past{translate:0 -26px}.cut.live .says li.on{opacity:1;translate:0 0;transition-delay:.12s}
+.rail{display:none}
+.cut.live .rail{position:absolute;right:var(--pad);top:50%;translate:0 -50%;display:flex;flex-direction:column}
+.rail button{all:unset;box-sizing:border-box;position:relative;cursor:pointer;display:flex;align-items:center;gap:18px;min-height:56px;padding-right:12px;font:400 24px/1 "Newsreader",Georgia,serif;letter-spacing:-.015em;color:#A79F95;transition:color .3s}
+.rail button:hover,.rail .done{color:#D8D0C6}.rail .on{color:#fff}
+.rail button:focus-visible{outline:2px solid #D9AE6B;outline-offset:2px;border-radius:8px}
+.rail button::before{content:"";width:11px;height:11px;margin:0 4px;rotate:45deg;background:#4A443C;transition:background .4s,box-shadow .4s,scale .4s var(--out)}
+.rail :is(.done,.on)::before{background:#F3D7B0}.rail .on::before{scale:1.35;box-shadow:0 0 18px 3px rgba(240,169,62,.8)}
+.get b{font-weight:600;color:#EBCB92;margin-right:.25em}
+@media (max-width:900px){
+.cut{padding:60px var(--pad) 40px}.cut .says{grid-template-columns:minmax(0,1fr);gap:28px}
+.cut.live{padding:0;height:calc(var(--steps,6)*52vh + 100vh)}
+.cut.live .hl{top:98px;font-size:36px}
+.cut.live .says{left:var(--pad);right:var(--pad);width:auto;bottom:88px;align-items:start}
+.cut .says p{font-size:16px;margin-top:8px}
+.cut.live .rail{left:12px;right:12px;top:auto;bottom:14px;translate:none;flex-direction:row;justify-content:space-between}
+.rail button{flex-direction:column;justify-content:center;gap:9px;min-width:44px;min-height:52px;padding:0;font:500 13px/1 "Inter",sans-serif;letter-spacing:0}
 }
