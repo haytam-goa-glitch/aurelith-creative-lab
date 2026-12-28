@@ -49,6 +49,16 @@
   },
   {
    "@type": "VideoObject",
+   "@id": "https://aurelithcreativelab.com/work/heblat-nom9/#demo",
+   "name": "Heblat Studio & NOM9 demo",
+   "description": "A 60-second demo of Heblat Studio and NOM9, its 2D animated series about Nze9 and Mserfe9, with scenes in Moroccan Darija and English subtitles.",
+   "thumbnailUrl": "https://aurelithcreativelab.com/work/img/heblat/demo-poster.webp",
+   "contentUrl": "https://aurelithcreativelab.com/work/img/heblat/heblat-nom9-demo.mp4",
+   "uploadDate": "2026-12-28",
+   "duration": "PT60S"
+  },
+  {
+   "@type": "VideoObject",
    "@id": "https://aurelithcreativelab.com/work/heblat-nom9/#ai-film",
    "name": "They Were Here Before Us (Kano Hna 9bel Mena)",
    "description": "A 44-second AI-generated video by Heblat Studio that places the NOM9 characters Nze9 and Mserfe9 in human history.",
@@ -121,10 +131,10 @@ body{--p-glow:#B48B49;--p-hero:radial-gradient(60% 70% at 80% 30%,rgba(180,139,7
 .reel button[hidden]{display:none}
 .reel svg{width:84px;height:84px;padding:22px;border-radius:50%;background:#E0B874;box-shadow:0 14px 34px -10px rgba(0,0,0,.7);transition:transform .3s var(--out)}
 .reel button:hover svg{transform:scale(1.07)}.reel button:focus-visible{outline:3px solid #E0B874;outline-offset:-6px}
-.reel{align-self:start}.side{display:grid;grid-template-rows:1fr auto;gap:var(--gap)}.side .pc{display:grid;align-content:center;justify-items:start}
+.reel{align-self:start}.reel.wide{aspect-ratio:16/9}.side{display:grid;grid-template-rows:1fr auto;gap:var(--gap)}.side .pc{display:grid;align-content:center;justify-items:start}
 .eras{grid-template-columns:repeat(4,minmax(0,1fr))}.eras a{aspect-ratio:9/16}
-@media(max-width:980px){.chars,.film{grid-template-columns:minmax(0,1fr)}.reel{width:100%;max-width:460px;margin:0 auto}}
-@media(max-width:640px){.eras{grid-template-columns:repeat(2,minmax(0,1fr))}.phases{grid-template-columns:repeat(2,1fr)}.credit{display:inline-block;border-radius:18px}.isnot{grid-template-columns:1fr}}
+@media(max-width:980px){.chars,.film{grid-template-columns:minmax(0,1fr)}.film .reel{width:100%;max-width:460px;margin:0 auto}}
+@media(max-width:640px){.reel.wide svg{width:60px;height:60px;padding:16px}.eras{grid-template-columns:repeat(2,minmax(0,1fr))}.phases{grid-template-columns:repeat(2,1fr)}.credit{display:inline-block;border-radius:18px}.isnot{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="../../assets/glass.css?v=20261224c">
 </head>
@@ -158,6 +168,13 @@ body{--p-glow:#B48B49;--p-hero:radial-gradient(60% 70% at 80% 30%,rgba(180,139,7
 </section></div>
 
 <div class="rim"><dl class="meta box"><div><dt>Client</dt><dd>Heblat Studio</dd></div><div><dt>Type</dt><dd>Studio brand, universe bible, 2D animation</dd></div><div><dt>Year</dt><dd>2025</dd></div><div><dt>Led by</dt><dd>Haytam Goayech, creator of NOM9, art director and project manager</dd></div><div><dt>Disciplines</dt><dd>Strategy, vision, branding, visuals, marketing</dd></div></dl></div>
+
+<div class="rim"><section class="chap box" id="demo">
+  <div class="top"><p class="hl"><i>Demo video</i></p><h2>See Heblat and NOM9 in 60 seconds</h2></div>
+  <div class="in">
+    <div class="reel wide"><video src="../img/heblat/heblat-nom9-demo.mp4" poster="../img/heblat/demo-poster.webp" width="1920" height="1080" preload="none" playsinline controls aria-label="Heblat Studio and NOM9 demo, 60 seconds, music, Darija voices and English on-screen text"></video><button type="button" hidden aria-label="Play the Heblat Studio and NOM9 demo, 60 seconds, with sound"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div>
+  </div>
+</section></div>
 
 <div class="rim"><section class="chap box">
   <div class="top"><p class="hl"><i>The brief</i></p><h2>A studio that holds many worlds</h2></div>
@@ -275,12 +292,13 @@ body{--p-glow:#B48B49;--p-hero:radial-gradient(60% 70% at 80% 30%,rgba(180,139,7
 </div>
 <dialog class="lb" id="lb" aria-label="Image viewer"><button type="button" aria-label="Close">×</button><img alt=""><p></p></dialog>
 <script>
-/* AI film: one large play button first, then the browser's own controls */
-(() => {
-  const v = document.querySelector('.reel video'), b = document.querySelector('.reel button');
+/* Videos: one large play button first, then the browser's own controls. Only one plays at a time. */
+document.querySelectorAll('.reel').forEach((r, i, all) => {
+  const v = r.querySelector('video'), b = r.querySelector('button');
   v.controls = false; b.hidden = false;
   b.addEventListener('click', () => { b.hidden = true; v.controls = true; v.focus(); v.play().catch(() => {}); });
-})();
+  v.addEventListener('play', () => all.forEach(o => { if (o !== r) o.querySelector('video').pause(); }));
+});
 </script>
 <script src="../../assets/nav.js?v=20261224c" defer></script>
 <script src="../../assets/site.js?v=20261224c" defer></script>
