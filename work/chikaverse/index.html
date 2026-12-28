@@ -48,6 +48,16 @@
    }
   },
   {
+   "@type": "VideoObject",
+   "@id": "https://aurelithcreativelab.com/work/chikaverse/#demo",
+   "name": "ChikaVerse demo",
+   "description": "A 53-second demo of ChikaVerse, a universe of true stories told by one host, Bestie, as a paper pop-up book with four worlds.",
+   "thumbnailUrl": "https://aurelithcreativelab.com/work/img/chika/demo-poster.webp",
+   "contentUrl": "https://aurelithcreativelab.com/work/img/chika/chikaverse-demo.mp4",
+   "uploadDate": "2026-12-27",
+   "duration": "PT53S"
+  },
+  {
    "@type": "BreadcrumbList",
    "itemListElement": [
     {
@@ -123,8 +133,14 @@ body{--p-glow:#F02864;--p-hero:radial-gradient(45% 60% at 100% 100%,rgba(255,120
 .tl div{border-top:3px solid #FF781E;padding-top:.6rem;font-size:.84rem}
 .tl b{display:block;font:400 1.3rem Anton;color:#FF8A2E}
 .tl strong{display:block;font:700 .75rem var(--body);letter-spacing:.04em;text-transform:uppercase;color:#FFF1E0;margin-bottom:.2rem}
+.reel{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#12052E}
+.reel video{display:block;width:100%;height:100%;object-fit:cover}
+.reel button{position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:center;border:0;background:linear-gradient(0deg,rgba(18,5,46,.4),transparent 45%);color:var(--p-on-accent);cursor:pointer}
+.reel button[hidden]{display:none}
+.reel svg{width:84px;height:84px;padding:22px;border-radius:50%;background:var(--p-accent-bg);box-shadow:0 14px 34px -10px rgba(0,0,0,.7);transition:transform .3s var(--out)}
+.reel button:hover svg{transform:scale(1.07)}.reel button:focus-visible{outline:3px solid #FFD9A8;outline-offset:-6px}
 @media(max-width:980px){.p-hero{grid-template-columns:1fr}.lists{grid-template-columns:repeat(2,1fr)}.thumbs{grid-template-columns:repeat(4,1fr)}.tl{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:640px){.faces{grid-template-columns:repeat(3,1fr)}.tl{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.reel svg{width:60px;height:60px;padding:16px}.faces{grid-template-columns:repeat(3,1fr)}.tl{grid-template-columns:repeat(2,1fr)}}
 </style>
 <link rel="stylesheet" href="../../assets/glass.css?v=20261224c">
 </head>
@@ -158,6 +174,13 @@ body{--p-glow:#F02864;--p-hero:radial-gradient(45% 60% at 100% 100%,rgba(255,120
 </section></div>
 
 <div class="rim"><dl class="meta box"><div><dt>Client</dt><dd>ChikaVerse</dd></div><div><dt>Type</dt><dd>Story channel and character IP</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Led by</dt><dd>Haytam Goayech, art director, project manager and voice of Bestie</dd></div><div><dt>Disciplines</dt><dd>Strategy, vision, branding, visuals, marketing</dd></div></dl></div>
+
+<div class="rim"><section class="chap box" id="demo">
+  <div class="top"><p class="hl"><i>Demo video</i></p><h2>See ChikaVerse in 53 seconds</h2></div>
+  <div class="in">
+    <div class="reel"><video src="../img/chika/chikaverse-demo.mp4" poster="../img/chika/demo-poster.webp" width="1920" height="1080" preload="none" playsinline controls aria-label="ChikaVerse demo, 53 seconds, music and on-screen text"></video><button type="button" hidden aria-label="Play the ChikaVerse demo, 53 seconds, with sound"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div>
+  </div>
+</section></div>
 
 <div class="rim"><section class="chap box">
   <div class="top"><p class="hl"><i>The brief</i></p><h2>The stories are the tea</h2></div>
@@ -253,6 +276,14 @@ body{--p-glow:#F02864;--p-hero:radial-gradient(45% 60% at 100% 100%,rgba(255,120
 </main>
 </div>
 <dialog class="lb" id="lb" aria-label="Image viewer"><button type="button" aria-label="Close">×</button><img alt=""><p></p></dialog>
+<script>
+/* Demo video: one large play button first, then the browser's own controls */
+(() => {
+  const v = document.querySelector('.reel video'), b = document.querySelector('.reel button');
+  v.controls = false; b.hidden = false;
+  b.addEventListener('click', () => { b.hidden = true; v.controls = true; v.focus(); v.play().catch(() => {}); });
+})();
+</script>
 <script src="../../assets/nav.js?v=20261224c" defer></script>
 <script src="../../assets/site.js?v=20261224c" defer></script>
 <script src="../../assets/glass.js?v=20261224c" defer></script>
