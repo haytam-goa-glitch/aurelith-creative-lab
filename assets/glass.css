@@ -19,7 +19,7 @@
 .rim{position:relative;width:100%;max-width:1698px;margin:0 auto;padding:9px;border-radius:43px;background:linear-gradient(180deg,rgba(255,250,240,.2),rgba(255,250,240,.09) 140px,rgba(255,250,240,.07) calc(100% - 140px),rgba(255,250,240,.17)),#0D0D11 url(../img/home/sky-soft.webp) 50% 50%/cover;box-shadow:0 0 0 1px rgba(0,0,0,.4),0 24px 60px 6px rgba(0,0,0,.5)}
 .box{outline:0;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
 .box::after{--line:var(--rim-soft);--rw:1px;z-index:6}
-.more,.coll,.night,.pg .meta{background:linear-gradient(180deg,rgba(38,35,44,.62),rgba(17,16,22,.6) 45%,rgba(24,22,29,.62))}
+.coll,.night,.pg .meta{background:linear-gradient(180deg,rgba(38,35,44,.62),rgba(17,16,22,.6) 45%,rgba(24,22,29,.62))}
 .chap:not(.ivory){background:radial-gradient(70% 420px at 88% 0,color-mix(in srgb,var(--p-glow) 24%,transparent),transparent),linear-gradient(180deg,rgba(30,28,36,.66),rgba(15,14,20,.68))}
 
 /* Menu. The blur sits on .nav itself: it has a view-transition-name, so a child could not blur the page */
