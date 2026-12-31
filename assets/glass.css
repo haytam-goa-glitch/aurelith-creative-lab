@@ -9,7 +9,7 @@
 --depth:inset 0 14px 22px -18px rgba(0,0,0,.55),inset 0 -16px 26px -16px rgba(255,255,255,.3),0 0 0 1px rgba(0,0,0,.28),0 18px 34px -22px rgba(0,0,0,.75)}
 
 /* The rim: a gradient line that follows the rounded corners */
-:is(.rim,.nav,.drop,.strip,.way,form,.btn,.btn i,.pc,.stage article,.menu summary,.menu>div)::before,
+:is(.rim,.nav,.drop,.proof,.strip,.way,form,.btn,.btn i,.pc,.stage article,.menu summary,.menu>div)::before,
 :is(.box,.chip span,.gallery a,.proj .shot,.hash span,.tags span,.credit)::after{content:"";position:absolute;z-index:3;inset:0;padding:var(--rw,1.25px);border-radius:inherit;background:var(--line,var(--rim));pointer-events:none;box-shadow:none;
 -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 
@@ -19,7 +19,7 @@
 .rim{position:relative;width:100%;max-width:1698px;margin:0 auto;padding:9px;border-radius:43px;background:linear-gradient(180deg,rgba(255,250,240,.2),rgba(255,250,240,.09) 140px,rgba(255,250,240,.07) calc(100% - 140px),rgba(255,250,240,.17)),#0D0D11 url(../img/home/sky-soft.webp) 50% 50%/cover;box-shadow:0 0 0 1px rgba(0,0,0,.4),0 24px 60px 6px rgba(0,0,0,.5)}
 .box{outline:0;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
 .box::after{--line:var(--rim-soft);--rw:1px;z-index:6}
-.more,.coll,.night,.pg .meta{background:linear-gradient(180deg,rgba(38,35,44,.62),rgba(17,16,22,.6) 45%,rgba(24,22,29,.62))}
+.coll,.night,.pg .meta{background:linear-gradient(180deg,rgba(38,35,44,.62),rgba(17,16,22,.6) 45%,rgba(24,22,29,.62))}
 .chap:not(.ivory){background:radial-gradient(70% 420px at 88% 0,color-mix(in srgb,var(--p-glow) 24%,transparent),transparent),linear-gradient(180deg,rgba(30,28,36,.66),rgba(15,14,20,.68))}
 
 /* Menu. The blur sits on .nav itself: it has a view-transition-name, so a child could not blur the page */
@@ -29,8 +29,9 @@
 .menu summary{position:relative;border:0;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.16));box-shadow:var(--depth)}
 
 /* Panes that lie on a picture */
-.strip,.way,form{position:relative;isolation:isolate;border:0;box-shadow:var(--depth)}
-:is(.strip,.way){background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.1));-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5)}
+.proof,.strip,.way,form{position:relative;isolation:isolate;border:0;box-shadow:var(--depth)}
+:is(.proof,.strip,.way){background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.1));-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5)}
+.proof{background:linear-gradient(180deg,rgba(16,15,20,.62),rgba(16,15,20,.74))}
 .way:hover{background:rgba(255,255,255,.14)}
 form{background:linear-gradient(180deg,rgba(13,12,15,.6),rgba(13,12,15,.52));-webkit-backdrop-filter:blur(28px) saturate(1.5);backdrop-filter:blur(28px) saturate(1.5)}
 .lens{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
@@ -62,12 +63,12 @@ form :is(input:not([type=checkbox]),select,textarea){background-color:rgba(8,8,1
 :root{
 --rim:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.12));--rim-soft:linear-gradient(rgba(255,255,255,.1),rgba(255,255,255,.1));
 --lit:.58;--air:.15}
-:is(.rim,.nav,.drop,.strip,.way,form,.btn,.pc,.stage article,.menu summary,.menu>div)::before,
+:is(.rim,.nav,.drop,.proof,.strip,.way,form,.btn,.pc,.stage article,.menu summary,.menu>div)::before,
 :is(.chip span,.gallery a,.proj .shot,.hash span,.tags span,.credit)::after{background:
 radial-gradient(var(--lc) var(--ly,var(--lc)) at 0 0,rgba(255,255,255,var(--lit)),rgba(255,255,255,calc(var(--lit)*.45)) 45%,transparent),
 radial-gradient(var(--lc) var(--ly,var(--lc)) at 100% 100%,rgba(255,255,255,var(--lit)),rgba(255,255,255,calc(var(--lit)*.45)) 45%,transparent),var(--line,var(--rim))}
 .rim{--lc:min(520px,80vw);--lg:26px;--lr:43px;--rw:1.25px}
-.nav,.drop,.strip,form,.stage article,.menu>div{--lc:300px;--lg:22px;--lr:26px;--rw:1.25px}
+.nav,.drop,.proof,.strip,form,.stage article,.menu>div{--lc:300px;--lg:22px;--lr:26px;--rw:1.25px}
 .nav{--lc:240px;--lr:99px}form{--lr:28px}.stage article{--lr:32px}
 .way{--lc:150px;--lg:18px;--lr:20px;--rw:1.25px}
 .btn,.menu summary{--lc:92px;--lg:16px;--lr:99px;--rw:1.25px}
@@ -75,11 +76,11 @@ radial-gradient(var(--lc) var(--ly,var(--lc)) at 100% 100%,rgba(255,255,255,var(
 .pc,.gallery a,.proj .shot{--lc:220px;--rw:1.25px}.chip span,.hash span,.tags span,.credit{--lc:62px}
 .btn{--line:linear-gradient(180deg,rgba(255,250,236,.3),rgba(255,250,236,.3))}
 /* On low boxes the light stops before the other corner on the same side */
-.nav,.way,.btn,.menu summary,.chip span,.hash span,.tags span,.credit{--ly:80%}.strip{--ly:86%}
+.nav,.way,.btn,.menu summary,.chip span,.hash span,.tags span,.credit{--ly:80%}.proof,.strip{--ly:86%}
 .pc,.stage article{--lit:.9}.btn{--lit:.7}
 .pg{overflow:clip}
 .stage article{--line:linear-gradient(rgba(120,92,48,.2),rgba(120,92,48,.2))}
-:is(.rim,.nav,.drop,.strip,.way,form,.btn,.stage article,.menu summary,.menu>div)::after{content:"";position:absolute;inset:calc(var(--lg)*-1);padding:var(--lg);border-radius:calc(var(--lr) + var(--lg));pointer-events:none;filter:blur(calc(var(--lg)*.36));
+:is(.rim,.nav,.drop,.proof,.strip,.way,form,.btn,.stage article,.menu summary,.menu>div)::after{content:"";position:absolute;inset:calc(var(--lg)*-1);padding:var(--lg);border-radius:calc(var(--lr) + var(--lg));pointer-events:none;filter:blur(calc(var(--lg)*.36));
 background:radial-gradient(calc(var(--lc)*.8) calc(var(--ly,var(--lc))*.85) at 0 0,rgba(255,255,255,var(--air)),transparent) content-box,radial-gradient(calc(var(--lc)*.8) calc(var(--ly,var(--lc))*.85) at 100% 100%,rgba(255,255,255,var(--air)),transparent) content-box;
 -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 
@@ -89,5 +90,5 @@ background:radial-gradient(calc(var(--lc)*.8) calc(var(--ly,var(--lc))*.85) at 0
 .hero{background:linear-gradient(180deg,rgba(9,9,12,.5) 55%,rgba(9,9,12,.55)),url(../img/home/hero.webp) 74% 0/cover}
 }
 /* People who ask for less transparency get solid panes */
-@media (prefers-reduced-transparency:reduce){.nav,.drop,.menu>div,form,.strip,.way{background:#1A181F!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}canvas.bend{display:none}}
+@media (prefers-reduced-transparency:reduce){.nav,.drop,.menu>div,form,.proof,.strip,.way{background:#1A181F!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}canvas.bend{display:none}}
 
