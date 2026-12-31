@@ -67,7 +67,7 @@
     el.classList.add('lens');
   };
 
-  const panes = [...document.querySelectorAll('.strip,.way,#project-form')], wait = new Map();
+  const panes = [...document.querySelectorAll('.proof,.strip,.way,#project-form')], wait = new Map();
   const size = new ResizeObserver(es => es.forEach(({ target }) => {
     clearTimeout(wait.get(target)); wait.set(target, setTimeout(() => draw(target), target.classList.contains('lens') ? 140 : 0));
   }));

@@ -6,7 +6,8 @@
   const slug = url => (new URL(url, location.href).pathname.match(/\/work\/([a-z0-9-]+)\/?$/) || [])[1];
   const seen = el => { if (!el) return null; const r = el.getBoundingClientRect(); return r.width && r.bottom > 0 && r.top < innerHeight ? el : null; };
   const picture = to => {
-    return to ? document.querySelector(`[data-case="${to}"]`) : null;
+    /* A project can have two pictures on one page: use the one on screen */
+    return to ? [...document.querySelectorAll(`[data-case="${to}"]`)].find(seen) : null;
   };
   const hero = () => document.querySelector('.p-hero');
   const name = (el, done) => { el.style.viewTransitionName = 'stone'; done.finally(() => { el.style.viewTransitionName = ''; }); };
