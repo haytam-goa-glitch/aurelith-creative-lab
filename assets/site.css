@@ -38,7 +38,7 @@
 .qa h3{font:400 var(--t5)/1.2 "Newsreader",Georgia,serif;letter-spacing:-.015em;text-wrap:balance}.qa p{color:#3E3933;text-wrap:pretty}.night .qa p{color:#D8D0C6}.qa a{text-decoration:underline;text-underline-offset:4px}
 
 /* Last box on every page: contact line and footer */
-.end .wrap{display:block;padding:120px var(--pad) 96px}.end .lead{margin:24px 0 0}.end .acts{margin-top:32px}.end .way{width:auto}
+.end .wrap{display:block;padding:120px var(--pad) 96px}.end .lead{margin:24px 0 0}.end .acts{margin-top:32px}.end .way{width:auto}@media (max-width:640px){.end .way{flex:1 1 100%;max-width:380px}}
 
 /* Soft reveal: site.js adds it only to blocks below the fold */
 @keyframes reveal{from{opacity:0;translate:0 26px}to{opacity:1;translate:0 0}}
