@@ -219,3 +219,5 @@ footer{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-cont
 .proof>a{flex-direction:row;align-items:stretch}.proof>a img{width:112px;height:auto;min-height:100%;flex:none;position:relative}
 .proof>a span{flex:1;padding:12px 14px}.proof>a small{position:static;display:block;padding:0;background:none;color:#E6BE7C}
 }
+/* The full email address has to fit on small phones */
+@media (max-width:420px){.way{gap:11px;padding-inline:14px;font-size:13.5px}.way svg{width:24px;height:24px}.way span{min-width:0;overflow-wrap:anywhere}}
