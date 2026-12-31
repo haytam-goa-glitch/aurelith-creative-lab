@@ -218,14 +218,19 @@ if (!calm) {
      TURN is the video's frame measured in gem sizes, from the gem's top left corner at the first frame. */
   const TURN = { x: -.0128, y: -.0104, w: 1.0273, h: 1.0382 };
   const layer = document.createElement('canvas'), film = document.createElement('video'), paintTurn = joined(layer, film);
-  let turnOn = 0, painted = -1, box = '';
+  let turnOn = 0, painted = -1, box = '', asked = false, wanted = false, tried = false;
   layer.className = 'turn'; layer.setAttribute('aria-hidden', 'true'); cv.after(layer);
   film.muted = film.loop = film.playsInline = true; film.preload = 'auto';
+  /* Low Power Mode refuses to start videos until the visitor taps */
+  const start = () => { if (wanted && film.src && film.paused) { tried = true; film.play().catch(() => {}); } };
+  for (const e of ['touchend', 'click']) addEventListener(e, start, { passive: true });
   const turnGem = (g, d, x, y, w, h) => {
     if (!paintTurn) return;
-    if (g > .5 && !film.src) film.src = `img/process/citrine-turn-60${small ? '-s' : ''}.mp4`;
+    if (g > .5 && !asked) { asked = true; fetch(`img/process/citrine-turn-60${small ? '-s' : ''}.mp4`).then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => { film.src = URL.createObjectURL(b); }).catch(() => {}); }
     const want = g > 5.02;
-    if (want && film.paused && film.readyState > 2) film.play().catch(() => {});
+    /* Play without waiting for the video to be ready: iPhones load a video only once it is told to play */
+    wanted = want;
+    if (!want || !film.paused) tried = false; else if (!tried) start();
     if (want && film.readyState > 1 && film.currentTime !== painted) { painted = film.currentTime; try { paintTurn(); } catch { painted = -1; } }
     turnOn = clamp(turnOn + (want && painted >= 0 ? d : -d) / 260);
     if (!want && !turnOn && !film.paused) { film.pause(); film.currentTime = 0; painted = -1; }
