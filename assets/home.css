@@ -117,6 +117,7 @@ footer{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-cont
 .nom{min-height:740px}.full{object-position:24% 0;height:70%}.nom .shade{height:78%;background:linear-gradient(0deg,#120818 42%,transparent)}.nom .wrap{gap:20px;padding-bottom:36px}.marks{gap:18px}.marks img:first-child{flex-basis:101px}.marks img:last-child{flex-basis:190px}
 .duo{min-height:0}.duo .txt{padding:46px var(--pad)}.duo .mark{margin-bottom:28px;height:40px}.duo .ring{height:56px}
 .cry .txt{padding-bottom:16px}.cry .pic{height:auto;min-height:360px}.cry .pic img{top:0;left:12px;width:108%}
+.cry .pic .loop{-webkit-mask:linear-gradient(transparent,#000 18%);mask:linear-gradient(transparent,#000 18%)}
 .vau .pic{height:clamp(350px,62vw,560px)}.vau .pic img,.vau .pic .loop{-webkit-mask:linear-gradient(#000 90%,transparent);mask:linear-gradient(#000 90%,transparent)}.vau .txt{padding-top:16px}
 .serv,.stu{padding-block:60px 28px}.pick{margin-top:32px;gap:24px}.pick label{min-height:68px;flex:none}.serv{padding-inline:16px}
 .stage article{padding:26px 20px;grid-template-columns:minmax(0,1fr)}.gem{width:52%;margin:0 auto}
