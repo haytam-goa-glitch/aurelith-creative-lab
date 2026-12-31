@@ -15,7 +15,7 @@ pick();
    to the inbox that owns it.
 ================================================================= */
 const FORM_ENDPOINT = "https://formspree.io/f/mbgydqle";
-const CONTACT_EMAIL = "aurelithcreativel@gmail.com";
+const CONTACT_EMAIL = "camille@aurelithcreativelab.com";
 
 document.querySelectorAll('.mail-link').forEach(a => { a.href = 'mailto:' + CONTACT_EMAIL; a.textContent = CONTACT_EMAIL; });
 
